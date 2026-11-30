@@ -1,6 +1,6 @@
 # Public deployment
 
-Live app: [ShopImpact on Streamlit Community Cloud](https://shopimpact-duy7hphexgoshhqfexfmkt.streamlit.app/). I checked the public sign-in page in the browser after deployment: it loads without a startup error and shows Sign in, Create account and Recover account. I did not create or modify a live account during this check.
+Deployment URL listed in the README: [ShopImpact on Streamlit Community Cloud](https://idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app/). The previously listed URL was reported inaccessible on 30 November 2026. Public access at the current URL has not been verified; confirm that the deployment exists and is public in Streamlit Community Cloud.
 
 I use Neon PostgreSQL through ignored private settings in this workspace. On 2 October 2026, I passed local Neon checks for connection, schema creation, registration, login, two-account isolation, persistence across new connections, stale-edit rejection and logout. I deleted the temporary QA accounts. I have since completed external end-to-end checks of public account workflows, server redeployment and provider backup restoration. Without hosted settings, I use local SQLite.
 

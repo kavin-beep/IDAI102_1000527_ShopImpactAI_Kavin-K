@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Tests-94%20passing-f4ede1?style=flat-square&labelColor=5f7a45"/>
 </p>
 
-**🌐 Live app → [shopimpact-duy7hphexgoshhqfexfmkt.streamlit.app](https://idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app/)**
+**🌐 Streamlit app → [idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app](https://idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app/)**
 
 <sub>
 <a href="https://canva.link/v8iiqeb2k0bxb1g">Canva deck (21 slides)</a> ·
@@ -61,7 +61,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 
 | Built with | Persistence | Checks | Release status |
 | :---: | :---: | :---: | :---: |
-| Python 3.12 · Streamlit · Altair | SQLite / Neon PostgreSQL | 94 tests passed locally · 22 Nov 2026 | Live on Streamlit Cloud |
+| Python 3.12 · Streamlit · Altair | SQLite / Neon PostgreSQL | 94 tests passed locally · 22 Nov 2026 | Current app access unverified |
 
 ---
 
