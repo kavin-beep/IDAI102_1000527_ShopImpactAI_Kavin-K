@@ -33,6 +33,8 @@ importlib.reload(journey)
 from ui import apply_styles, theme_controls
 from insights import monthly_trend, month_insights, filter_purchases
 import charts
+# charts depends on ui, so refresh it after ui; a stale copy lacks newer chart options (e.g. the trend goal line).
+importlib.reload(charts)
 
 COOL_OFF_DAYS = 7
 
@@ -161,6 +163,13 @@ if st.session_state.get("personal"):
                 st.rerun()
 
 # Organize the main dashboard, wishlist, insights, journey, history, and guide tabs.
+# Pip the plant pal lives in the bottom-right corner; a pet icon pops Pip out.
+# It is rendered before the pages, so a problem further down a page can never hide Pip.
+insight_month_key = st.session_state.get("insight_month") or this_month
+insight_totals = summary(month_records(records, insight_month_key))
+insight_pet = mascot.pet_state(insight_totals["co2"], carbon_goal, insight_totals["spend"], budget, wish_totals["co2_not_added"])
+pet_ui.render_dock(pet_ui.dock_payload(account["username"], dock_state, pet_stage, mascot.tips_for(dock_state["mood"], all_tips),
+                                       mascot.QUOTES, insight_state=insight_pet, motion=ui.motion_on() and not high_contrast))
 ui.page_bar()
 entry, wishes, insights, path, history, about = st.tabs(
     ["🌿 Dashboard", "⏸️ Mindful wishlist", "📈 Insights", "🏆 Eco journey", "🧾 History & backups", "📚 How it works"])
@@ -513,9 +522,3 @@ with about:
                     st.error(str(error))
                 except SQLAlchemyError:
                     st.error("Account deletion failed. Please try again.")
-
-# Pip the plant pal lives in the bottom-right corner; a pet icon pops Pip out.
-insight_totals = summary(month_records(records, st.session_state.get("insight_month", months[0])))
-insight_pet = mascot.pet_state(insight_totals["co2"], carbon_goal, insight_totals["spend"], budget, wish_totals["co2_not_added"])
-pet_ui.render_dock(pet_ui.dock_payload(account["username"], dock_state, pet_stage, mascot.tips_for(dock_state["mood"], all_tips),
-                                       mascot.QUOTES, insight_state=insight_pet, motion=ui.motion_on() and not high_contrast))

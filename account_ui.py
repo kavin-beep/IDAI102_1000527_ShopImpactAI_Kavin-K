@@ -5,7 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from streamlit.errors import StreamlitSecretNotFoundError
 from accounts import Accounts, AccountError
 from email_delivery import mailer_from_settings, queue_email_action, queue_notice
-from ui import brand_panel
+import ui  # looked up at call time, so a refreshed ui module is always used
 
 
 @st.cache_resource
@@ -182,7 +182,7 @@ def require_account():
 
     introduction, authentication = st.columns([1, 1.08], gap="large")
     with introduction:
-        brand_panel()
+        ui.brand_panel()
     with authentication:
         st.title("Welcome to ShopImpact")
         st.write("A fresh start, or right where you left off.")

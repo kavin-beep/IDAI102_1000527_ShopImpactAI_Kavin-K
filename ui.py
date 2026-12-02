@@ -179,7 +179,8 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 .stApp [data-testid="stElementContainer"]:has(.si-pagebar) {position:sticky;top:.4rem;z-index:60;}
 .si-pagebar {border-radius:4px;border:1px solid var(--si-line);background:linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));
   box-shadow:0 26px 60px -34px rgba(0,0,0,.6);backdrop-filter:blur(14px);}
-.si-pagebar .si-nav {flex-wrap:nowrap;}
+.si-pagebar {grid-template-columns:auto 1fr;}
+.si-pagebar .si-nav {flex-wrap:nowrap;justify-content:flex-end;padding-right:6px;}
 .si-nav a:focus-visible,.si-cta:focus-visible {outline:2px solid var(--si-ink);outline-offset:4px;}
 .stApp:has(.si-pagebar) [data-testid="stTabs"] [role="tablist"],.stApp:has(.si-pagebar) [data-testid="stTabs"] [data-baseweb="tab-list"],
 .stApp:has(.si-pagebar) [data-testid="stTabs"] [data-baseweb="tab-border"] {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);clip-path:inset(50%);padding:0!important;border:0!important;}
@@ -721,15 +722,14 @@ def hero(username, level, streak, skips, month_label, pet_markup, month, tip):
 
 
 def page_bar():
-    """The page switcher that replaces Streamlit's tab strip: wordmark, underline nav and a call to action.
+    """The page switcher that replaces Streamlit's tab strip: the wordmark and an underline nav.
 
     Each link clicks the matching (visually hidden) Streamlit tab, so tab state and reruns work as before.
     """
     links = "".join(f'<a role="button" tabindex="0" data-si-tab="{escape(match)}" class="{"on" if short == "Dashboard" else ""}">{escape(short)}</a>'
                     for short, match in NAV)
     html(f"""<header class="si-top si-pagebar"><div class="si-word">{wordmark()}</div>
-<nav class="si-nav" aria-label="Pages">{links}</nav>
-<a class="si-cta" role="button" tabindex="0" data-si-tab="Dashboard" data-si-jump="card_add">Add a purchase</a></header>""")
+<nav class="si-nav" aria-label="Pages">{links}</nav></header>""")
 
 
 def section(icon, title, subtitle=""):

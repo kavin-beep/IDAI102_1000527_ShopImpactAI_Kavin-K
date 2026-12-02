@@ -187,6 +187,33 @@ class AppTests(unittest.TestCase):
         self.assertIn('aria-label="Pip at eco level 1, Seedling"', markup)
         self.assertIn("Pip is a Seedling", markup)
 
+    def test_stale_chart_module_is_refreshed_so_insights_and_later_pages_render(self):
+        """Verifies a retained older charts module (as on Community Cloud) cannot crash Insights or hide later pages and Pip."""
+        import charts
+
+        def old_trend_area(months, values, measure, ink):
+            raise AssertionError("stale chart code was used")
+
+        with patch.object(charts, "trend_area", old_trend_area), patch("pet_ui.components.html") as render:
+            app = self.app()
+            self.assertFalse(app.exception)
+        self.assertTrue(any("P.__pip.update(" in call.args[0] for call in render.call_args_list))  # Pip's dock rendered
+        markup = " ".join(item.value for item in app.markdown)
+        self.assertIn("Pip is a Seedling", markup)          # Eco journey page rendered
+        self.assertTrue(any("Your purchase history" in item.value or "No purchases yet" in item.value for item in app.markdown))
+        self.assertIn("An honest estimate, a helpful habit", markup)  # How it works page rendered
+
+    def test_pip_dock_renders_before_pages_and_page_bar_has_no_purchase_button(self):
+        """Verifies Pip's dock loads ahead of the page content and the page bar holds only the wordmark and nav."""
+        with patch("pet_ui.components.html") as render:
+            app = self.app()
+            self.assertFalse(app.exception)
+        scripts = [call.args[0] for call in render.call_args_list]
+        self.assertTrue(any("P.__pip.update(" in script for script in scripts))
+        bar = next(item.value for item in app.markdown if "si-pagebar" in item.value and "<header" in item.value)
+        self.assertNotIn("Add a purchase", bar)
+        self.assertIn('data-si-tab="Eco journey"', bar)
+
     def test_deployment_refreshes_cached_rules_and_backup_version(self):
         """Verifies deployment refreshes cached rules and backup version."""
         import logic

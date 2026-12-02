@@ -102,3 +102,14 @@ On 2 December 2026, after a full page-by-page review, **all 116 tests passed**. 
 - **Other fixes:** goal rings now read "6.53 kg of 60.00 kg" instead of "kg 6.53 of kg 60.00"; the blue info boxes now match the theme; dropdown menus were see-through and are now solid; Pip's "wants to say hi" hint now fades after six seconds; tables are excluded from the entrance animation and use fixed column widths, so every column draws on first view.
 
 New tests: the page bar links all six pages and Eco journey shows five Pip forms; the trend chart draws a dashed goal line; the bar scale leaves room for value labels; the mood timeline's tooltips; and no footprint artwork is rendered. Page-by-page screenshots are in `docs/media/pages/`.
+
+### Follow-up: Streamlit Cloud crash, missing pages and Pip
+
+On the live app, Insights crashed with a `TypeError` in `charts.trend_area(..., goal=...)`. Streamlit Community Cloud keeps already-imported modules between deploys, and `app.py` refreshed `ui` and `journey` but not `charts`, so the older chart code (without the new `goal` option) was still used. Because the crash stopped the script part-way through, everything after it never rendered: the Journey, History and Guide pages and Pip's corner dock. Fixes:
+
+- `app.py` now reloads `charts` after `ui`, and the sign-in page looks up `ui.brand_panel` at call time.
+- Pip's dock is now rendered **before** the pages, so a problem on any page can never hide Pip.
+- The *Add a purchase* button was removed from the page bar (the hero's *Start this month* button still jumps to the form).
+- New regression tests: the app works with a deliberately stale `charts.trend_area` and still renders Journey, History, Guide and Pip; Pip's dock loads ahead of the pages; the page bar has no purchase button. **All 118 tests pass.**
+
+Browser check of every Pip feature (local test account): pet icon present; open shows the greeting; *Tip* gives a new tip each press; *Quote* shows a quote; *Pet* → heart eyes; tap → tip with a bounce; double-tap → hides behind its gloves, then "Peekaboo!"; five quick taps → dizzy; long press → "Big hug!"; stroking → tickled; 25 s idle → asleep, pointer → wakes; eyes follow a real pointer left and right; a mood change pops Pip open with "Oh no…"; close works; Insights pops Pip to the centre with stage and mood, taps give tips, close returns it; taps on the Home, Insights and Journey Pips give tips; Journey shows five Pip forms; History and Guide render; no errors on any page.

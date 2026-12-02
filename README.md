@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Python_Turtle-artwork-9FD8B4?style=flat-square&labelColor=3E4B53" alt="Python Turtle artwork"/>
   <img src="https://img.shields.io/badge/Mascot-Pip_the_plant_pal-F7D46B?style=flat-square&labelColor=3E4B53" alt="Mascot: Pip the plant pal"/>
   <img src="https://img.shields.io/badge/Neon-PostgreSQL-DCE6EA?style=flat-square&logo=postgresql&logoColor=white&labelColor=3E4B53" alt="Neon PostgreSQL"/>
-  <img src="https://img.shields.io/badge/Tests-116%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="116 tests passing"/>
+  <img src="https://img.shields.io/badge/Tests-118%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="118 tests passing"/>
 </p>
 
 ### 🌐 [Open the live Streamlit app →](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)
@@ -42,7 +42,7 @@ private shopping journal and never pretends that rough estimates are exact produ
 - Explain broad category estimates and everyday equivalents clearly.
 - Encourage reuse, repair and a mindful 7-day wishlist **without guilt**, using a friendly companion instead of warnings.
 - Provide private, persistent accounts and usable export, import and backup tools.
-- Verify the implementation with 116 automated tests and recorded browser checks.
+- Verify the implementation with 118 automated tests and recorded browser checks.
 
 ### Who I designed it for
 
@@ -55,7 +55,7 @@ for are **awareness, empowerment and fun**, not guilt.
 
 | Built with | Persistence | Checks | Release |
 | :---: | :---: | :---: | :---: |
-| Python 3.12 · Streamlit · Altair · Turtle | SQLite / Neon PostgreSQL | 116 tests passed locally · 2 Dec 2026 | Streamlit Community Cloud, deploys from `main` |
+| Python 3.12 · Streamlit · Altair · Turtle | SQLite / Neon PostgreSQL | 118 tests passed locally · 2 Dec 2026 | Streamlit Community Cloud, deploys from `main` |
 
 ---
 
@@ -87,7 +87,7 @@ for are **awareness, empowerment and fun**, not guilt.
 ### 🎨 "Slate Studio" interface
 
 - **A gallery-style layout modelled on a modern 3D-studio landing page:** a thin **left rail** with a menu button (it opens the settings and goals drawer) and rotated quick links (*Pip*, *Insights*, *Goals*); a three-column hero with a **/03 index**, **Pip centre stage** on a soft spotlight, and a headline with a call to action; and a **This month | Turtle leaf | Tip of the day** strip along the bottom.
-- **A page bar instead of tabs:** Streamlit's tab strip is replaced by a **sticky page bar** with the **ShopImpact.** wordmark, an **underline nav** (Dashboard · Wishlist · Insights · Journey · History · Guide) and an **Add a purchase** button. It stays at the top while you scroll and switches pages instantly.
+- **A page bar instead of tabs:** Streamlit's tab strip is replaced by a **sticky page bar** with the **ShopImpact.** wordmark and an **underline nav** (Dashboard · Wishlist · Insights · Journey · History · Guide). It stays at the top while you scroll and switches pages instantly.
 - **Cinematic charts:** category bars glow on faint tracks with labels that never clip, the donut has a soft outer halo and a large centre total, the six-month trend is a lit line over a gradient wash with value labels and a **dashed goal line**, and Pip's mood history is a timeline of glowing, mood-coloured orbs.
 - **An interactive background:** a matte slate canvas with a soft **spotlight that follows the pointer**, faint **concentric rings** with parallax, slow **drifting dust** that moves out of the pointer's way, and **ripples** where you tap.
 - **Type and surfaces:** DM Sans throughout, flat hairline panels, matte buttons, `/01`-style section indexes and gentle 3D tilt on tiles.
@@ -117,7 +117,7 @@ for are **awareness, empowerment and fun**, not guilt.
 <table>
   <tr>
     <td width="50%"><img src="docs/media/pages/02-dashboard-hero.jpg" alt="Home hero with the month index, Pip thriving centre stage, headline and call to action, and the this-month, Turtle leaf and tip strip"/><br/><sub><b>Hero</b> — /03 index, Pip centre stage, this-month strip</sub></td>
-    <td width="50%"><img src="docs/media/pages/03-dashboard-overview.jpg" alt="Sticky page bar with wordmark, underline nav and Add a purchase button above the monthly overview, KPI cards and the add-a-purchase form"/><br/><sub><b>Page bar + monthly overview</b> — KPIs and the live estimate form</sub></td>
+    <td width="50%"><img src="docs/media/pages/03-dashboard-overview.jpg" alt="Sticky page bar with the wordmark and underline nav above the monthly overview, KPI cards and the add-a-purchase form"/><br/><sub><b>Page bar + monthly overview</b> — KPIs and the live estimate form</sub></td>
   </tr>
   <tr>
     <td><img src="docs/media/pages/04-dashboard-charts.jpg" alt="Glowing category bars and haloed donut, goal rings, badges and Turtle leaf and rosette tiles side by side"/><br/><sub><b>Your month at a glance</b> — cinematic charts, badges, Turtle art</sub></td>
@@ -283,7 +283,7 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-**116 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
+**118 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
 databases and never write to real accounts. Browser checks for this release are recorded in [test evidence](docs/testing.md).
 
 | Test file | What it checks |
@@ -318,7 +318,7 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ├── assets/turtle/      # Python-Turtle-generated leaf and badge SVGs
 ├── data/               # Product catalog, source evidence, EPA equivalents, tips, links
 ├── tools/              # Turtle artwork generator, database and email setup helpers
-├── tests/              # 116 tests with disposable databases
+├── tests/              # 118 tests with disposable databases
 ├── docs/               # Design and wireframes, methodology, testing, deployment; docs/media holds README art
 └── output/             # 10-page guide (PDF) and PowerPoint presentation
 ```
