@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Tests-97%20passing-f4ede1?style=flat-square&labelColor=5f7a45"/>
 </p>
 
-**🌐 Streamlit app → [idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app](https://idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app/)**
+**🌐 Streamlit app → [idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)**
 
 <sub>
 <a href="https://canva.link/v8iiqeb2k0bxb1g">Canva deck (21 slides)</a> ·
