@@ -57,5 +57,9 @@ On 27 November 2026, after restoring the project virtual environment's pinned de
 
 On 2 December 2026, I added Streamlit UI regression tests for the bottom-corner Eco Tree Companion: its distinct
 expressions, compact motion-off fallback, signed-in greeting and click-to-cycle quotes. The browser-rendered Turtle now
-traces its leaf inside the same dock, rather than appearing elsewhere in the app. The full suite now has 97 tests, and
-all 97 passed with the project virtual environment using `python -m unittest discover -s tests -v`.
+traces its leaf inside the same dock, rather than appearing elsewhere in the app.
+
+I added a six-month expression bar to Insights with fixed explanations for the tree's happy, proud and concerned
+states. The selected month's explanation follows the bar and uses the same mood rules as the bottom-corner mascot. The
+full suite now has 99 tests, and all 99 passed with the project virtual environment using
+`python -m unittest discover -s tests -v`.

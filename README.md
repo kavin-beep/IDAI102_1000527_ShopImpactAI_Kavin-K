@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Altair-charts-f4ede1?style=flat-square&labelColor=211b14"/>
   <img src="https://img.shields.io/badge/Neon-PostgreSQL-f4ede1?style=flat-square&logo=postgresql&logoColor=a3c585&labelColor=211b14"/>
   <img src="https://img.shields.io/badge/Three.js-WebGL-f4ede1?style=flat-square&logo=three.js&logoColor=white&labelColor=211b14"/>
-  <img src="https://img.shields.io/badge/Tests-97%20passing-f4ede1?style=flat-square&labelColor=5f7a45"/>
+  <img src="https://img.shields.io/badge/Tests-99%20passing-f4ede1?style=flat-square&labelColor=5f7a45"/>
 </p>
 
 **🌐 Streamlit app → [idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)**
@@ -49,7 +49,7 @@ private shopping journal without pretending that rough estimates are exact produ
 - Explain broad category estimates and everyday equivalents clearly.
 - Encourage reuse, repair and a mindful 7-day wishlist without guilt.
 - Provide private, persistent accounts and usable export, import and backup tools.
-- Verify the implementation with 95 automated tests and accessible screenshots.
+- Verify the implementation with 99 automated tests and accessible screenshots.
 
 ### Who I designed it for
 
@@ -61,7 +61,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 
 | Built with | Persistence | Checks | Release status |
 | :---: | :---: | :---: | :---: |
-| Python 3.12 · Streamlit · Altair | SQLite / Neon PostgreSQL | 97 tests passed locally · 2 Dec 2026 | Current app access unverified |
+| Python 3.12 · Streamlit · Altair | SQLite / Neon PostgreSQL | 99 tests passed locally · 2 Dec 2026 | Current app access unverified |
 
 ---
 
@@ -85,6 +85,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 - **Everyday equivalents:** each month's estimate pictured as car kilometres, smartphone charges and tree-months using US EPA factors.
 - **Ideas before buying:** category alternatives, named reuse and repair options with official links, rotating tips and a Turtle-drawn leaf reward.
 - **Bottom-corner Eco Tree Companion:** one original animated tree stays docked in a compact, translucent panel so the animated background remains visible. It greets the signed-in user and shows a happy, proud or concerned expression based on the selected month's estimated CO₂e and wishlist estimate. Click its button to reveal and cycle through encouraging quotes.
+- **Mascot expression bar in Insights:** a six-month color-coded bar shows the tree's monthly expression. Select a month to read its fixed explanation; the bar uses the same mood rules as the bottom-corner mascot.
 - **A live Turtle, in the same dock:** the browser-rendered turtle walks around a leaf beside the tree. Turning off *Animated scenery* or enabling device reduced motion shows a completed leaf and stationary turtle instead. The mascot and Turtle are not repeated elsewhere in the app.
 
 ### 🔐 Private accounts
@@ -234,7 +235,7 @@ automated tests. External end-to-end checks, including deployed email delivery a
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-97 automated tests pass, and every push and pull request runs the suite on GitHub Actions. Tests use
+99 automated tests pass, and every push and pull request runs the suite on GitHub Actions. Tests use
 disposable databases and never write to real accounts. See [test evidence](docs/testing.md).
 
 | Test file | What it checks |
@@ -243,7 +244,7 @@ disposable databases and never write to real accounts. See [test evidence](docs/
 | [tests/test_insights.py](tests/test_insights.py) | Six-month trends, month shifting, goal balance and history filters |
 | [tests/test_journey.py](tests/test_journey.py) | Eco points, levels, streaks, milestones, EPA equivalents and the wishlist lifecycle |
 | [tests/test_accounts.py](tests/test_accounts.py), [tests/test_account_service.py](tests/test_account_service.py) | Registration, hashing, isolation, recovery, rate limiting and conflicting saves |
-| [tests/test_app.py](tests/test_app.py) | Real Streamlit flows: sign-in, themes, add/edit/delete, insights, wishlist skip/buy and backups; bottom-corner greeting, quote cycling, tree expressions and Turtle motion fallback |
+| [tests/test_app.py](tests/test_app.py) | Real Streamlit flows: sign-in, themes, add/edit/delete, insights expression bar and fixed comments, wishlist skip/buy and backups; tree greeting, quote cycling, expressions and Turtle motion fallback |
 | [tests/test_email_actions.py](tests/test_email_actions.py), [tests/test_email_delivery.py](tests/test_email_delivery.py) | Verification and reset links, and safe email delivery |
 | [tests/test_database_setup.py](tests/test_database_setup.py) | Hosted database configuration helpers |
 
@@ -265,7 +266,7 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ├── email_delivery.py   # Optional verification and reset emails
 ├── data/               # Product catalog, source evidence, EPA equivalents, tips, links
 ├── tools/              # Turtle leaf, database and email setup helpers
-├── tests/              # 97 tests with disposable databases
+├── tests/              # 99 tests with disposable databases
 ├── docs/               # Design, methodology, testing, deployment; docs/media holds README art
 └── output/             # 10-page guide (PDF) and PowerPoint presentation
 ```

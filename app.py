@@ -331,6 +331,19 @@ with insights:
     change.metric("Change from previous month", f"INR {detail['spend_change']:+,.2f}" if detail["spend_change"] is not None else "No prior entries")
     st.caption("Compared with the previous calendar month, using logged entries only. Empty months mean no entries, not verified zero spending. Goals use your current saved preferences; these are not forecasts.")
     trend = monthly_trend(records, insight_month)
+    ui.section("🌳", "Mascot expression bar", "See how the tree would react across the six months shown.")
+    expression_history = []
+    for row in trend:
+        mood = ui.tree_mood(float(row["co2"]), float(carbon_goal), float(wish_totals["co2_not_added"]))
+        expression_history.append({
+            "Month": row["month"],
+            "Expression": ui.TREE_MOOD_LABELS[mood],
+            "Comment": ui.TREE_MOOD_COMMENTS[mood],
+        })
+    st.altair_chart(charts.tree_expression_bar(expression_history, ink), theme=None, width="stretch")
+    selected_expression = next(item for item in expression_history if item["Month"] == insight_month)
+    st.info(f"{selected_expression['Month']} · {selected_expression['Expression']}: {selected_expression['Comment']}")
+    st.caption("Each month uses its estimated CO₂e, your current goal, and the same skipped-wishlist estimate as the corner mascot. Wishlist figures are estimates, not measured emissions or verified savings.")
     measure = st.radio("Trend measure", ["Spending (INR)", "Estimated CO₂e (kg)"], horizontal=True)
     field = "spend" if measure == "Spending (INR)" else "co2"
     trend_col, mix_col = st.columns([1.6, 1], gap="large")

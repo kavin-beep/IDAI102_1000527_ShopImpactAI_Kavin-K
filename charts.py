@@ -62,3 +62,20 @@ def trend_area(months, values, measure, ink):
     dots = base.mark_point(filled=True, size=110, color="#A3C585", stroke="#17140F", strokeWidth=2, opacity=1).encode(
         y="Value:Q", tooltip=[alt.Tooltip("Month:N"), alt.Tooltip("Value:Q", title=measure, format=",.2f")])
     return _style((area + dots).properties(height=320), ink)
+
+
+def tree_expression_bar(rows, ink):
+    """Build a six-month color bar for the tree's expression and fixed explanations."""
+    data = pd.DataFrame(rows)
+    data["Lane"] = "Expression"
+    expressions = ["Happy", "Proud", "Concerned"]
+    colors = ["#A3C585", "#E8B04A", "#E07A5F"]
+    chart = alt.Chart(data).mark_rect(cornerRadius=6).encode(
+        x=alt.X("Month:N", sort=None, title=None, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("Lane:N", title=None, axis=None, scale=alt.Scale(paddingInner=0.12, paddingOuter=0)),
+        color=alt.Color("Expression:N", scale=alt.Scale(domain=expressions, range=colors),
+                        legend=alt.Legend(title="Mascot expression", orient="bottom", columns=3)),
+        tooltip=[alt.Tooltip("Month:N"), alt.Tooltip("Expression:N"),
+                 alt.Tooltip("Comment:N", title="Why the tree looks this way")],
+    )
+    return _style(chart.properties(height=68), ink)

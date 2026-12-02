@@ -112,7 +112,7 @@ class AppTests(unittest.TestCase):
         self.assertIn("mini-turtle-trace", markup)
         self.assertIn("mini-turtle-static", markup)
         self.assertIn("border:0;border-radius:14px;background:transparent", markup)
-        self.assertIn("not verified emissions savings", markup)
+        self.assertIn("not verified savings", markup)
         self.assertIn("background:rgba(14,12,9,.22)", ui.BASE_CSS)
 
     def test_bottom_tree_greets_user_and_cycles_quotes_on_click(self):
@@ -127,6 +127,31 @@ class AppTests(unittest.TestCase):
         self.assertTrue(any(ui.TREE_QUOTES[0] in item.value for item in app.markdown))
         by_label(app.button, "💬 A little encouragement").click().run()
         self.assertTrue(any(ui.TREE_QUOTES[1] in item.value for item in app.markdown))
+
+    def test_insights_expression_bar_shows_selected_month_comment(self):
+        """Verifies Insights displays a fixed comment for the selected mood."""
+        import ui
+
+        app = self.app()
+        selected_month = app.selectbox(key="insight_month").value
+        expected = f"{selected_month} · Happy: {ui.TREE_MOOD_COMMENTS['happy']}"
+        self.assertTrue(any(expected in item.value for item in app.info))
+
+    def test_expression_bar_chart_exposes_month_mood_and_reason(self):
+        """Verifies the expression bar includes month, mood, and fixed-reason tooltips."""
+        import charts
+
+        chart = charts.tree_expression_bar([
+            {"Month": "2026-01", "Expression": "Concerned", "Comment": "Above the goal."},
+            {"Month": "2026-02", "Expression": "Happy", "Comment": "Within the goal."},
+        ], "#F4EDE1")
+        spec = chart.to_dict()
+        self.assertEqual(spec["encoding"]["x"]["field"], "Month")
+        self.assertEqual(spec["encoding"]["color"]["field"], "Expression")
+        self.assertEqual(
+            [field["field"] for field in spec["encoding"]["tooltip"]],
+            ["Month", "Expression", "Comment"],
+        )
 
     def test_deployment_refreshes_cached_rules_and_backup_version(self):
         """Verifies deployment refreshes cached rules and backup version."""

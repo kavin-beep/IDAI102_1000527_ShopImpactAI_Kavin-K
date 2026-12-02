@@ -706,21 +706,32 @@ TREE_QUOTES = (
     "Be kind to yourself while you care for the planet.",
 )
 
+TREE_MOOD_LABELS = {
+    "happy": "Happy",
+    "proud": "Proud",
+    "concerned": "Concerned",
+}
+TREE_MOOD_COMMENTS = {
+    "happy": "Your estimated CO₂e is within the goal, with no skipped-wishlist estimate to celebrate.",
+    "proud": "You skipped wishlist items. Their CO₂e-not-added figure is an estimate, not verified savings.",
+    "concerned": "Your estimated CO₂e is above the goal. The goal is a reflection aid, not a judgment.",
+}
+
 
 def tree_mascot(mood, estimated_co2, carbon_goal, co2_not_added=0, animate=True, compact=False):
     """Render an original animated tree with goal-aware facial expressions."""
     messages = {
         "concerned": (
-            f"This month's estimated CO₂e is {estimated_co2:,.2f} kg, above your "
-            f"{carbon_goal:,.2f} kg goal. I look concerned; future choices are yours."
+            f"{TREE_MOOD_COMMENTS['concerned']} This month's estimate is "
+            f"{estimated_co2:,.2f} kg against your {carbon_goal:,.2f} kg goal."
         ),
         "proud": (
-            f"You skipped wishlist items with {co2_not_added:,.2f} kg estimated CO₂e not added. "
-            "This is a model estimate, not verified emissions savings."
+            f"{TREE_MOOD_COMMENTS['proud']} The estimated amount not added is "
+            f"{co2_not_added:,.2f} kg CO₂e."
         ),
         "happy": (
-            f"This month's estimated CO₂e is {estimated_co2:,.2f} kg, within your "
-            f"{carbon_goal:,.2f} kg goal. I feel good about your progress."
+            f"{TREE_MOOD_COMMENTS['happy']} This month's estimate is "
+            f"{estimated_co2:,.2f} kg against your {carbon_goal:,.2f} kg goal."
         ),
     }
     if mood not in messages:
