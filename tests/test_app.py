@@ -78,7 +78,7 @@ class AppTests(unittest.TestCase):
         self.assertTrue(any(".si-scenery {display:none;}" in item.value for item in app.markdown))
 
     def test_turtle_animation_has_accessible_motion_and_static_modes(self):
-        """Verifies the Eco Journey Turtle has animated and reduced-motion renderings."""
+        """Verifies the dock Turtle has animated and reduced-motion renderings."""
         import ui
 
         with patch("ui.components.html") as render:
@@ -95,6 +95,36 @@ class AppTests(unittest.TestCase):
         self.assertIn('static-turtle" transform=', static_markup)
         self.assertIn(".si-turtle-motion-off .static-turtle {display:block}", static_markup)
         self.assertIn("stroke-dashoffset:0", static_markup)
+
+    def test_tree_mood_rules_and_compact_motion_fallback(self):
+        """Verifies the dock mascot has distinct states and a static compact mode."""
+        import ui
+
+        self.assertEqual(ui.tree_mood(11, 10, 4), "concerned")
+        self.assertEqual(ui.tree_mood(8, 10, 4), "proud")
+        self.assertEqual(ui.tree_mood(8, 10, 0), "happy")
+        with patch("ui.components.html") as render:
+            ui.tree_mascot("proud", 8, 10, 4, animate=False, compact=True)
+            markup = render.call_args.args[0]
+            self.assertEqual(render.call_args.kwargs["height"], 178)
+        self.assertIn('class="scene tree-proud si-tree-motion-off"', markup)
+        self.assertIn("mini-leaf", markup)
+        self.assertIn("mini-turtle-trace", markup)
+        self.assertIn("mini-turtle-static", markup)
+        self.assertIn("not verified emissions savings", markup)
+
+    def test_bottom_tree_greets_user_and_cycles_quotes_on_click(self):
+        """Verifies the signed-in tree dock greets the user and reveals quotes."""
+        import ui
+
+        app = self.app()
+        self.assertTrue(any("Hi, alice!" in item.value for item in app.caption))
+        quote_button = by_label(app.button, "💬 A little encouragement")
+        quote_button.click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any(ui.TREE_QUOTES[0] in item.value for item in app.markdown))
+        by_label(app.button, "💬 A little encouragement").click().run()
+        self.assertTrue(any(ui.TREE_QUOTES[1] in item.value for item in app.markdown))
 
     def test_deployment_refreshes_cached_rules_and_backup_version(self):
         """Verifies deployment refreshes cached rules and backup version."""

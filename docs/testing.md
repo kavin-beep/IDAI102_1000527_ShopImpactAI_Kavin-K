@@ -34,9 +34,10 @@ I used an isolated QA server and test database for actual Chrome browser checks.
 
 I found low-contrast primary-button text under the contrast override during my review. I updated the stylesheet to preserve white text on a dark green primary button and darken captions. This particular change came from implementation review; participant feedback was collected separately and is recorded in `docs/usability-feedback.md`.
 
-The achievement Turtle SVG is generated through Python Turtle navigation. Separately, Eco Journey shows a browser-rendered
-SVG turtle animation tracing a leaf and its center vein. The app motion toggle and device reduced-motion preference
-show the completed leaf with a stationary turtle instead. The optional desktop preview still depends on working Tk.
+The achievement Turtle SVG is generated through Python Turtle navigation. Separately, the signed-in app places a
+browser-rendered SVG turtle animation tracing a leaf and its center vein beside the Eco Tree Companion in one
+bottom-corner dock. The app motion toggle and device reduced-motion preference show the completed leaf with a
+stationary turtle instead. The optional desktop preview still depends on working Tk.
 
 ## Remaining checks
 
@@ -54,6 +55,7 @@ On 25 November 2026, I ran all 94 tests successfully. The suite includes older-b
 
 On 27 November 2026, after restoring the project virtual environment's pinned dependencies, I reran `python -m unittest discover -s tests`. All 94 tests passed, including the sign-in and account workflows.
 
-On 2 December 2026, I added a Streamlit UI regression test for the live Turtle animation and its motion-off fallback.
-The full suite now has 95 tests, and all 95 passed with the project virtual environment using
-`python -m unittest discover -s tests -v`.
+On 2 December 2026, I added Streamlit UI regression tests for the bottom-corner Eco Tree Companion: its distinct
+expressions, compact motion-off fallback, signed-in greeting and click-to-cycle quotes. The browser-rendered Turtle now
+traces its leaf inside the same dock, rather than appearing elsewhere in the app. The full suite now has 97 tests, and
+all 97 passed with the project virtual environment using `python -m unittest discover -s tests -v`.

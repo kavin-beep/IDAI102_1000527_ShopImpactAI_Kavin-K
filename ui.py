@@ -273,6 +273,14 @@ html,body {background:#0E0C09;}
 .st-key-badges [data-testid="stAlert"] p {color:#DCEFC9;font-weight:600;}
 .si-empty {text-align:center;padding:30px 18px;border-radius:20px;border:1px dashed var(--si-line-2);color:var(--si-muted);background:rgba(14,12,9,.4);}
 .si-empty span {display:block;font-size:2.2rem;margin-bottom:8px;}
+.st-key-eco-tree-dock {position:fixed!important;right:18px;bottom:14px;z-index:9999;width:210px;padding:8px;
+  border:1px solid rgba(163,197,133,.4);border-radius:20px;background:rgba(14,12,9,.94);
+  box-shadow:0 12px 36px rgba(0,0,0,.45);backdrop-filter:blur(16px);}
+.st-key-eco-tree-dock [data-testid="stVerticalBlock"] {gap:4px;}
+.st-key-eco-tree-dock .stButton {margin:0;}
+.st-key-eco-tree-dock .stButton button {width:100%;min-height:36px;border-radius:12px;background:#A3C585;color:#17140F;font-weight:700;}
+.si-tree-quote {padding:9px 11px;border:1px solid rgba(232,176,74,.35);border-radius:13px;
+  background:rgba(232,176,74,.12);color:#F4EDE1;font-size:.78rem;line-height:1.4;}
 
 /* Journey */
 .si-level {position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:30px;border-radius:28px;
@@ -429,6 +437,8 @@ body:has(.si-paused) {background:radial-gradient(80% 80% at 80% 0%,#2A2416,#0E0C
   .si-alts,.si-equiv,.si-rings {grid-template-columns:1fr;} .si-level {grid-template-columns:1fr;text-align:center;}
   .si-level .si-big {margin:0 auto;}
   .stApp [data-testid="stMetric"] {min-height:104px;padding:16px 18px;}
+  .st-key-eco-tree-dock {right:7px;bottom:7px;width:158px;padding:5px;border-radius:16px;}
+  .st-key-eco-tree-dock .stButton button {min-height:32px;font-size:.74rem;}
 }
 </style>"""
 
@@ -675,6 +685,143 @@ svg {{display:block;width:min(100%,390px);height:auto;overflow:visible}}
 <animateMotion dur="8s" repeatCount="indefinite" rotate="auto"><mpath href="#turtle-trace"/></animateMotion></g>
 <g class="turtle static-turtle" transform="translate(67 145) rotate(-35)"><use href="#turtle-character"/></g>
 </svg></div></body></html>""", height=230, scrolling=False)
+
+
+def tree_mood(estimated_co2, carbon_goal, co2_not_added=0):
+    """Choose a tree expression from the monthly goal and wishlist estimates."""
+    if carbon_goal <= 0:
+        raise ValueError("The monthly CO₂e goal must be greater than zero.")
+    if estimated_co2 > carbon_goal:
+        return "concerned"
+    if co2_not_added > 0:
+        return "proud"
+    return "happy"
+
+
+TREE_QUOTES = (
+    "Small choices can grow into lasting habits.",
+    "A mindful pause is progress, too.",
+    "Your next choice is a fresh start.",
+    "Good habits grow one thoughtful step at a time.",
+    "Be kind to yourself while you care for the planet.",
+)
+
+
+def tree_mascot(mood, estimated_co2, carbon_goal, co2_not_added=0, animate=True, compact=False):
+    """Render an original animated tree with goal-aware facial expressions."""
+    messages = {
+        "concerned": (
+            f"This month's estimated CO₂e is {estimated_co2:,.2f} kg, above your "
+            f"{carbon_goal:,.2f} kg goal. I look concerned; future choices are yours."
+        ),
+        "proud": (
+            f"You skipped wishlist items with {co2_not_added:,.2f} kg estimated CO₂e not added. "
+            "This is a model estimate, not verified emissions savings."
+        ),
+        "happy": (
+            f"This month's estimated CO₂e is {estimated_co2:,.2f} kg, within your "
+            f"{carbon_goal:,.2f} kg goal. I feel good about your progress."
+        ),
+    }
+    if mood not in messages:
+        raise ValueError(f"Unknown tree mood: {mood}")
+    motion_class = "" if animate else " si-tree-motion-off"
+    message = messages[mood]
+    scene_height = "166px" if compact else "250px"
+    svg_width = "220px" if compact else "340px"
+    component_height = 178 if compact else 260
+    components.html(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {{box-sizing:border-box}}
+body {{margin:0;background:transparent;color:#F4EDE1;font:14px Inter,Arial,sans-serif}}
+.scene {{display:flex;align-items:center;justify-content:center;min-height:{scene_height};padding:4px;
+  border:1px solid rgba(163,197,133,.28);border-radius:22px;
+  background:radial-gradient(circle at 50% 43%,rgba(163,197,133,.2),rgba(14,12,9,.48) 72%)}}
+svg {{display:block;width:min(100%,{svg_width});height:auto;overflow:visible}}
+.tree-sway {{transform-box:view-box;transform-origin:150px 220px;animation:sway 4.6s ease-in-out infinite}}
+.crown {{fill:#72B866;stroke:#284C3C;stroke-width:4;stroke-linejoin:round}}
+.tree-proud .crown {{fill:#8BCB70}}
+.tree-concerned .crown {{fill:#879B65}}
+.trunk {{fill:#B87545;stroke:#563B2E;stroke-width:4;stroke-linejoin:round}}
+.bark {{fill:none;stroke:#D89A5D;stroke-width:3;stroke-linecap:round;opacity:.8}}
+.branch {{fill:none;stroke:#8B5739;stroke-width:11;stroke-linecap:round}}
+.leaf-detail {{fill:#B4D887;stroke:#416A46;stroke-width:2}}
+.face {{display:none}}
+.tree-happy .face-happy,.tree-proud .face-proud,.tree-concerned .face-concerned {{display:block}}
+.eye {{fill:#192B35}}
+.brow {{fill:none;stroke:#563B2E;stroke-width:4;stroke-linecap:round}}
+.mouth {{fill:#703A3D;stroke:#563B2E;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}}
+.cheek {{fill:#E78D78;opacity:.72}}
+.sparkle {{fill:#F2C66D}}
+.float-leaf {{transform-box:fill-box;transform-origin:center;animation:leaf-bob 2.8s ease-in-out infinite alternate}}
+.mini-leaf {{fill:rgba(163,197,133,.12);stroke:#A3C585;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+.mini-vein {{fill:none;stroke:#688E51;stroke-width:1.5;stroke-linecap:round}}
+.mini-turtle {{filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}}
+.mini-turtle-static {{display:none}}
+.mini-shell {{fill:#486746;stroke:#233F31;stroke-width:1.4}}
+.mini-skin {{fill:#A3C585;stroke:#486746;stroke-width:1}}
+.tree-proud .sparkles {{display:block}}
+.sparkles {{display:none}}
+@keyframes sway {{0%,100% {{transform:rotate(-1.5deg)}} 50% {{transform:rotate(1.5deg)}}}}
+@keyframes leaf-bob {{from {{transform:translateY(0) rotate(-5deg)}} to {{transform:translateY(-5px) rotate(7deg)}}}}
+.si-tree-motion-off .tree-sway,.si-tree-motion-off .float-leaf {{animation:none!important}}
+.si-tree-motion-off .mini-turtle {{display:none}}
+.si-tree-motion-off .mini-turtle-static {{display:block}}
+@media (prefers-reduced-motion:reduce) {{
+  .tree-sway,.float-leaf {{animation:none!important}}
+  .mini-turtle {{display:none}}
+  .mini-turtle-static {{display:block}}
+}}
+</style></head>
+<body><div class="scene tree-{mood}{motion_class}" role="img" aria-label="{escape(message)}">
+<svg viewBox="0 0 300 260" aria-hidden="true">
+<ellipse cx="150" cy="235" rx="91" ry="11" fill="rgba(163,197,133,.16)"/>
+<g class="tree-sway">
+<path class="branch" d="M128 145Q100 119 80 111M173 145Q201 119 220 110"/>
+<path class="crown" d="M76 126C49 124 39 103 52 84C35 61 56 36 82 41C91 16 121 10 144 28C161 7 193 15 202 40C231 33 250 57 236 82C251 103 234 126 210 128C183 145 104 145 76 126Z"/>
+<path class="trunk" d="M119 91Q150 77 181 91L194 216Q151 235 106 216Z"/>
+<path class="bark" d="M126 104Q151 111 176 104M121 194Q151 202 181 194M130 219Q151 225 173 219"/>
+<path class="leaf-detail float-leaf" d="M68 92Q61 75 78 68Q95 74 87 90Q78 96 68 92Z"/>
+<path class="leaf-detail float-leaf" d="M207 81Q206 63 224 61Q238 71 225 84Q216 88 207 81Z"/>
+<g class="face face-happy">
+<circle class="eye" cx="137" cy="147" r="6"/><circle class="eye" cx="164" cy="147" r="6"/>
+<path class="mouth" d="M136 164Q150 179 165 164Q162 184 150 184Q139 183 136 164Z"/>
+</g>
+<g class="face face-concerned">
+<path class="brow" d="M128 135L140 139M160 139L172 135"/>
+<ellipse class="eye" cx="137" cy="149" rx="5" ry="7"/><ellipse class="eye" cx="164" cy="149" rx="5" ry="7"/>
+<path class="mouth" d="M139 178Q150 163 162 178Q151 173 139 178Z"/>
+</g>
+<g class="face face-proud">
+<path class="brow" d="M130 147Q137 154 144 147M157 147Q164 154 171 147"/>
+<ellipse class="cheek" cx="126" cy="161" rx="8" ry="4"/><ellipse class="cheek" cx="175" cy="161" rx="8" ry="4"/>
+<path class="mouth" d="M137 160Q150 172 164 160Q161 181 150 181Q139 180 137 160Z"/>
+</g>
+<g class="sparkles" aria-hidden="true">
+<path class="sparkle" d="M44 116L48 126L58 130L48 134L44 144L40 134L30 130L40 126Z"/>
+<path class="sparkle" d="M244 135L247 142L254 145L247 148L244 155L241 148L234 145L241 142Z"/>
+</g>
+</g>
+<path id="mini-turtle-trace" d="M54 224C48 217 49 207 57 202C65 197 77 199 82 206C88 214 82 223 73 225Z"/>
+<path class="mini-leaf" d="M66 222Q53 214 59 203Q72 201 75 213Q73 220 66 222Z"/>
+<path class="mini-vein" d="M66 222Q64 212 60 204"/>
+<g class="mini-turtle">
+<ellipse class="mini-skin" cx="-5" cy="5" rx="3" ry="2"/>
+<ellipse class="mini-shell" cx="0" cy="0" rx="7" ry="5"/>
+<circle class="mini-skin" cx="7" cy="-1" r="3.5"/>
+<circle cx="8" cy="-2" r=".7" fill="#17140F"/>
+<animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#mini-turtle-trace"/></animateMotion>
+</g>
+<g class="mini-turtle-static" transform="translate(52 217) rotate(-35)">
+<ellipse class="mini-skin" cx="-5" cy="5" rx="3" ry="2"/>
+<ellipse class="mini-shell" cx="0" cy="0" rx="7" ry="5"/>
+<circle class="mini-skin" cx="7" cy="-1" r="3.5"/>
+<circle cx="8" cy="-2" r=".7" fill="#17140F"/>
+</g>
+</svg></div></body></html>""", height=component_height, scrolling=False)
+    if not compact:
+        st.caption(message)
 
 
 def sidebar_brand(username, level):

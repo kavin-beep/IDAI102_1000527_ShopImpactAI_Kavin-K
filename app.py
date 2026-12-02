@@ -354,8 +354,6 @@ with insights:
 # Eco journey: display points, levels, streaks, milestones, and equivalents.
 with path:
     ui.level_card(level, journey.LEVELS)
-    ui.section("🐢", "A turtle draws a leaf", "Follow a little turtle as it traces a leaf and its center vein.")
-    ui.turtle_animation(ui.motion_on())
     ui.section("✨", "How your points add up", "Points celebrate logging and thoughtful habits — I keep them separate from badge rules.")
     ui.points_grid(breakdown)
     ui.section("🗺️", "Milestones", "Lifetime moments on your journey.")
@@ -475,3 +473,29 @@ with about:
                     st.error(str(error))
                 except SQLAlchemyError:
                     st.error("Account deletion failed. Please try again.")
+
+# Keep the signed-in tree companion and its Turtle animation in one viewport dock.
+if "tree_quote_index" not in st.session_state:
+    st.session_state.tree_quote_index = -1
+
+selected_month = summary(month_records(records, st.session_state.get("month", months[0])))
+tree_state = ui.tree_mood(
+    float(selected_month["co2"]),
+    float(carbon_goal),
+    float(wish_totals["co2_not_added"]),
+)
+with st.container(key="eco-tree-dock"):
+    st.caption(f"🌿 Hi, {account['username']}!")
+    ui.tree_mascot(
+        tree_state,
+        float(selected_month["co2"]),
+        float(carbon_goal),
+        float(wish_totals["co2_not_added"]),
+        animate=ui.motion_on(),
+        compact=True,
+    )
+    if st.button("💬 A little encouragement", key="eco_tree_quote"):
+        st.session_state.tree_quote_index = (st.session_state.tree_quote_index + 1) % len(ui.TREE_QUOTES)
+    if st.session_state.tree_quote_index >= 0:
+        quote = ui.TREE_QUOTES[st.session_state.tree_quote_index]
+        st.markdown(f'<div class="si-tree-quote" role="status">{quote}</div>', unsafe_allow_html=True)
