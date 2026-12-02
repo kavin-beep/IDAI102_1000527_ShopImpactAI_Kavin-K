@@ -126,6 +126,12 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 
 <sub>Screenshots use fictional purchases in an isolated local test account.</sub>
 
+### 🌳 Eco Tree Companion
+
+The Eco Tree Companion stays in a compact, translucent dock at the app's bottom corner, so the animated page background remains visible. It greets the signed-in user and changes expression with the selected month's estimated CO₂e and wishlist activity: happy when within the goal, proud when items are skipped, and concerned when the estimate exceeds the goal. The browser-animated Turtle traces a leaf alongside it, and clicking **A little encouragement** reveals a quote (click again to cycle).
+
+Wishlist CO₂e figures are rough model estimates, not measured emissions or verified savings. The dock respects the app's motion toggle and the device's reduced-motion preference.
+
 ---
 
 ## ⚙️ How it works
