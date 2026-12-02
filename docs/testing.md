@@ -6,7 +6,7 @@ I verified this with Python 3.12.14 and Streamlit 1.55.0 on 3 October 2026.
 
 I ran all 94 tests successfully using `python -m unittest discover -s tests -v`. I ran `python -m pip check`, and it reported no broken requirements.
 
-Twenty core tests cover Decimal arithmetic, validation, month/year boundaries, totals, badge thresholds, category alternatives, source-factor derivation, no invented reuse discount, backup validation, explicit legacy migration and CSV formula neutralization. Sixteen account tests cover isolation, persistence across a new database connection, salted hashes, weak/duplicate credentials, lockout, conflicting saves, recovery rotation, session revocation/expiry, password-reset races during login, deletion and rejection of SQLite in public mode. Thirteen Streamlit tests cover the login gate, empty state, invalid input, purchase editing/deletion, persistent preferences, registration, filtered edit choices and immediate goal changes in Insights.
+Twenty core tests cover Decimal arithmetic, validation, month/year boundaries, totals, badge thresholds, category alternatives, source-factor derivation, no invented reuse discount, backup validation, explicit legacy migration and CSV formula neutralization. Sixteen account tests cover isolation, persistence across a new database connection, salted hashes, weak/duplicate credentials, lockout, conflicting saves, recovery rotation, session revocation/expiry, password-reset races during login, deletion and rejection of SQLite in public mode. Streamlit tests cover the login gate, empty state, invalid input, purchase editing/deletion, persistent preferences, registration, filtered edit choices and immediate goal changes in Insights.
 
 Seven Insights tests cover year boundaries, empty calendar months, exact totals and rounded averages, missing versus zero-spend baselines, combined filters and numeric sorting without changing saved records.
 
@@ -34,7 +34,9 @@ I used an isolated QA server and test database for actual Chrome browser checks.
 
 I found low-contrast primary-button text under the contrast override during my review. I updated the stylesheet to preserve white text on a dark green primary button and darken captions. This particular change came from implementation review; participant feedback was collected separately and is recorded in `docs/usability-feedback.md`.
 
-The Turtle SVG is generated successfully through Python Turtle navigation. The optional desktop preview still depends on working Tk and remains unverified in the bundled runtime.
+The achievement Turtle SVG is generated through Python Turtle navigation. Separately, Eco Journey shows a browser-rendered
+SVG turtle animation tracing a leaf and its center vein. The app motion toggle and device reduced-motion preference
+show the completed leaf with a stationary turtle instead. The optional desktop preview still depends on working Tk.
 
 ## Remaining checks
 
@@ -51,3 +53,7 @@ Human usability feedback was collected from five respondents and is recorded in 
 On 25 November 2026, I ran all 94 tests successfully. The suite includes older-backup opt-in, immutable recalculation and confirmation before changing saved estimates. See [2026 update](2026-update.md) for source evidence and compatibility. I refreshed the presentation and PDF guides for this repository state.
 
 On 27 November 2026, after restoring the project virtual environment's pinned dependencies, I reran `python -m unittest discover -s tests`. All 94 tests passed, including the sign-in and account workflows.
+
+On 2 December 2026, I added a Streamlit UI regression test for the live Turtle animation and its motion-off fallback.
+The full suite now has 95 tests, and all 95 passed with the project virtual environment using
+`python -m unittest discover -s tests -v`.

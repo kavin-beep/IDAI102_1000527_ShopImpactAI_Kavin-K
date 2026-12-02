@@ -620,6 +620,63 @@ def html(markup):
     st.markdown(markup, unsafe_allow_html=True)
 
 
+def turtle_animation(animate=True):
+    """Render an accessible browser Turtle animation with a reduced-motion fallback."""
+    motion_class = "" if animate else " si-turtle-motion-off"
+    components.html(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {{box-sizing:border-box}}
+body {{margin:0;background:transparent;color:#F4EDE1;font:14px Inter,Arial,sans-serif}}
+.scene {{display:flex;align-items:center;justify-content:center;min-height:220px;padding:8px;
+  border:1px solid rgba(163,197,133,.28);border-radius:22px;
+  background:radial-gradient(circle at 50% 45%,rgba(163,197,133,.18),rgba(14,12,9,.48) 72%)}}
+svg {{display:block;width:min(100%,390px);height:auto;overflow:visible}}
+.leaf {{fill:rgba(163,197,133,.08);stroke:#A3C585;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:draw 8s linear infinite}}
+.vein {{fill:none;stroke:#688E51;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw 8s linear infinite}}
+.turtle {{filter:drop-shadow(0 3px 4px rgba(0,0,0,.24))}}
+.static-turtle {{display:none}}
+.shell {{fill:#486746;stroke:#233F31;stroke-width:2}}
+.shell-mark {{fill:none;stroke:#A3C585;stroke-width:1.5;stroke-linecap:round}}
+.skin {{fill:#A3C585;stroke:#486746;stroke-width:1.5}}
+.ground {{stroke:rgba(163,197,133,.35);stroke-width:2;stroke-linecap:round}}
+@keyframes draw {{to {{stroke-dashoffset:0}}}}
+.si-turtle-motion-off .animated-turtle {{display:none}}
+.si-turtle-motion-off .static-turtle {{display:block}}
+.si-turtle-motion-off .leaf,.si-turtle-motion-off .vein {{stroke-dashoffset:0;animation:none}}
+.si-turtle-motion-off animateMotion,.si-turtle-motion-off animate {{display:none}}
+@media (prefers-reduced-motion:reduce) {{
+  .animated-turtle {{display:none}}
+  .static-turtle {{display:block}}
+  .leaf,.vein {{stroke-dashoffset:0;animation:none}}
+  animateMotion,animate {{display:none}}
+}}
+</style></head>
+<body><div class="scene{motion_class}" role="img" aria-label="A small turtle walks around a leaf outline, drawing the leaf and its center vein.">
+<svg viewBox="0 0 240 210" aria-hidden="true">
+<defs>
+<path id="turtle-trace" d="M120 159 C74 145 57 100 80 54 C124 55 163 82 160 121 C158 143 139 156 120 159Z"/>
+<g id="turtle-character">
+<ellipse class="skin" cx="-7" cy="8" rx="4" ry="3"/><ellipse class="skin" cx="1" cy="9" rx="4" ry="3"/>
+<ellipse class="skin" cx="-7" cy="-8" rx="4" ry="3"/><ellipse class="skin" cx="1" cy="-9" rx="4" ry="3"/>
+<ellipse class="shell" cx="-4" cy="0" rx="12" ry="9"/>
+<path class="shell-mark" d="M-12 0Q-4 -5 4 0M-4 -8V8"/>
+<circle class="skin" cx="10" cy="-1" r="6"/><circle cx="12" cy="-3" r="1.2" fill="#17140F"/>
+<path d="M12 2q2 2 4 0" fill="none" stroke="#486746" stroke-width="1" stroke-linecap="round"/>
+</g>
+</defs>
+<ellipse cx="120" cy="177" rx="82" ry="8" fill="rgba(163,197,133,.12)"/>
+<path class="ground" d="M36 181H204"/>
+<path class="leaf" pathLength="1" d="M120 159 C74 145 57 100 80 54 C124 55 163 82 160 121 C158 143 139 156 120 159Z"/>
+<path class="vein" pathLength="1" d="M120 159 C111 125 95 87 82 57"/>
+<g class="turtle animated-turtle"><use href="#turtle-character"/>
+<animateMotion dur="8s" repeatCount="indefinite" rotate="auto"><mpath href="#turtle-trace"/></animateMotion></g>
+<g class="turtle static-turtle" transform="translate(67 145) rotate(-35)"><use href="#turtle-character"/></g>
+</svg></div></body></html>""", height=230, scrolling=False)
+
+
 def sidebar_brand(username, level):
     """Render the account identity and current eco level in the sidebar."""
     initial = escape((username or "?")[:1].upper())

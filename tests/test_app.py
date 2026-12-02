@@ -77,6 +77,25 @@ class AppTests(unittest.TestCase):
         app.checkbox(key="contrast").check().run()
         self.assertTrue(any(".si-scenery {display:none;}" in item.value for item in app.markdown))
 
+    def test_turtle_animation_has_accessible_motion_and_static_modes(self):
+        """Verifies the Eco Journey Turtle has animated and reduced-motion renderings."""
+        import ui
+
+        with patch("ui.components.html") as render:
+            ui.turtle_animation()
+            animated_markup = render.call_args.args[0]
+            self.assertIn('role="img"', animated_markup)
+            self.assertIn("A small turtle walks around a leaf outline", animated_markup)
+            self.assertIn("<animateMotion", animated_markup)
+            self.assertIn("@media (prefers-reduced-motion:reduce)", animated_markup)
+            ui.turtle_animation(False)
+            static_markup = render.call_args.args[0]
+
+        self.assertIn('class="scene si-turtle-motion-off"', static_markup)
+        self.assertIn('static-turtle" transform=', static_markup)
+        self.assertIn(".si-turtle-motion-off .static-turtle {display:block}", static_markup)
+        self.assertIn("stroke-dashoffset:0", static_markup)
+
     def test_deployment_refreshes_cached_rules_and_backup_version(self):
         """Verifies deployment refreshes cached rules and backup version."""
         import logic

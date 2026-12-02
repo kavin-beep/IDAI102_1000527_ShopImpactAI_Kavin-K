@@ -354,6 +354,8 @@ with insights:
 # Eco journey: display points, levels, streaks, milestones, and equivalents.
 with path:
     ui.level_card(level, journey.LEVELS)
+    ui.section("🐢", "A turtle draws a leaf", "Follow a little turtle as it traces a leaf and its center vein.")
+    ui.turtle_animation(ui.motion_on())
     ui.section("✨", "How your points add up", "Points celebrate logging and thoughtful habits — I keep them separate from badge rules.")
     ui.points_grid(breakdown)
     ui.section("🗺️", "Milestones", "Lifetime moments on your journey.")

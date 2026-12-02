@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Altair-charts-f4ede1?style=flat-square&labelColor=211b14"/>
   <img src="https://img.shields.io/badge/Neon-PostgreSQL-f4ede1?style=flat-square&logo=postgresql&logoColor=a3c585&labelColor=211b14"/>
   <img src="https://img.shields.io/badge/Three.js-WebGL-f4ede1?style=flat-square&logo=three.js&logoColor=white&labelColor=211b14"/>
-  <img src="https://img.shields.io/badge/Tests-94%20passing-f4ede1?style=flat-square&labelColor=5f7a45"/>
+  <img src="https://img.shields.io/badge/Tests-95%20passing-f4ede1?style=flat-square&labelColor=5f7a45"/>
 </p>
 
 **🌐 Streamlit app → [idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app](https://idai1021000527shopimpactaikavin-k-kp2wehtvxeogtxkgznddpp.streamlit.app/)**
@@ -49,7 +49,7 @@ private shopping journal without pretending that rough estimates are exact produ
 - Explain broad category estimates and everyday equivalents clearly.
 - Encourage reuse, repair and a mindful 7-day wishlist without guilt.
 - Provide private, persistent accounts and usable export, import and backup tools.
-- Verify the implementation with 94 automated tests and accessible screenshots.
+- Verify the implementation with 95 automated tests and accessible screenshots.
 
 ### Who I designed it for
 
@@ -61,7 +61,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 
 | Built with | Persistence | Checks | Release status |
 | :---: | :---: | :---: | :---: |
-| Python 3.12 · Streamlit · Altair | SQLite / Neon PostgreSQL | 94 tests passed locally · 22 Nov 2026 | Current app access unverified |
+| Python 3.12 · Streamlit · Altair | SQLite / Neon PostgreSQL | 95 tests passed locally · 2 Dec 2026 | Current app access unverified |
 
 ---
 
@@ -72,7 +72,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 - **Video hero:** a masked serif headline ("A little more *mindful*, every month."), a level orb that draws itself, counting stats and a scrolling ticker of habits.
 - **Editorial details:** dark glass panels, Fraunces serif headlines, mono kickers, numbered section headings, a pill tab index, gentle 3D card tilt and an earthy chart palette.
 - **Themes for every mood:** **Normal** (natural footage), **Day** (warm golden grade with sun and clouds) and **Night** (blue-graded footage, crescent moon and falling stars).
-- **Respectful motion:** turning off *Animated scenery*, or the device's reduced-motion setting, removes the video and animations. **High contrast** switches to black, white and yellow with no footage.
+- **Respectful motion:** turning off *Animated scenery*, or the device's reduced-motion setting, removes the video and animations; the Turtle switches to a completed leaf and stationary pose. **High contrast** switches to black, white and yellow with no footage.
 
 ### 🧾 A shopping journal you can trust
 - Product type (with icons), brand or shop, price and date, plus a **live receipt-style estimate** that shows the kg CO₂e, a reuse/new tag and an everyday equivalent as you type.
@@ -84,6 +84,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 - **Eco journey:** eco points, five levels from *Seedling* to *Forest keeper*, a reuse and repair streak and seven lifetime milestones. Points never change the fixed badge rules.
 - **Everyday equivalents:** each month's estimate pictured as car kilometres, smartphone charges and tree-months using US EPA factors.
 - **Ideas before buying:** category alternatives, named reuse and repair options with official links, rotating tips and a Turtle-drawn leaf reward.
+- **Live Turtle animation in Eco journey:** a browser-rendered turtle walks around a leaf outline as it draws the leaf and its center vein. Turning off *Animated scenery* or enabling device reduced motion shows a fully drawn leaf and stationary turtle instead.
 
 ### 🔐 Private accounts
 - Email-or-username sign-in, recovery codes, optional email verification and reset links.
@@ -194,7 +195,8 @@ included (I require Microsoft's Python and Python Debugger extensions).
 ```
 
 The default command uses `turtle.TNavigator` with an SVG pen adapter. `--preview` uses `turtle.Turtle` and needs a
-working Tk. The app shows the generated SVG when a qualifying choice exists; it is not a live browser Turtle animation.
+working Tk. The generated reward SVG appears when a qualifying choice exists. Separately, Eco journey contains a live
+browser Turtle animation that traces a leaf; it does not open a desktop Tk Turtle window.
 
 ---
 
@@ -225,7 +227,7 @@ automated tests. External end-to-end checks, including deployed email delivery a
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-94 automated tests pass (22 November 2026), and every push and pull request runs the suite on GitHub Actions. Tests use
+95 automated tests pass (2 December 2026), and every push and pull request runs the suite on GitHub Actions. Tests use
 disposable databases and never write to real accounts. See [test evidence](docs/testing.md).
 
 | Test file | What it checks |
@@ -234,7 +236,7 @@ disposable databases and never write to real accounts. See [test evidence](docs/
 | [tests/test_insights.py](tests/test_insights.py) | Six-month trends, month shifting, goal balance and history filters |
 | [tests/test_journey.py](tests/test_journey.py) | Eco points, levels, streaks, milestones, EPA equivalents and the wishlist lifecycle |
 | [tests/test_accounts.py](tests/test_accounts.py), [tests/test_account_service.py](tests/test_account_service.py) | Registration, hashing, isolation, recovery, rate limiting and conflicting saves |
-| [tests/test_app.py](tests/test_app.py) | Real Streamlit flows: sign-in, themes, add/edit/delete, insights, wishlist skip/buy and backups |
+| [tests/test_app.py](tests/test_app.py) | Real Streamlit flows: sign-in, themes, add/edit/delete, insights, wishlist skip/buy and backups; live Turtle motion and static fallback |
 | [tests/test_email_actions.py](tests/test_email_actions.py), [tests/test_email_delivery.py](tests/test_email_delivery.py) | Verification and reset links, and safe email delivery |
 | [tests/test_database_setup.py](tests/test_database_setup.py) | Hosted database configuration helpers |
 
@@ -256,7 +258,7 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ├── email_delivery.py   # Optional verification and reset emails
 ├── data/               # Product catalog, source evidence, EPA equivalents, tips, links
 ├── tools/              # Turtle leaf, database and email setup helpers
-├── tests/              # 94 tests with disposable databases
+├── tests/              # 95 tests with disposable databases
 ├── docs/               # Design, methodology, testing, deployment; docs/media holds README art
 └── output/             # 10-page guide (PDF) and PowerPoint presentation
 ```
