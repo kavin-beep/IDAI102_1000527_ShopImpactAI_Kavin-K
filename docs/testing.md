@@ -63,3 +63,29 @@ I added a six-month expression bar to Insights with fixed explanations for the t
 states. The selected month's explanation follows the bar and uses the same mood rules as the bottom-corner mascot. The
 full suite now has 99 tests, and all 99 passed with the project virtual environment using
 `python -m unittest discover -s tests -v`.
+
+## 2026 v3: "Slate Studio" and Pip update
+
+On 2 December 2026 I ran `python -m unittest discover -s tests` with Python 3.12 and Streamlit 1.55: **all 114 tests passed**.
+New and changed coverage:
+
+- `tests/test_mascot.py` (15 tests): the 50-point boundary at the goal, all six moods, spending over budget changing the expression, the capped wishlist bonus, invalid goals, growth from good and bad months with a floor at zero, skipped wishes, stage progress, mood-aware tips, mood-history rows, unique SVG ids and labels, a face for every mood and touch reaction, the dock greeting and the Insights mood meter.
+- `tests/test_app.py`: Turtle artwork markup for the leaf, footprint and badge; a reuse purchase that draws the leaf and footprint and shows an eco-tip toast; the signed-in Pip dock data (and that the old tree dock is gone); the Insights growth and mood panel with an ARIA meter and the selected month's comment; a very large purchase making Pip wilt; and the mood-history chart's tooltips.
+
+Browser check, using an isolated local SQLite account seeded with the 15 synthetic purchases from `tests/sample_purchases.json`, spread over six months:
+
+| Step | Expected | Result |
+| --- | --- | --- |
+| Open the sign-in page | Slate cover with Pip, left rail; sign-in works as before | ✅ |
+| Sign in | Home shows the wordmark, underline nav, `/03` index, Pip centre stage, headline, CTA and the This month / Turtle leaf / Tip strip | ✅ |
+| A month far above the spending goal | Pip wilts: brown drooping leaves, tears, smog and a gasping face, and names the goal exceeded | ✅ |
+| Click *Insights* in the hero nav | The Insights tab opens and Pip pops to the centre with stage, mood bar, growth bar and comment; the corner panel closes | ✅ |
+| Close the pop-up | The growth and mood panel shows the mood bar, growth bar and five stages | ✅ |
+| Tap the pot icon | Pip pops out of the corner with a greeting that uses the username | ✅ |
+| Leave the page idle | Pip dozes off (Zzz) and wakes when the pointer moves | ✅ |
+| All moods and stages | Rendered side by side from the same drawing code (`docs/media/v4/08-pip-moods-stages.png`) | ✅ |
+| Turtle artwork | Leaf, footprint and rosette render from Python Turtle strokes (`docs/media/v4/07-turtle-art.png`) | ✅ |
+
+Fixes made during this check: Streamlit's own sidebar arrow overlapped the rail's menu button, so it is now hidden behind the rail on desktop; Pip's leaves first looked small and spiky, so they were made broader and taller; leaf outlines, veins and the top-stage flowers did not show because CSS classes do not reach shapes reused with `<use>`, so their colours are now set on the shapes; growth stages looked too alike, so each stage now adds visibly more leaves; "become an in full bloom" grammar led to renaming the top stage *Blooming champion*; and the first footprint and rosette Turtle recipes were redrawn with corrected geometry. Screenshots are in `docs/media/v4/`.
+
+Not yet verified for v3: a full keyboard-only and screen-reader pass, real phones, and the redeployed Streamlit Cloud app after this push.

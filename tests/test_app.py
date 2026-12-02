@@ -77,81 +77,87 @@ class AppTests(unittest.TestCase):
         app.checkbox(key="contrast").check().run()
         self.assertTrue(any(".si-scenery {display:none;}" in item.value for item in app.markdown))
 
-    def test_turtle_animation_has_accessible_motion_and_static_modes(self):
-        """Verifies the dock Turtle has animated and reduced-motion renderings."""
+    def test_turtle_art_replays_genuine_turtle_strokes(self):
+        """Verifies each Python Turtle drawing is embedded with ordered pen strokes and a caption."""
         import ui
 
-        with patch("ui.components.html") as render:
-            ui.turtle_animation()
-            animated_markup = render.call_args.args[0]
-            self.assertIn('role="img"', animated_markup)
-            self.assertIn("A small turtle walks around a leaf outline", animated_markup)
-            self.assertIn("<animateMotion", animated_markup)
-            self.assertIn("@media (prefers-reduced-motion:reduce)", animated_markup)
-            ui.turtle_animation(False)
-            static_markup = render.call_args.args[0]
+        for name in ("leaf", "footprint", "badge"):
+            markup = ui.turtle_art_markup(name, "caption text")
+            self.assertIn('<figure class="si-turtle-art">', markup)
+            self.assertIn('pathLength="1" style="--i:0"', markup)
+            self.assertIn("Drawn by Python Turtle", markup)
+            self.assertIn("caption text", markup)
+        self.assertEqual(ui.turtle_art_markup("missing"), "")
+        self.assertIn("@keyframes si-pen {from {stroke-dashoffset:1;}}", ui.BASE_CSS)
 
-        self.assertIn('class="scene si-turtle-motion-off"', static_markup)
-        self.assertIn('static-turtle" transform=', static_markup)
-        self.assertIn(".si-turtle-motion-off .static-turtle {display:block}", static_markup)
-        self.assertIn("stroke-dashoffset:0", static_markup)
-
-    def test_tree_mood_rules_and_compact_motion_fallback(self):
-        """Verifies the dock mascot has distinct states and a static compact mode."""
-        import ui
-
-        self.assertEqual(ui.tree_mood(11, 10, 4), "concerned")
-        self.assertEqual(ui.tree_mood(8, 10, 4), "proud")
-        self.assertEqual(ui.tree_mood(8, 10, 0), "happy")
-        with patch("ui.components.html") as render:
-            ui.tree_mascot("proud", 8, 10, 4, animate=False, compact=True)
-            markup = render.call_args.args[0]
-            self.assertEqual(render.call_args.kwargs["height"], 178)
-        self.assertIn('class="scene tree-proud si-tree-motion-off"', markup)
-        self.assertIn("mini-leaf", markup)
-        self.assertIn("mini-turtle-trace", markup)
-        self.assertIn("mini-turtle-static", markup)
-        self.assertIn("border:0;border-radius:14px;background:transparent", markup)
-        self.assertIn("not verified savings", markup)
-        self.assertIn("background:rgba(14,12,9,.22)", ui.BASE_CSS)
-
-    def test_bottom_tree_greets_user_and_cycles_quotes_on_click(self):
-        """Verifies the signed-in tree dock greets the user and reveals quotes."""
-        import ui
-
+    def test_reuse_purchase_shows_turtle_leaf_and_tip_toast(self):
+        """Verifies an eco-friendly purchase draws the Turtle leaf and footprint and gives a tip."""
         app = self.app()
-        self.assertTrue(any("Hi, alice!" in item.value for item in app.caption))
-        quote_button = by_label(app.button, "💬 A little encouragement")
-        quote_button.click().run()
+        app.selectbox(key="new_category").select("Second-hand clothing").run()
+        app.number_input(key="new_price").set_value(200.0).run()
+        app.text_input(key="new_brand").set_value("Local thrift").run()
+        app.button(key="add").click().run()
         self.assertFalse(app.exception)
-        self.assertTrue(any(ui.TREE_QUOTES[0] in item.value for item in app.markdown))
-        by_label(app.button, "💬 A little encouragement").click().run()
-        self.assertTrue(any(ui.TREE_QUOTES[1] in item.value for item in app.markdown))
+        markup = " ".join(item.value for item in app.markdown)
+        self.assertIn("A Turtle leaf for a reuse, repair or reusable choice", markup)
+        self.assertIn("A light Turtle footprint", markup)
+        self.assertTrue(any("Eco tip:" in item.value for item in app.toast))
 
-    def test_insights_expression_bar_shows_selected_month_comment(self):
-        """Verifies Insights displays a fixed comment for the selected mood."""
+    def test_signed_in_app_renders_pip_dock_and_old_tree_is_gone(self):
+        """Verifies the corner pet loader renders for signed-in users and the old tree dock is removed."""
         import ui
+        import pet_ui
+
+        with patch("pet_ui.components.html") as render:
+            pet_ui.render_dock(pet_ui.dock_payload("alice", __import__("mascot").pet_state(5, 10), __import__("mascot").growth_stage(0),
+                                                    ["tip"], ["quote"]))
+            script = render.call_args.args[0]
+        self.assertIn("P.__pip.update(", script)
+        self.assertIn('"username": "alice"', script)
+        self.assertNotIn("</script>\"", script)
+        self.assertFalse(hasattr(ui, "tree_mascot"))
+        app = self.app()
+        self.assertFalse(any("A little encouragement" == button.label for button in app.button))
+        self.assertFalse(any("Hi, alice!" in item.value for item in app.caption))
+
+    def test_insights_shows_pip_stage_mood_bar_and_selected_month_comment(self):
+        """Verifies Insights shows Pip centre stage with a mood bar, growth stage and month comment."""
+        import mascot
 
         app = self.app()
+        markup = " ".join(item.value for item in app.markdown)
+        self.assertIn('class="pip-inline"', markup)
+        self.assertIn('role="meter"', markup)
+        self.assertIn("Pet mood bar", markup)
+        self.assertIn("Stage 1 of 5", markup)
         selected_month = app.selectbox(key="insight_month").value
-        expected = f"{selected_month} · Happy: {ui.TREE_MOOD_COMMENTS['happy']}"
+        expected = f"{selected_month} · Thriving: {mascot.MOOD_COMMENTS['thriving']}"
         self.assertTrue(any(expected in item.value for item in app.info))
 
-    def test_expression_bar_chart_exposes_month_mood_and_reason(self):
-        """Verifies the expression bar includes month, mood, and fixed-reason tooltips."""
+    def test_over_goal_purchases_change_pip_expression(self):
+        """Verifies buying far beyond the goal changes Pip's mood and comment on Insights."""
+        app = self.app()
+        app.selectbox(key="new_category").select("New electronics").run()
+        app.number_input(key="new_price").set_value(900000.0).run()
+        app.text_input(key="new_brand").set_value("Gadget store").run()
+        app.button(key="add").click().run()
+        self.assertFalse(app.exception)
+        markup = " ".join(item.value for item in app.markdown)
+        self.assertIn('data-mood="distressed"', markup)
+        self.assertIn("Pip is wilting in the smog!", markup)
+
+    def test_mood_history_chart_exposes_month_mood_score_and_reason(self):
+        """Verifies the mood bar includes month, mood, score and fixed-reason tooltips."""
         import charts
 
-        chart = charts.tree_expression_bar([
-            {"Month": "2026-01", "Expression": "Concerned", "Comment": "Above the goal."},
-            {"Month": "2026-02", "Expression": "Happy", "Comment": "Within the goal."},
-        ], "#F4EDE1")
+        chart = charts.mood_history_bar([
+            {"Month": "2026-01", "Mood": "Sad", "Score": 25.0, "Comment": "Above the goal."},
+            {"Month": "2026-02", "Mood": "Happy", "Score": 75.0, "Comment": "Within the goal."},
+        ], "#EEF3EA")
         spec = chart.to_dict()
         self.assertEqual(spec["encoding"]["x"]["field"], "Month")
-        self.assertEqual(spec["encoding"]["color"]["field"], "Expression")
-        self.assertEqual(
-            [field["field"] for field in spec["encoding"]["tooltip"]],
-            ["Month", "Expression", "Comment"],
-        )
+        self.assertEqual(spec["encoding"]["color"]["field"], "Mood")
+        self.assertEqual([field["field"] for field in spec["encoding"]["tooltip"]], ["Month", "Mood", "Score", "Comment"])
 
     def test_deployment_refreshes_cached_rules_and_backup_version(self):
         """Verifies deployment refreshes cached rules and backup version."""

@@ -21,9 +21,13 @@ from account_ui import require_account, save_account, sign_out, EMAIL_REQUEST_ME
 from email_delivery import queue_email_action, queue_notice
 from accounts import AccountError
 from sqlalchemy.exc import SQLAlchemyError
+import mascot
+import pet_ui
 import ui
 import journey
 # Refresh presentation code when Community Cloud retains an earlier module.
+importlib.reload(mascot)
+importlib.reload(pet_ui)
 importlib.reload(ui)
 importlib.reload(journey)
 from ui import apply_styles, theme_controls
@@ -33,7 +37,7 @@ import charts
 COOL_OFF_DAYS = 7
 
 # Configure the page, account session, theme, and saved application state.
-st.set_page_config(page_title="ShopImpact | Conscious shopping", page_icon="🌿", layout="wide")
+st.set_page_config(page_title="ShopImpact | Conscious shopping", page_icon="🪴", layout="wide", initial_sidebar_state="collapsed")
 brand_slot = st.sidebar.container()
 theme_controls()
 apply_styles()
@@ -111,13 +115,24 @@ with st.sidebar:
 apply_styles(high_contrast)
 night = st.session_state.get("visual_theme") == "Night" and not high_contrast
 ink = ui.chart_ink(high_contrast)
+# Pip's growth is earned across every logged month, measured against the current goals.
+pet_stage = mascot.growth_stage(mascot.growth_points(records, carbon_goal, budget, wishlist))
 
 if st.session_state.pop("celebrate", False):
     st.balloons()
 for message in st.session_state.pop("toasts", []):
     st.toast(message[0], icon=message[1])
 
-ui.hero(account["username"], level, streak, wish_totals["skipped"], date.today().strftime("%B %Y"))
+# Pip's mood follows the dashboard month; the hero shows Pip centre stage with this month's numbers and a tip.
+all_tips = json.loads((ROOT / "data/eco_tips.json").read_text(encoding="utf-8"))
+dock_month = st.session_state.get("month") or this_month
+dock_totals = summary(month_records(records, dock_month))
+dock_state = mascot.pet_state(dock_totals["co2"], carbon_goal, dock_totals["spend"], budget, wish_totals["co2_not_added"])
+ui.hero(account["username"], level, streak, wish_totals["skipped"], date.fromisoformat(dock_month + "-01").strftime("%B %Y"),
+        pet_ui.pet_svg("ph", dock_state["mood"], pet_stage, min_scale=0.9),
+        {"spend": float(dock_totals["spend"]), "co2": float(dock_totals["co2"]), "budget": float(budget), "goal": float(carbon_goal),
+         "count": dock_totals["count"]},
+        all_tips[st.session_state.tip_index % len(all_tips)])
 if st.session_state.get("account_created"):
     st.success("Your account is ready. Welcome to ShopImpact!")
     with st.expander("Save your account recovery code"):
@@ -192,8 +207,10 @@ with entry:
                     st.session_state.tip_index += 1
                     st.session_state.purchase_saved = True
                     st.session_state.next_dashboard_month = purchased_on.strftime("%Y-%m")
+                    tips = json.loads((ROOT / "data/eco_tips.json").read_text(encoding="utf-8"))
+                    st.session_state.toasts = [(f"Eco tip: {tips[st.session_state.tip_index % len(tips)]}", "💡")]
                     if CATALOG[category]["lower_impact"]:
-                        st.session_state.toasts = [("+20 eco points for a reuse, repair or reusable choice!", "🌱")]
+                        st.session_state.toasts.insert(0, ("+20 eco points for a reuse, repair or reusable choice! Your Turtle leaf is drawing now.", "🌱"))
                     st.rerun()
             except ValueError as error:
                 st.error(str(error))
@@ -225,14 +242,15 @@ with entry:
             earned = badges(monthly)
             for badge in earned:
                 st.success(f"🏅 {badge}")
+            # Turtle graphics appear only when the month includes an eco-friendly result.
             if totals["lower"]:
-                artwork = ROOT / "assets/turtle/leaf.svg"
-                if artwork.exists():
-                    st.image(str(artwork), caption="A Turtle leaf for a reuse, repair or reusable choice.", width=200)
-                else:
-                    st.info("Run tools/draw_rewards.py to generate the Turtle leaf.")
-            if not earned:
-                ui.empty_state("🌱", "Your next achievement starts with a thoughtful choice.")
+                ui.turtle_art("leaf", f"{totals['lower']} reuse, repair or reusable choice{'s' if totals['lower'] != 1 else ''} this month.")
+            if earned:
+                ui.turtle_art("badge", " · ".join(earned))
+            if monthly and float(totals["co2"]) <= carbon_goal:
+                ui.turtle_art("footprint", f"{totals['co2']:,.2f} kg of your {carbon_goal:,} kg goal.")
+            if not earned and not totals["lower"]:
+                ui.empty_state("🌱", "Your next achievement starts with a thoughtful choice. Log a reuse, repair or reusable purchase to watch Turtle draw a leaf.")
             with st.expander("See badge rules"):
                 st.write("Eco Saver: at least 3 purchases and a monthly estimated footprint of 50 kg CO₂e or less.")
                 st.write("Low Impact Shopper: at least 3 reuse, repair or reusable choices, making up at least 60% of the month. This rewards habits, not verified emissions savings.")
@@ -331,19 +349,18 @@ with insights:
     change.metric("Change from previous month", f"INR {detail['spend_change']:+,.2f}" if detail["spend_change"] is not None else "No prior entries")
     st.caption("Compared with the previous calendar month, using logged entries only. Empty months mean no entries, not verified zero spending. Goals use your current saved preferences; these are not forecasts.")
     trend = monthly_trend(records, insight_month)
-    ui.section("🌳", "Mascot expression bar", "See how the tree would react across the six months shown.")
-    expression_history = []
-    for row in trend:
-        mood = ui.tree_mood(float(row["co2"]), float(carbon_goal), float(wish_totals["co2_not_added"]))
-        expression_history.append({
-            "Month": row["month"],
-            "Expression": ui.TREE_MOOD_LABELS[mood],
-            "Comment": ui.TREE_MOOD_COMMENTS[mood],
-        })
-    st.altair_chart(charts.tree_expression_bar(expression_history, ink), theme=None, width="stretch")
+    # Pip takes centre stage: growth from goal history, mood from the selected month.
+    insight_totals = detail["current"]
+    insight_state = mascot.pet_state(insight_totals["co2"], carbon_goal, insight_totals["spend"], budget, wish_totals["co2_not_added"])
+    ui.section("🪴", f"{mascot.NAME}'s growth & mood", "Pip grows new leaves when months stay inside your goals, and wilts when purchases go over them.")
+    ui.html(pet_ui.insights_stage(insight_state, pet_stage))
+    st.caption("Tap Pip for a tip. Growth points: +3 for each month within the CO₂e goal, +1 within the spending goal, −2 for a month over the CO₂e goal, "
+               "+1 per reuse, repair or reusable choice and +2 per skipped wishlist item. Moods are encouragement, not measured emissions or verified savings.")
+    ui.section("🎚️", "Mood history", "How Pip felt across the six months shown.")
+    expression_history = mascot.mood_history(trend, carbon_goal, budget, wish_totals["co2_not_added"])
+    st.altair_chart(charts.mood_history_bar(expression_history, ink), theme=None, width="stretch")
     selected_expression = next(item for item in expression_history if item["Month"] == insight_month)
-    st.info(f"{selected_expression['Month']} · {selected_expression['Expression']}: {selected_expression['Comment']}")
-    st.caption("Each month uses its estimated CO₂e, your current goal, and the same skipped-wishlist estimate as the corner mascot. Wishlist figures are estimates, not measured emissions or verified savings.")
+    st.info(f"{selected_expression['Month']} · {selected_expression['Mood']}: {selected_expression['Comment']}")
     measure = st.radio("Trend measure", ["Spending (INR)", "Estimated CO₂e (kg)"], horizontal=True)
     field = "spend" if measure == "Spending (INR)" else "co2"
     trend_col, mix_col = st.columns([1.6, 1], gap="large")
@@ -487,28 +504,8 @@ with about:
                 except SQLAlchemyError:
                     st.error("Account deletion failed. Please try again.")
 
-# Keep the signed-in tree companion and its Turtle animation in one viewport dock.
-if "tree_quote_index" not in st.session_state:
-    st.session_state.tree_quote_index = -1
-
-selected_month = summary(month_records(records, st.session_state.get("month", months[0])))
-tree_state = ui.tree_mood(
-    float(selected_month["co2"]),
-    float(carbon_goal),
-    float(wish_totals["co2_not_added"]),
-)
-with st.container(key="eco-tree-dock"):
-    st.caption(f"🌿 Hi, {account['username']}!")
-    ui.tree_mascot(
-        tree_state,
-        float(selected_month["co2"]),
-        float(carbon_goal),
-        float(wish_totals["co2_not_added"]),
-        animate=ui.motion_on(),
-        compact=True,
-    )
-    if st.button("💬 A little encouragement", key="eco_tree_quote"):
-        st.session_state.tree_quote_index = (st.session_state.tree_quote_index + 1) % len(ui.TREE_QUOTES)
-    if st.session_state.tree_quote_index >= 0:
-        quote = ui.TREE_QUOTES[st.session_state.tree_quote_index]
-        st.markdown(f'<div class="si-tree-quote" role="status">{quote}</div>', unsafe_allow_html=True)
+# Pip the plant pal lives in the bottom-right corner; a pet icon pops Pip out.
+insight_totals = summary(month_records(records, st.session_state.get("insight_month", months[0])))
+insight_pet = mascot.pet_state(insight_totals["co2"], carbon_goal, insight_totals["spend"], budget, wish_totals["co2_not_added"])
+pet_ui.render_dock(pet_ui.dock_payload(account["username"], dock_state, pet_stage, mascot.tips_for(dock_state["mood"], all_tips),
+                                       mascot.QUOTES, insight_state=insight_pet, motion=ui.motion_on() and not high_contrast))

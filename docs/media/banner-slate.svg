@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="ShopImpact — Shop mindful, grow greener. Pip the plant pal cheers in the centre of a slate studio layout.">
+<style>
+.pip {display:block;width:100%;height:auto;overflow:visible;--lid:0;--px:0;--py:0;--ink:#2B3338;}
+.pip .sh-shadow {fill:rgba(59,42,26,.18);}
+.pip .sh-all {transform-box:view-box;transform-origin:120px 250px;transform:scale(var(--grow,1));transition:transform .9s cubic-bezier(.34,1.56,.64,1);}
+.pip .sh-body {transform-box:view-box;transform-origin:120px 250px;}
+.pip .sh-potbody,.pip .sh-rim,.pip .sh-shoe > path:first-child,.pip .sh-glove {stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;}
+.pip .sh-vein {fill:none;stroke:#2F6B25;stroke-width:2.4;stroke-linecap:round;}
+.pip .sh-limb-o {fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round;}
+.pip .sh-limb {fill:none;stroke:#F7D46B;stroke-width:7.5;stroke-linecap:round;}
+.pip .sh-glove {fill:#FFFFFF;}
+.pip .sh-cuff,.pip .sh-finger {fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;}
+.pip .sh-sole {stroke:#FFFFFF;stroke-width:4;stroke-linecap:round;}
+.pip .sh-toe {fill:none;stroke:#FFFFFF;stroke-width:3;stroke-linecap:round;opacity:.85;}
+.pip .sh-shoe circle {fill:#FFFFFF;}
+.pip .sh-cheek {fill:#F59AA0;opacity:.75;transition:opacity .3s;}
+.pip .sh-pupil {transform:translate(calc(var(--px)*4px),calc(var(--py)*3px));transition:transform .12s linear;}
+.pip .sh-star {fill:#FFFFFF;display:none;}
+.pip .sh-lid {transform-box:fill-box;transform-origin:50% 0;transform:scaleY(var(--lid));}
+.pip .sh-over,.pip .sh-brow,.pip .sh-mouth,.pip .sh-line,.pip .sh-tongue,.pip .sh-tears,.pip .sh-sweat,.pip .sh-arms-hide,
+.pip .sh-smog,.pip .sh-sparkles,.pip .sh-zzz,.pip .sh-seed,.pip .sh-flowers,.pip .sh-leaf {display:none;}
+.pip .sh-mouth {fill:#5A2416;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;}
+.pip .sh-tongue {fill:#FF7E8E;}
+.pip .sh-line {fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
+.pip .sh-brow path {fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;}
+.pip .sh-hearts path {fill:#FF4F7B;stroke:var(--ink);stroke-width:2;}
+.pip .sh-spiral path {fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;}
+.pip .sh-squint path,.pip .sh-closed path {fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;}
+.pip .sh-tears path {fill:#8FD3FF;stroke:#2F7FB8;stroke-width:1.5;}
+.pip .sh-sweat {fill:#BEE7FF;stroke:#2F7FB8;stroke-width:1.6;}
+.pip .sh-smog circle {fill:#8D8A80;opacity:.5;}
+.pip .sh-sparkles path {fill:#FFD84D;stroke:var(--ink);stroke-width:1.6;}
+.pip .sh-zzz text {font:700 20px 'Fredoka','Nunito',sans-serif;fill:#6A8FD8;}
+.pip .sh-leaf {transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.34,1.56,.64,1),filter .6s;}
+.pip .sh-leaves {transform-box:view-box;transform-origin:120px 124px;transition:filter .6s;}
+
+/* moods */
+.pip[data-mood="thriving"] .m-thriving,.pip[data-mood="happy"] .m-happy,.pip[data-mood="calm"] .m-calm,
+.pip[data-mood="worried"] .m-worried,.pip[data-mood="sad"] .m-sad,.pip[data-mood="distressed"] .m-distressed {display:inline;}
+.pip[data-mood="thriving"] .sh-star,.pip[data-mood="thriving"] .sh-sparkles {display:inline;}
+.pip[data-mood="thriving"] .sh-shine {display:none;}
+.pip[data-mood="calm"] {--lid:.36;}
+.pip[data-mood="worried"] .sh-brow,.pip[data-mood="worried"] .sh-sweat {display:inline;}
+.pip[data-mood="worried"] .sh-leaf {transform:rotate(calc(var(--side) * 10deg));}
+.pip[data-mood="sad"] {--lid:.3;}
+.pip[data-mood="sad"] .sh-brow,.pip[data-mood="sad"] .sh-tears {display:inline;}
+.pip[data-mood="sad"] .sh-leaf {transform:rotate(calc(var(--side) * 26deg)) scaleY(.92);}
+.pip[data-mood="sad"] .sh-leaves {filter:sepia(.35) saturate(.75);}
+.pip[data-mood="distressed"] {--lid:.22;}
+.pip[data-mood="distressed"] .sh-brow,.pip[data-mood="distressed"] .sh-tears,.pip[data-mood="distressed"] .sh-smog,.pip[data-mood="distressed"] .sh-sweat {display:inline;}
+.pip[data-mood="distressed"] .sh-leaf {transform:rotate(calc(var(--side) * 48deg)) scaleY(.82);}
+.pip[data-mood="distressed"] .sh-leaves {filter:sepia(.85) saturate(.6) hue-rotate(-15deg);}
+.pip[data-mood="distressed"] .sh-pot {filter:saturate(.6);}
+
+/* growth stages: more leaves, then flowers */
+.pip[data-stage="seed"] .sh-seed {display:inline;}
+.pip[data-stage="seedling"] .sh-leaf-2,.pip[data-stage="seedling"] .sh-leaf-3 {display:inline;}
+.pip[data-stage="sapling"] .sh-leaf-1,.pip[data-stage="sapling"] .sh-leaf-2,.pip[data-stage="sapling"] .sh-leaf-3 {display:inline;}
+.pip[data-stage="leafy"] .sh-leaf-1,.pip[data-stage="leafy"] .sh-leaf-2,.pip[data-stage="leafy"] .sh-leaf-3,
+.pip[data-stage="leafy"] .sh-leaf-4,.pip[data-stage="leafy"] .sh-leaf-5 {display:inline;}
+.pip[data-stage="blooming"] .sh-leaf,.pip[data-stage="blooming"] .sh-flowers {display:inline;}
+
+/* interaction overlays (set by the page script; they win over the mood) */
+.pip[data-fx] .sh-mouth,.pip[data-fx] .sh-line,.pip[data-fx] .sh-tongue,.pip[data-fx] .sh-tears,.pip[data-fx] .sh-sweat,.pip[data-fx] .sh-brow {display:none;}
+.pip[data-fx="love"] .sh-hearts,.pip[data-fx="love"] .m-love {display:inline;}
+.pip[data-fx="love"] .sh-pupil,.pip[data-fx="love"] .sh-lid {display:none;}
+.pip[data-fx="love"] .sh-cheek {opacity:1;}
+.pip[data-fx="dizzy"] .sh-spiral,.pip[data-fx="dizzy"] .m-worried {display:inline;}
+.pip[data-fx="dizzy"] .sh-pupil,.pip[data-fx="dizzy"] .sh-lid {display:none;}
+.pip[data-fx="happy"] .sh-squint,.pip[data-fx="happy"] .m-thriving {display:inline;}
+.pip[data-fx="happy"] .sh-eye {display:none;}
+.pip[data-fx="sleepy"] .sh-closed,.pip[data-fx="sleepy"] .sh-zzz,.pip[data-fx="sleepy"] .m-calm {display:inline;}
+.pip[data-fx="sleepy"] .sh-eye {display:none;}
+.pip[data-fx="surprised"] .m-surprised {display:inline;}
+.pip[data-fx="shell"] .sh-arms-hide,.pip[data-fx="shell"] .m-calm {display:inline;}
+.pip[data-fx="shell"] .sh-arms {display:none;}
+
+@media (prefers-reduced-motion:no-preference) {
+  .pip .sh-body {animation:sh-breathe 3.4s ease-in-out infinite;}
+  .pip .sh-leaves {animation:sh-sway 4s ease-in-out infinite;}
+  .pip .sh-arm-l {transform-box:fill-box;transform-origin:100% 100%;animation:sh-wave-l 1.8s ease-in-out infinite;}
+  .pip .sh-arm-r {transform-box:fill-box;transform-origin:0% 100%;animation:sh-wave-r 1.8s ease-in-out infinite .9s;}
+  .pip .sh-lid {animation:sh-blink 5.2s infinite;}
+  .pip .sh-eye-r .sh-lid {animation-delay:.04s;}
+  .pip .sh-tears path {animation:sh-tear 1.6s ease-in infinite;}
+  .pip .sh-tears path:nth-child(2) {animation-delay:.5s;}
+  .pip .sh-sweat {animation:sh-tear 2.4s ease-in infinite;}
+  .pip .sh-smog circle {animation:sh-smog 6s ease-in-out infinite alternate;}
+  .pip .sh-smog circle:nth-child(2n) {animation-duration:8s;}
+  .pip .sh-sparkles path {transform-box:fill-box;transform-origin:center;animation:sh-twinkle 1.8s ease-in-out infinite;}
+  .pip .sh-sparkles path:nth-child(2) {animation-delay:.6s;} .pip .sh-sparkles path:nth-child(3) {animation-delay:1.2s;}
+  .pip .sh-zzz text {animation:sh-zzz 2.4s ease-in-out infinite;}
+  .pip .sh-zzz text:nth-child(2) {animation-delay:.4s;} .pip .sh-zzz text:nth-child(3) {animation-delay:.8s;}
+  .pip .sh-hearts path {transform-box:fill-box;transform-origin:center;animation:sh-beat .7s ease-in-out infinite;}
+  .pip .sh-spiral path {transform-box:fill-box;transform-origin:center;animation:sh-spin2 1s linear infinite;}
+  .pip .sh-flowers > g {animation:sh-twinkle 3s ease-in-out infinite;}
+  .pip[data-mood="distressed"] .sh-head {animation:sh-cough 2.8s ease-in-out infinite;}
+  .pip[data-mood="thriving"] .sh-body {animation:sh-hop 1.6s cubic-bezier(.34,1.56,.64,1) infinite;}
+  .pip[data-mood="sad"] .sh-arm,.pip[data-mood="distressed"] .sh-arm,.pip[data-mood="worried"] .sh-arm {animation-duration:4s;}
+}
+@keyframes sh-breathe {0%,100% {transform:scale(1,1);} 50% {transform:scale(1.015,1.03);}}
+@keyframes sh-hop {0%,60%,100% {transform:translateY(0) scale(1,1);} 30% {transform:translateY(-12px) scale(.98,1.04);} 70% {transform:translateY(0) scale(1.05,.95);}}
+@keyframes sh-sway {0%,100% {transform:rotate(-3deg);} 50% {transform:rotate(3deg);}}
+@keyframes sh-wave-l {0%,100% {transform:rotate(0);} 50% {transform:rotate(-16deg);}}
+@keyframes sh-wave-r {0%,100% {transform:rotate(0);} 50% {transform:rotate(16deg);}}
+@keyframes sh-blink {0%,90%,100% {transform:scaleY(var(--lid));} 94% {transform:scaleY(1);}}
+@keyframes sh-tear {0% {transform:translateY(0);opacity:0;} 15% {opacity:1;} 100% {transform:translateY(24px);opacity:0;}}
+@keyframes sh-smog {from {transform:translate(0,0);} to {transform:translate(10px,-8px);}}
+@keyframes sh-twinkle {0%,100% {transform:scale(.7);opacity:.6;} 50% {transform:scale(1.1);opacity:1;}}
+@keyframes sh-zzz {0% {transform:translate(0,0);opacity:0;} 30% {opacity:1;} 100% {transform:translate(8px,-14px);opacity:0;}}
+@keyframes sh-beat {0%,100% {transform:scale(1);} 50% {transform:scale(1.18);}}
+@keyframes sh-spin2 {to {transform:rotate(360deg);}}
+@keyframes sh-cough {0%,70%,100% {transform:translate(0,0);} 75% {transform:translate(-3px,2px);} 80% {transform:translate(3px,-1px);} 85% {transform:translate(-2px,1px);}}
+
+
+svg.pip{width:280px;height:306px;overflow:visible}
+.w{font:500 34px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#EEF2F4;letter-spacing:-1px} .w tspan{fill:#8C9BA3}
+.nav{font:400 15px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#B3C0C6} .on{fill:#FFFFFF}
+.h{font:600 46px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#FFFFFF;letter-spacing:-1.5px}
+.p{font:400 15px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#B3C0C6}
+.k{font:600 12px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#EEF2F4;letter-spacing:3px}
+.s{font:400 14px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#8C9BA3}
+.b{font:500 15px 'DM Sans','Segoe UI',Arial,sans-serif;fill:#EEF2F4}
+</style>
+<defs><radialGradient id="bg" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#5E6E76"/><stop offset=".55" stop-color="#44525A"/><stop offset="1" stop-color="#35424A"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="r"><rect width="1280" height="420" rx="10"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="1280" height="420" fill="url(#bg)"/><circle cx="60" cy="40" r="90" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/><circle cx="60" cy="40" r="150" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/><circle cx="60" cy="40" r="210" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/><circle cx="60" cy="40" r="270" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/><circle cx="220" cy="330" r="1.4" fill="#E2EAEE"><animate attributeName="opacity" values=".1;.6;.1" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="420" cy="60" r="1.2" fill="#E2EAEE"><animate attributeName="opacity" values=".1;.6;.1" dur="5s" begin="1s" repeatCount="indefinite"/></circle><circle cx="860" cy="90" r="1.6" fill="#E2EAEE"><animate attributeName="opacity" values=".1;.6;.1" dur="4.5s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="1010" cy="330" r="1.2" fill="#E2EAEE"><animate attributeName="opacity" values=".1;.6;.1" dur="3.8s" begin="2s" repeatCount="indefinite"/></circle><circle cx="1200" cy="120" r="1.5" fill="#E2EAEE"><animate attributeName="opacity" values=".1;.6;.1" dur="5.2s" begin="1.3s" repeatCount="indefinite"/></circle><circle cx="330" cy="180" r="1" fill="#E2EAEE"><animate attributeName="opacity" values=".1;.6;.1" dur="4.2s" begin="0.7s" repeatCount="indefinite"/></circle>
+<rect width="84" height="420" fill="#000" fill-opacity=".08"/><rect width="84" height="84" fill="#FFFFFF" fill-opacity=".06"/>
+<path d="M30 34H54M30 42H54M40 50H54" stroke="#EEF2F4" stroke-width="2" stroke-linecap="round"/>
+<text class="s" transform="translate(48 300) rotate(-90)">Goals</text><text class="s" transform="translate(48 230) rotate(-90)">Insights</text><text class="s" transform="translate(48 170) rotate(-90)">Pip</text>
+<text class="w" x="124" y="70">Sh<tspan>o</tspan>pImpact.</text><text class="nav on" x="470" y="64">Dashboard</text><text class="nav" x="566" y="64">Wishlist</text><text class="nav" x="646" y="64">Insights</text><text class="nav" x="726" y="64">Journey</text><text class="nav" x="806" y="64">History</text>
+<rect x="470" y="76" width="22" height="2" fill="#FFFFFF" transform="translate(32 0)"/>
+<rect x="1060" y="36" width="170" height="50" rx="4" fill="#5E6E77"/><text class="b" x="1093" y="66">Add a purchase</text>
+<text class="b" x="124" y="176">/03</text><rect x="124" y="190" width="200" height="2" fill="#FFFFFF" fill-opacity=".18"/><rect x="124" y="190" width="120" height="2" fill="#FFFFFF"/>
+<text class="b" x="124" y="228" style="font-weight:600">Monthly overview</text><text class="s" x="124" y="254">Live CO₂e estimates</text><text class="s" x="124" y="276">Python Turtle artwork</text><text class="s" x="124" y="298">Mindful wishlist</text>
+<ellipse cx="640" cy="368" rx="140" ry="14" fill="url(#sh)"/>
+<svg class="pip" x="500" y="80" width="280" height="306" viewBox="0 0 240 262" data-mood="thriving" data-stage="leafy" style="--grow:0.96" role="img" aria-label="Pip the plant pal cheering">
+<defs>
+<linearGradient id="bn-pot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE9A3"/><stop offset=".55" stop-color="#F7D46B"/><stop offset="1" stop-color="#E9B949"/></linearGradient>
+<linearGradient id="bn-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDB0"/><stop offset="1" stop-color="#F3CC5E"/></linearGradient>
+<linearGradient id="bn-leaf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4E9A3A"/><stop offset="1" stop-color="#93D46E"/></linearGradient>
+<linearGradient id="bn-shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0654E"/><stop offset="1" stop-color="#C93C2A"/></linearGradient>
+<g id="bn-lf"><path d="M0 0C-26 -12 -30 -52 0 -76C30 -52 26 -12 0 0Z" fill="url(#bn-leaf)" stroke="#2B3338" stroke-width="3" stroke-linejoin="round"/><path d="M0 -4L0 -66M0 -22L-10 -32M0 -38L10 -48M0 -52L-7 -59" fill="none" stroke="#2F6B25" stroke-width="2.4" stroke-linecap="round"/></g>
+<g id="bn-fl" fill="#FF8FB0" stroke="#2B3338" stroke-width="2.4"><circle cx="0" cy="-9" r="7"/><circle cx="8.5" cy="-3" r="7"/><circle cx="5.5" cy="7" r="7"/><circle cx="-5.5" cy="7" r="7"/><circle cx="-8.5" cy="-3" r="7"/><circle cx="0" cy="0" r="5" fill="#FFD84D"/></g>
+</defs>
+<ellipse class="sh-shadow" cx="120" cy="250" rx="70" ry="8"/>
+<g class="sh-all">
+<g class="sh-smog" aria-hidden="true"><circle cx="38" cy="62" r="17"/><circle cx="56" cy="48" r="21"/><circle cx="196" cy="42" r="19"/><circle cx="212" cy="58" r="14"/><circle cx="28" cy="110" r="12"/></g>
+<g class="sh-body">
+<g class="sh-legs">
+<path class="sh-limb-o" d="M102 212L97 236M138 212L143 236"/><path class="sh-limb" d="M102 212L97 236M138 212L143 236"/>
+<g class="sh-shoe sh-shoe-l"><path d="M76 240Q75 228 90 228L104 230Q110 240 105 247L80 247Q75 246 76 240Z" fill="url(#bn-shoe)"/><path class="sh-sole" d="M79 245L105 245"/><path class="sh-toe" d="M77 238Q80 231 88 231"/><circle cx="96" cy="234" r="1.6"/><circle cx="101" cy="235" r="1.6"/></g>
+<g class="sh-shoe sh-shoe-r"><path d="M164 240Q165 228 150 228L136 230Q130 240 135 247L160 247Q165 246 164 240Z" fill="url(#bn-shoe)"/><path class="sh-sole" d="M161 245L135 245"/><path class="sh-toe" d="M163 238Q160 231 152 231"/><circle cx="144" cy="234" r="1.6"/><circle cx="139" cy="235" r="1.6"/></g>
+</g>
+<g class="sh-leaves">
+<g transform="translate(120 122) rotate(-56)"><g class="sh-leaf sh-leaf-4" style="--side:-1"><use href="#bn-lf" transform="scale(.78)"/></g></g>
+<g transform="translate(120 122) rotate(56)"><g class="sh-leaf sh-leaf-5" style="--side:1"><use href="#bn-lf" transform="scale(.78)"/></g></g>
+<g transform="translate(120 122) rotate(-28)"><g class="sh-leaf sh-leaf-2" style="--side:-1"><use href="#bn-lf" transform="scale(.98)"/></g></g>
+<g transform="translate(120 122) rotate(28)"><g class="sh-leaf sh-leaf-3" style="--side:1"><use href="#bn-lf" transform="scale(.98)"/></g></g>
+<g transform="translate(116 122) rotate(-11)"><g class="sh-leaf sh-leaf-6" style="--side:-.6"><use href="#bn-lf" transform="scale(1.12)"/></g></g>
+<g transform="translate(124 122) rotate(13)"><g class="sh-leaf sh-leaf-7" style="--side:.6"><use href="#bn-lf" transform="scale(1.06)"/></g></g>
+<g transform="translate(120 122)"><g class="sh-leaf sh-leaf-1" style="--side:.25"><use href="#bn-lf" transform="scale(1.02)"/></g></g>
+<g class="sh-seed"><path class="sh-vein" d="M120 122L120 102"/>
+<g transform="translate(120 106) rotate(-50)"><use href="#bn-lf" transform="scale(.42)"/></g><g transform="translate(120 106) rotate(50)"><use href="#bn-lf" transform="scale(.42)"/></g></g>
+<g class="sh-flowers"><g transform="translate(118 40)"><use href="#bn-fl"/></g><g transform="translate(74 64) scale(.8)"><use href="#bn-fl"/></g><g transform="translate(168 68) scale(.75)"><use href="#bn-fl"/></g></g>
+</g>
+<g class="sh-arms">
+<g class="sh-arm sh-arm-l"><path class="sh-limb-o" d="M74 160Q52 150 46 120"/><path class="sh-limb" d="M74 160Q52 150 46 120"/>
+<circle class="sh-glove" cx="42" cy="104" r="16"/><path class="sh-cuff" d="M32 118Q44 126 54 116"/><path class="sh-finger" d="M34 98Q40 94 46 98M36 106Q42 102 48 106"/></g>
+<g class="sh-arm sh-arm-r"><path class="sh-limb-o" d="M166 160Q188 150 194 120"/><path class="sh-limb" d="M166 160Q188 150 194 120"/>
+<circle class="sh-glove" cx="198" cy="104" r="16"/><path class="sh-cuff" d="M208 118Q196 126 186 116"/><path class="sh-finger" d="M206 98Q200 94 194 98M204 106Q198 102 192 106"/></g>
+</g>
+<g class="sh-pot">
+<ellipse cx="120" cy="124" rx="50" ry="8" fill="#6B4423" stroke="#3B2A1A" stroke-width="3.5"/>
+<path class="sh-potbody" d="M70 140L170 140L156 211Q154 218 147 218L93 218Q86 218 84 211Z" fill="url(#bn-pot)"/>
+<path d="M150 140L170 140L156 211Q154 218 147 218L140 218Q150 180 150 140Z" fill="#E2AE3C" opacity=".55"/>
+<rect class="sh-rim" x="60" y="122" width="120" height="22" rx="9" fill="url(#bn-rim)"/>
+<path d="M68 128L120 128" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="M80 150Q78 175 86 200" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
+</g>
+<g class="sh-head">
+<ellipse class="sh-cheek" cx="86" cy="184" rx="9" ry="5.5"/><ellipse class="sh-cheek" cx="154" cy="184" rx="9" ry="5.5"/>
+<g class="sh-eye sh-eye-l"><g class="sh-pupil"><ellipse cx="102" cy="168" rx="8" ry="11" fill="#2A1C10"/><circle class="sh-shine" cx="99" cy="163" r="3.4" fill="#FFFFFF"/><circle cx="105" cy="173" r="1.5" fill="#FFFFFF"/>
+<path class="sh-star" d="M99 157L100.4 161.6L105 163L100.4 164.4L99 169L97.6 164.4L93 163L97.6 161.6Z"/></g>
+<ellipse class="sh-lid" cx="102" cy="167" rx="10.5" ry="13" fill="#F9DD80"/></g>
+<g class="sh-eye sh-eye-r"><g class="sh-pupil"><ellipse cx="138" cy="168" rx="8" ry="11" fill="#2A1C10"/><circle class="sh-shine" cx="135" cy="163" r="3.4" fill="#FFFFFF"/><circle cx="141" cy="173" r="1.5" fill="#FFFFFF"/>
+<path class="sh-star" d="M135 157L136.4 161.6L141 163L136.4 164.4L135 169L133.6 164.4L129 163L133.6 161.6Z"/></g>
+<ellipse class="sh-lid" cx="138" cy="167" rx="10.5" ry="13" fill="#F9DD80"/></g>
+<g class="sh-over sh-hearts"><path d="M102 178C89 170 90 157 97 158C99.5 158 102 160 102 163C102 160 104.5 158 107 158C114 157 115 170 102 178Z"/><path d="M138 178C125 170 126 157 133 158C135.5 158 138 160 138 163C138 160 140.5 158 143 158C150 157 151 170 138 178Z"/></g>
+<g class="sh-over sh-spiral"><path d="M102 168m-2 0a2 2 0 1 1 4 0a5 5 0 1 1 -9 0a8 8 0 1 1 15 0"/><path d="M138 168m-2 0a2 2 0 1 1 4 0a5 5 0 1 1 -9 0a8 8 0 1 1 15 0"/></g>
+<g class="sh-over sh-squint"><path d="M93 171Q102 158 111 171"/><path d="M129 171Q138 158 147 171"/></g>
+<g class="sh-over sh-closed"><path d="M93 167Q102 175 111 167"/><path d="M129 167Q138 175 147 167"/></g>
+<g class="sh-brow"><path d="M89 153L111 145"/><path d="M151 153L129 145"/></g>
+<path class="sh-mouth m-thriving" d="M103 182Q120 206 137 182Q120 189 103 182Z"/>
+<path class="sh-tongue m-thriving" d="M111 195Q120 202 129 195Q120 190 111 195Z"/>
+<path class="sh-mouth m-happy" d="M107 183Q120 200 133 183Q120 189 107 183Z"/>
+<path class="sh-line m-calm" d="M110 187Q120 195 130 187"/>
+<path class="sh-line m-worried" d="M105 193Q110 187 115 193T125 193T135 191"/>
+<path class="sh-line m-sad" d="M108 198Q120 185 132 198"/>
+<ellipse class="sh-mouth m-distressed" cx="120" cy="195" rx="7.5" ry="9.5"/>
+<ellipse class="sh-mouth m-surprised" cx="120" cy="193" rx="5.5" ry="7"/>
+<path class="sh-mouth m-love" d="M103 182Q120 204 137 182Q120 190 103 182Z"/>
+<g class="sh-tears"><path d="M95 178Q91 188 95 192Q99 188 95 178Z"/><path d="M145 178Q141 188 145 192Q149 188 145 178Z"/></g>
+<path class="sh-sweat" d="M164 144Q156 158 164 162Q172 158 164 144Z"/>
+</g>
+<g class="sh-arms-hide">
+<path class="sh-limb-o" d="M74 160Q76 182 96 176M166 160Q164 182 144 176"/><path class="sh-limb" d="M74 160Q76 182 96 176M166 160Q164 182 144 176"/>
+<circle class="sh-glove" cx="102" cy="168" r="15"/><circle class="sh-glove" cx="138" cy="168" r="15"/>
+<path class="sh-finger" d="M94 164Q100 160 106 164M134 164Q140 160 146 164"/>
+</g>
+</g>
+<g class="sh-sparkles" aria-hidden="true"><path d="M24 150L28 160L38 164L28 168L24 178L20 168L10 164L20 160Z"/><path d="M218 150L221 158L229 161L221 164L218 172L215 164L207 161L215 158Z"/><path d="M200 24L202 30L208 32L202 34L200 40L198 34L192 32L198 30Z"/></g>
+<g class="sh-zzz" aria-hidden="true"><text x="180" y="100">z</text><text x="196" y="80">z</text><text x="212" y="58">Z</text></g>
+</g>
+</svg>
+<rect x="880" y="140" width="232" height="38" rx="5" fill="#FFFFFF" fill-opacity=".08"/><text class="b" x="896" y="165">🌱 Meet Pip, your plant pal</text>
+<text class="h" x="880" y="232">Shop mindful,</text><text class="h" x="880" y="284">grow greener</text>
+<text class="p" x="880" y="318">A conscious shopping journal in Python and Streamlit.</text>
+<text class="p" x="880" y="340">Pip grows when you stay inside your goals.</text>
+</g>
+<rect x=".5" y=".5" width="1279" height="419" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+</svg>

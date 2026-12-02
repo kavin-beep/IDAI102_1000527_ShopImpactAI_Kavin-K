@@ -1,15 +1,15 @@
-"""Earthy Altair charts. Every colour is paired with a text label or tooltip."""
+"""Soft studio-palette Altair charts. Every colour is paired with a text label or tooltip."""
 import altair as alt
 import pandas as pd
 from ui import CATEGORY_COLORS
 
-FONT = "Inter"
+FONT = "DM Sans"
 SCALE = alt.Scale(domain=list(CATEGORY_COLORS), range=list(CATEGORY_COLORS.values()))
 
 
 def _style(chart, ink):
     """Apply shared transparent styling and readable axis and legend colors."""
-    grid = "rgba(148,163,209,.18)" if ink != "#0F2E25" else "rgba(15,94,72,.10)"
+    grid = "rgba(127,140,148,.22)" if ink != "#0F2E25" else "rgba(15,94,72,.10)"
     return (chart.configure(background="transparent", font=FONT)
             .configure_axis(labelColor=ink, titleColor=ink, gridColor=grid, domain=False, ticks=False,
                             labelFontSize=12, titleFontSize=12, titleFontWeight=600, labelPadding=8)
@@ -53,29 +53,30 @@ def trend_area(months, values, measure, ink):
     """Build a six-month trend chart with a gradient area and point tooltips."""
     data = pd.DataFrame({"Month": months, "Value": values})
     gradient = alt.Gradient(gradient="linear", x1=1, x2=1, y1=1, y2=0, stops=[
-        alt.GradientStop(color="rgba(163,197,133,0.02)", offset=0),
-        alt.GradientStop(color="rgba(163,197,133,0.30)", offset=0.5),
-        alt.GradientStop(color="rgba(232,176,74,0.60)", offset=1)])
+        alt.GradientStop(color="rgba(220,230,234,0.0)", offset=0),
+        alt.GradientStop(color="rgba(159,216,180,0.18)", offset=0.5),
+        alt.GradientStop(color="rgba(220,230,234,0.45)", offset=1)])
     base = alt.Chart(data).encode(x=alt.X("Month:N", sort=None, title=None, axis=alt.Axis(labelAngle=0)))
     area = base.mark_area(interpolate="monotone", color=gradient,
-                          line={"color": "#E8B04A", "strokeWidth": 3}).encode(y=alt.Y("Value:Q", title=measure))
-    dots = base.mark_point(filled=True, size=110, color="#A3C585", stroke="#17140F", strokeWidth=2, opacity=1).encode(
+                          line={"color": "#DCE6EA", "strokeWidth": 2.5}).encode(y=alt.Y("Value:Q", title=measure))
+    dots = base.mark_point(filled=True, size=110, color="#9FD8B4", stroke="#3E4B53", strokeWidth=2, opacity=1).encode(
         y="Value:Q", tooltip=[alt.Tooltip("Month:N"), alt.Tooltip("Value:Q", title=measure, format=",.2f")])
     return _style((area + dots).properties(height=320), ink)
 
 
-def tree_expression_bar(rows, ink):
-    """Build a six-month color bar for the tree's expression and fixed explanations."""
+def mood_history_bar(rows, ink):
+    """Six-month colour bar of Pip's mood, with each month's score and fixed comment."""
+    import mascot
     data = pd.DataFrame(rows)
-    data["Lane"] = "Expression"
-    expressions = ["Happy", "Proud", "Concerned"]
-    colors = ["#A3C585", "#E8B04A", "#E07A5F"]
-    chart = alt.Chart(data).mark_rect(cornerRadius=6).encode(
+    data["Lane"] = "Mood"
+    labels = [mascot.MOOD_LABELS[key] for key in mascot.MOOD_KEYS]
+    colors = [mascot.MOOD_COLORS[key] for key in mascot.MOOD_KEYS]
+    chart = alt.Chart(data).mark_rect(cornerRadius=8).encode(
         x=alt.X("Month:N", sort=None, title=None, axis=alt.Axis(labelAngle=0)),
         y=alt.Y("Lane:N", title=None, axis=None, scale=alt.Scale(paddingInner=0.12, paddingOuter=0)),
-        color=alt.Color("Expression:N", scale=alt.Scale(domain=expressions, range=colors),
-                        legend=alt.Legend(title="Mascot expression", orient="bottom", columns=3)),
-        tooltip=[alt.Tooltip("Month:N"), alt.Tooltip("Expression:N"),
-                 alt.Tooltip("Comment:N", title="Why the tree looks this way")],
+        color=alt.Color("Mood:N", scale=alt.Scale(domain=labels, range=colors),
+                        legend=alt.Legend(title="Pip's mood", orient="bottom", columns=6)),
+        tooltip=[alt.Tooltip("Month:N"), alt.Tooltip("Mood:N"), alt.Tooltip("Score:Q", title="Mood score (0–100)"),
+                 alt.Tooltip("Comment:N", title="Why Pip feels this way")],
     )
-    return _style(chart.properties(height=68), ink)
+    return _style(chart.properties(height=72), ink)

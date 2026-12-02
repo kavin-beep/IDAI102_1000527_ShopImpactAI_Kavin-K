@@ -1,8 +1,9 @@
-"""Generate a leaf with Python turtle navigation; optionally show real Turtle.
+"""Generate ShopImpact's reward art with Python turtle: a leaf, a footprint and a badge.
 
-Default SVG export uses turtle.TNavigator for genuine forward/turn geometry
+Default SVG export uses turtle.TNavigator for genuine forward/turn/circle geometry
 without creating a Tk window. --preview runs the same commands on turtle.Turtle.
-The app displays the committed SVG, so its cloud server does not need Tk.
+The app displays the committed SVGs and replays each pen stroke in order, so the
+browser shows the Turtle drawing itself; the cloud server does not need Tk.
 """
 import argparse
 from pathlib import Path
@@ -18,7 +19,7 @@ class SvgTurtle(turtle.TNavigator):
         self.drawing = True
         self.paths = []
         self.current = []
-        self.colour = "#28644F"
+        self.colour = "#5EF2B0"
         self.width = 3
 
     def _goto(self, end):
@@ -54,33 +55,36 @@ class SvgTurtle(turtle.TNavigator):
         self.flush()
         self.width = width
 
-    def svg(self):
-        """Serialize saved strokes as accessible SVG markup."""
+    def svg(self, title, pad=22):
+        """Serialize saved strokes as accessible SVG markup sized to the drawing."""
         self.flush()
-        parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-125 -165 260 235" role="img" aria-labelledby="title">',
-                 '<title id="title">Turtle leaf reward for a lower-factor shopping choice</title>',
-                 '<rect x="-125" y="-165" width="260" height="235" rx="24" fill="#EAEFE5"/>']
-        for points, colour, width in self.paths:
+        xs = [x for points, _, _ in self.paths for x, _ in points]
+        ys = [-y for points, _, _ in self.paths for _, y in points]
+        left, top = min(xs) - pad, min(ys) - pad
+        width, height = max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad
+        parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{left:.0f} {top:.0f} {width:.0f} {height:.0f}" role="img" aria-label="{title}">',
+                 f'<title>{title}</title>']
+        for points, colour, width_ in self.paths:
             coordinates = " ".join(f"{x:.2f},{-y:.2f}" for x, y in points)
-            parts.append(f'<polyline points="{coordinates}" fill="none" stroke="{colour}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>')
+            parts.append(f'<polyline points="{coordinates}" fill="none" stroke="{colour}" stroke-width="{width_}" stroke-linecap="round" stroke-linejoin="round"/>')
         parts.append('</svg>')
-        return "\n".join(parts)
+        return chr(10).join(parts)
 
 
 def draw_leaf(pen):
-    """One drawing recipe usable by the SVG adapter and desktop Turtle."""
-    pen.pencolor("#28644F")
+    """A leaf: two curved sides from repeated forward steps and left turns, then veins."""
+    pen.pencolor("#5EF2B0")
     pen.pensize(5)
     pen.penup()
     pen.goto(-70, -40)
     pen.setheading(0)
     pen.pendown()
-    # Two curved sides: repeated forward steps and left turns.
     for _ in range(2):
         for _ in range(60):
             pen.forward(3)
             pen.left(1.5)
         pen.left(90)
+    pen.pencolor("#9BE38B")
     pen.penup()
     pen.goto(-85, -55)
     pen.setheading(45)
@@ -96,24 +100,118 @@ def draw_leaf(pen):
             pen.forward(22)
 
 
+def draw_footprint(pen):
+    """A light footprint: an egg-shaped sole traced point by point, five toes and a sprout."""
+    import math
+    pen.pencolor("#6FA8FF")
+    pen.pensize(5)
+    pen.penup()
+    for step in range(0, 361, 6):        # sole: an ellipse that is wider at the ball of the foot
+        t = math.radians(step)
+        x = 40 * math.cos(t) * (0.82 + 0.18 * math.sin(t))
+        y = 66 * math.sin(t)
+        pen.goto(x, y)
+        pen.pendown()
+    pen.pencolor("#5EF2B0")
+    pen.pensize(4)
+    for angle, radius in [(124, 14), (100, 11), (80, 9.5), (62, 8.5), (45, 7.5)]:
+        t = math.radians(angle)
+        x, y = 54 * math.cos(t), 90 * math.sin(t)
+        pen.penup()
+        pen.goto(x, y - radius)
+        pen.setheading(0)
+        pen.pendown()
+        pen.circle(radius)
+    pen.pencolor("#9BE38B")              # a small sprout growing inside the footprint
+    pen.pensize(3)
+    pen.penup()
+    pen.goto(0, -42)
+    pen.setheading(90)
+    pen.pendown()
+    pen.forward(58)
+    for heading, bend in ((150, -1), (30, 1)):
+        pen.penup()
+        pen.goto(0, -2)
+        pen.setheading(heading)
+        pen.pendown()
+        pen.circle(bend * 16, 120)
+        pen.left(bend * 60)
+        pen.circle(bend * 16, 120)
+
+
+def draw_badge(pen):
+    """An eco rosette: a scalloped ring, a five-point star and two ribbon tails."""
+    import math
+    pen.pencolor("#F5C76B")
+    pen.pensize(4)
+    ring, bumps = 62, 18
+    chord = 2 * ring * math.sin(math.pi / bumps)
+    pen.penup()
+    pen.goto(ring, 0)
+    pen.pendown()
+    for index in range(bumps):     # scalloped edge: a half-circle bulging outward on every chord
+        angle = index * 360 / bumps
+        pen.setheading(angle + 180 / bumps)   # start pointing outward; the arc ends on the next ring point
+        pen.circle(chord / 2, 180)
+        pen.goto(ring * math.cos(math.radians(angle + 360 / bumps)), ring * math.sin(math.radians(angle + 360 / bumps)))
+    pen.pencolor("#5EF2B0")
+    pen.penup()
+    pen.goto(0, -50)
+    pen.setheading(0)
+    pen.pendown()
+    pen.circle(50)
+    pen.pencolor("#E9DCC0")
+    pen.pensize(5)
+    pen.penup()
+    pen.goto(-34, 10)
+    pen.setheading(0)
+    pen.pendown()
+    for _ in range(5):           # star: forward and 144-degree turns
+        pen.forward(68)
+        pen.right(144)
+    pen.pencolor("#6FA8FF")
+    pen.pensize(5)
+    for side in (-1, 1):
+        pen.penup()
+        pen.goto(side * 22, -66)
+        pen.setheading(-90 + side * 18)
+        pen.pendown()
+        pen.forward(58)
+        pen.setheading(90 + side * 40)
+        pen.forward(22)
+        pen.setheading(-90 - side * 40)
+        pen.forward(22)
+
+
+DRAWINGS = {
+    "leaf": (draw_leaf, "Turtle leaf reward for a reuse, repair or reusable shopping choice"),
+    "footprint": (draw_footprint, "Turtle footprint for a month within the estimated CO2e goal"),
+    "badge": (draw_badge, "Turtle rosette for an earned ShopImpact badge"),
+}
+
+
 def main():
-    """Generate the reward SVG and optionally preview the same drawing with Tk Turtle."""
+    """Generate every reward SVG and optionally preview them with Tk Turtle."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", action="store_true", help="Draw using desktop turtle.Turtle (requires Tk)")
     args = parser.parse_args()
-    pen = SvgTurtle()
-    draw_leaf(pen)
-    target = Path(__file__).resolve().parents[1] / "assets/turtle/leaf.svg"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(pen.svg(), encoding="utf-8")
-    print(f"Generated {target}")
+    folder = Path(__file__).resolve().parents[1] / "assets/turtle"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, (recipe, title) in DRAWINGS.items():
+        pen = SvgTurtle()
+        recipe(pen)
+        target = folder / f"{name}.svg"
+        target.write_text(pen.svg(title), encoding="utf-8")
+        print(f"Generated {target}")
     if args.preview:
         screen = turtle.Screen()
-        screen.title("ShopImpact Turtle leaf")
-        screen.bgcolor("#EAEFE5")
+        screen.title("ShopImpact Turtle rewards")
+        screen.bgcolor("#0B1512")
         artist = turtle.Turtle()
         artist.speed(6)
-        draw_leaf(artist)
+        for recipe, _ in DRAWINGS.values():
+            artist.clear()
+            recipe(artist)
         artist.hideturtle()
         screen.mainloop()
 
