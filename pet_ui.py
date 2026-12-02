@@ -514,7 +514,7 @@ PET_CORE = r"""
     }
     let wasOpen = '0'; try { wasOpen = P.sessionStorage.getItem('pip-open') || '0'; } catch (e) {}
     if (!prev && wasOpen === '1') { S.greeted = true; open(true); }
-    if (!prev && wasOpen !== '1') { setTimeout(()=>{ if (!root.classList.contains('open')) root.classList.add('nudge'); }, 1800); }
+    if (!prev && wasOpen !== '1') { setTimeout(()=>{ if (!root.classList.contains('open')) { root.classList.add('nudge'); setTimeout(()=>root.classList.remove('nudge'), 6000); } }, 1800); }
   };
 })();
 """.replace("__ICON__", POT_ICON)

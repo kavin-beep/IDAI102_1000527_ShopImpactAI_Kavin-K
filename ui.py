@@ -35,8 +35,8 @@ CATEGORY_ICONS = {
     "New electronics": "💻", "Refurbished electronics": "🔋", "Single-use household goods": "🧴",
     "Reusable household goods": "🫙", "Repair services": "🧵",
 }
-NAV = [("Dashboard", "🌿 Dashboard"), ("Wishlist", "⏸️ Mindful wishlist"), ("Insights", "📈 Insights"),
-       ("Journey", "🏆 Eco journey"), ("History", "🧾 History & backups"), ("Guide", "📚 How it works")]
+NAV = [("Dashboard", "Dashboard"), ("Wishlist", "Mindful wishlist"), ("Insights", "Insights"),
+       ("Journey", "Eco journey"), ("History", "History & backups"), ("Guide", "How it works")]
 
 
 def theme_name():
@@ -58,6 +58,9 @@ def chart_ink(high_contrast=False):
 
 def theme_controls():
     """Theme and animation choices remain in this browser session."""
+    requested = st.query_params.get("theme")
+    if "visual_theme" not in st.session_state and requested in ("Normal", "Day", "Night"):
+        st.session_state.visual_theme = requested  # e.g. ?theme=Day opens the app in the Day theme
     with st.sidebar:
         with st.expander("🎨 Theme & animation", expanded=False):
             theme = st.selectbox("Theme", ["Normal", "Day", "Night"], key="visual_theme",
@@ -129,11 +132,23 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 .stApp [class*="st-key-card"] {background:var(--si-surface);border:1px solid var(--si-line);border-radius:var(--si-radius);padding:26px 28px;}
 .stApp .st-key-card_add {background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));box-shadow:var(--si-shadow);}
 .stApp [data-testid="stAlert"] {border-radius:var(--si-radius);}
+.stApp [data-testid="stAlert"] [data-testid="stAlertContainer"],.stApp [data-testid="stAlertContentInfo"] {background:var(--si-surface)!important;color:var(--si-ink)!important;}
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {background:var(--si-surface)!important;border:1px solid var(--si-line);border-left:3px solid var(--si-ink);}
+.stApp [data-testid="stAlertContentInfo"] p {color:var(--si-ink)!important;}
+.stApp [class*="st-key-card_glance"],.stApp [class*="st-key-card_trend"],.stApp [class*="st-key-card_mood"] {
+  background:radial-gradient(60% 80% at 30% 0%,rgba(255,255,255,.07),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 80px -50px rgba(0,0,0,.7);padding:22px 24px 14px;}
+.stApp [data-testid="stVegaLiteChart"] canvas,.stApp [data-testid="stVegaLiteChart"] svg {filter:drop-shadow(0 0 14px rgba(159,216,180,.16)) drop-shadow(0 18px 24px rgba(0,0,0,.25));}
 .stApp [data-testid="stDataFrame"] {border-radius:var(--si-radius);overflow:hidden;border:1px solid var(--si-line);}
 .stApp [data-testid="stVegaLiteChart"],.stApp [data-testid="stArrowVegaLiteChart"] {background:transparent;}
 .stApp [data-baseweb="input"],.stApp [data-baseweb="select"] > div,.stApp [data-baseweb="textarea"],.stApp [data-baseweb="base-input"] {
   border-radius:5px;background:rgba(0,0,0,.14);border-color:var(--si-line-2);}
 .stApp [data-baseweb="input"]:focus-within,.stApp [data-baseweb="select"] > div:focus-within {border-color:var(--si-ink);box-shadow:0 0 0 2px rgba(255,255,255,.12);}
+
+/* Dropdown menus and popovers: solid panels so options never blend into the page */
+[data-baseweb="popover"] [data-baseweb="menu"],[data-baseweb="popover"] ul[role="listbox"],[data-baseweb="popover"] > div > div {background:#46555D!important;}
+[data-baseweb="popover"] li[role="option"] {color:#EEF2F4!important;background:transparent;}
+[data-baseweb="popover"] li[role="option"]:hover,[data-baseweb="popover"] li[aria-selected="true"] {background:#5E6E77!important;}
 
 /* Buttons: matte slate rectangles, like "Start work" */
 .stApp button {border-radius:5px;font-weight:500;transition:transform .3s var(--si-ease),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .3s ease;}
@@ -160,7 +175,16 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 /* Hero: top bar, three columns with Pip centre stage, and an events/news strip */
 .si-hero {position:relative;overflow:hidden;border-radius:4px;margin-bottom:34px;color:var(--si-ink);isolation:isolate;border:1px solid var(--si-line);
   background:radial-gradient(48% 58% at 50% 52%,rgba(255,255,255,.12),transparent 70%),linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));box-shadow:0 60px 120px -60px rgba(0,0,0,.6);}
-.si-top {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:26px 38px;}
+.si-top {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:20px 30px;}
+.stApp [data-testid="stElementContainer"]:has(.si-pagebar) {position:sticky;top:.4rem;z-index:60;}
+.si-pagebar {border-radius:4px;border:1px solid var(--si-line);background:linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.6);backdrop-filter:blur(14px);}
+.si-pagebar .si-nav {flex-wrap:nowrap;}
+.si-nav a:focus-visible,.si-cta:focus-visible {outline:2px solid var(--si-ink);outline-offset:4px;}
+.stApp:has(.si-pagebar) [data-testid="stTabs"] [role="tablist"],.stApp:has(.si-pagebar) [data-testid="stTabs"] [data-baseweb="tab-list"],
+.stApp:has(.si-pagebar) [data-testid="stTabs"] [data-baseweb="tab-border"] {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);clip-path:inset(50%);padding:0!important;border:0!important;}
+.stApp:has(.si-pagebar) [data-testid="stTabs"] [role="tabpanel"] {padding-top:8px;}
+.stApp:has(.si-pagebar) [data-testid="stTabsScrollLeft"],.stApp:has(.si-pagebar) [data-testid="stTabsScrollRight"] {display:none!important;}
 .si-word {font-size:1.95rem;font-weight:500;letter-spacing:-.035em;color:var(--si-ink);}
 .si-nav {display:flex;justify-content:center;gap:34px;flex-wrap:wrap;}
 .si-nav a {position:relative;font-size:.93rem;color:var(--si-muted);text-decoration:none;cursor:pointer;padding:6px 0;transition:color .3s;}
@@ -170,7 +194,7 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 .si-cta,.si-btn {display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:4px;background:var(--si-raise);color:var(--si-ink)!important;text-decoration:none!important;
   font-size:.93rem;font-weight:500;cursor:pointer;transition:background .2s,transform .3s var(--si-ease);}
 .si-cta:hover,.si-btn:hover {background:var(--si-raise-2);transform:translateY(-2px);}
-.si-hero-body {display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:20px;padding:20px 38px 26px;min-height:440px;}
+.si-hero-body {display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:20px;padding:34px 38px 26px;min-height:460px;}
 .si-idx {font-size:1rem;margin:0 0 10px;color:var(--si-ink);}
 .si-idx-bar {height:2px;background:var(--si-line-2);max-width:210px;position:relative;margin-bottom:22px;}
 .si-idx-bar i {position:absolute;left:0;top:0;height:2px;background:var(--si-ink);}
@@ -248,14 +272,24 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 .si-empty span {display:block;font-size:2rem;margin-bottom:8px;}
 
 /* Python Turtle artwork, replayed stroke by stroke */
-.si-turtle-art {margin:10px 0 12px;padding:14px;border-radius:var(--si-radius);background:linear-gradient(180deg,#34414A,#2B353C);border:1px solid var(--si-line);text-align:center;}
-.si-turtle-art svg {width:100%;max-width:220px;height:auto;display:block;margin:0 auto;}
-.si-turtle-art figcaption {font-size:.84rem;color:#A9B6BD;margin-top:8px;line-height:1.45;}
+.si-turtle-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 12px;}
+.si-turtle-art {margin:0;padding:12px;border-radius:var(--si-radius);background:linear-gradient(180deg,#34414A,#2B353C);border:1px solid var(--si-line);text-align:center;}
+.si-turtle-art svg {width:100%;max-width:110px;height:auto;display:block;margin:0 auto;}
+.si-turtle-art figcaption {font-size:.76rem;color:#A9B6BD;margin-top:8px;line-height:1.45;}
 .si-turtle-art figcaption b {color:#EEF2F4;display:block;font-weight:600;}
 
 /* Journey */
 .si-level {position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:30px;color:var(--si-ink);}
-.si-level .si-big {font-size:3.2rem;width:110px;height:110px;border-radius:6px;display:grid;place-items:center;background:var(--si-chip);}
+.si-level .si-big {width:190px;height:auto;padding:6px;border-radius:6px;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);cursor:pointer;position:relative;}
+.stApp ol.si-evo {width:100%;box-sizing:border-box;list-style:none;display:flex!important;flex-direction:row;align-items:stretch;gap:8px;margin:14px 0 0;padding:0;overflow-x:auto;}
+.stApp .si-evo li {margin:0!important;flex:1 1 0;min-width:120px;text-align:center;padding:14px 10px 12px;border-radius:var(--si-radius);background:var(--si-surface);border:1px solid var(--si-line);transition:transform .4s var(--si-ease),background .3s;}
+.si-evo li:hover {transform:translateY(-4px);}
+.si-evo .si-evo-pip {width:86px;margin:0 auto 6px;}
+.si-evo b {display:block;font-size:.88rem;font-weight:600;color:var(--si-ink);}
+.si-evo small {color:var(--si-dim);font-size:.74rem;}
+.si-evo li.si-here {background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px var(--si-accent);}
+.si-evo li.si-next .si-evo-pip {filter:grayscale(.85) opacity(.45);}
+.si-evo-arrow {align-self:center;font-style:normal;color:var(--si-dim);}
 .si-level h2 {color:var(--si-ink);margin:2px 0;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;}
 .si-level p {margin:4px 0 0;color:var(--si-muted);}
 .si-level > div > p:first-child {font-size:.72rem;letter-spacing:.2em;color:var(--si-dim);}
@@ -314,6 +348,8 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
   .stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"],
   .stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"],
   .stApp [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"] {animation:si-rise .9s var(--si-ease) backwards;}
+  .stApp [data-testid="stElementContainer"]:has([data-testid="stDataFrame"]),.stApp [data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]) {animation:none!important;}
+  .stApp [data-testid="stVegaLiteChart"] {animation:si-fade 1.2s var(--si-ease) backwards .15s;}
   .stApp [data-testid="stVerticalBlock"] > :nth-child(2) {animation-delay:.05s;} .stApp [data-testid="stVerticalBlock"] > :nth-child(3) {animation-delay:.1s;}
   .stApp [data-testid="stVerticalBlock"] > :nth-child(4) {animation-delay:.15s;} .stApp [data-testid="stVerticalBlock"] > :nth-child(n+5) {animation-delay:.2s;}
   .stApp [data-testid="stMetric"] {transition:transform .5s var(--si-ease),background .3s ease;}
@@ -334,6 +370,7 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
   .si-turtle-art polyline {stroke-dasharray:1;animation:si-pen 2.6s var(--si-ease) backwards;animation-delay:calc(var(--i,0) * .22s);}
 }
 @keyframes si-rise {from {opacity:0;transform:translateY(24px);}}
+@keyframes si-fade {from {opacity:0;}}
 @keyframes si-enter {from {opacity:0;transform:translateY(40px) scale(.9);}}
 @keyframes si-pop {from {opacity:0;transform:scale(.92);}}
 @keyframes si-draw {from {stroke-dashoffset:var(--c);}}
@@ -346,7 +383,7 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 
 /* Responsive */
 @media (max-width:1100px) {
-  .si-hero-body {grid-template-columns:1fr 1fr;} .si-left {display:none;} .si-nav {display:none;}
+  .si-hero-body {grid-template-columns:1fr 1fr;} .si-left {display:none;} .si-pagebar .si-nav {gap:20px;} .si-top {gap:16px;padding:16px 20px;}
   .si-strip {grid-template-columns:1fr 1fr;} .si-tile {display:none!important;}
   .si-alts,.si-equiv {grid-template-columns:1fr 1fr;} .si-points {grid-template-columns:1fr 1fr;}
 }
@@ -354,7 +391,8 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
   .stApp {--si-rail:0px;}
   .stApp [data-testid="stMainBlockContainer"] {padding-top:4.5rem;padding-left:1rem;padding-right:1rem;}
   .stApp [data-testid="stHorizontalBlock"] {row-gap:1rem;}
-  .si-top {padding:20px;grid-template-columns:1fr auto;} .si-hero-body {grid-template-columns:1fr;padding:10px 20px 20px;min-height:0;text-align:center;}
+  .si-top {padding:14px 16px;grid-template-columns:1fr auto;} .si-pagebar .si-nav {grid-column:1/-1;grid-row:2;overflow-x:auto;justify-content:flex-start;gap:18px;padding-bottom:6px;}
+  .si-word {font-size:1.5rem;} .si-hero-body {grid-template-columns:1fr;padding:10px 20px 20px;min-height:0;text-align:center;}
   .si-right p {margin-left:auto;margin-right:auto;} .si-stage {max-width:240px;}
   .si-strip,.si-events {grid-template-columns:1fr;}
   .si-brand {min-height:420px;margin-right:0;} .si-brand > div {padding:22px;} .si-feats {display:none;}
@@ -369,6 +407,18 @@ html,body {background:#D3E2E8;}
 .stApp {--si-ink:#26323A;--si-muted:#4F616B;--si-dim:#6E808A;--si-line:rgba(38,50,58,.10);--si-line-2:rgba(38,50,58,.2);--si-surface:rgba(255,255,255,.5);--si-solid:#EEF4F6;
   --si-raise:#26323A;--si-raise-2:#34434C;--si-chip:rgba(38,50,58,.07);--si-accent:#5FB98A;--si-leaf-soft:rgba(95,185,138,.18);--si-bg-1:#E4EEF1;--si-bg-2:#CADCE3;}
 .stApp [data-testid="stSidebar"] {background:rgba(226,236,240,.96);}
+.stApp,.stApp [data-testid="stMarkdownContainer"],.stApp [data-testid="stWidgetLabel"],.stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stText"],.stApp [data-testid="stExpander"] summary,.stApp [data-testid="stExpander"] summary p,.stApp [data-testid="stHeadingWithActionElements"],
+.stApp [data-testid="stMetricLabel"] p,.stApp [data-testid="stMetricValue"] div,.stApp [data-testid="stRadio"] label,.stApp [data-testid="stCheckbox"] label,
+.stApp [data-testid="stMarkdownContainer"] li,.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {color:var(--si-ink);}
+.stApp input,.stApp textarea,.stApp [data-baseweb="select"] div,.stApp [data-baseweb="input"] input {color:var(--si-ink)!important;-webkit-text-fill-color:var(--si-ink);caret-color:var(--si-ink);}
+.stApp input::placeholder,.stApp textarea::placeholder {color:var(--si-dim)!important;-webkit-text-fill-color:var(--si-dim);}
+.stApp [data-testid="stNumberInput"] button {color:var(--si-ink);background:rgba(255,255,255,.5);}
+.si-avatar {color:#F2F6F7;}
+.stApp [data-testid="stMarkdownContainer"] a {color:#1F5F7A;}
+.stApp [data-testid="stCaptionContainer"] p {color:var(--si-muted);}
+.stApp [data-testid="stSlider"] div {color:var(--si-ink);}
+.stApp [data-testid="stAlertContentSuccess"] p,.stApp [data-testid="stAlertContentWarning"] p,.stApp [data-testid="stAlertContentError"] p {color:var(--si-ink)!important;}
 .si-cta,.si-btn,.stApp [data-testid="stBaseButton-secondary"],.stApp [data-testid="stBaseButton-secondaryFormSubmit"] {color:#F2F6F7!important;}
 .stApp [data-testid="stBaseButton-secondary"] p,.stApp [data-testid="stBaseButton-secondaryFormSubmit"] p {color:#F2F6F7;}
 .stApp [data-testid="stBaseButton-primary"],.stApp [data-testid="stBaseButton-primaryFormSubmit"] {background:#26323A;}
@@ -473,15 +523,21 @@ FX_CORE = r"""
     const btn = D.querySelector('[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] button, [data-testid="collapsedControl"] button');
     if (btn) btn.click();
   }
-  function goTab(name){
+  function goTab(name, stay){
     const tab = [...D.querySelectorAll('[role="tab"]')].find(t => t.textContent.includes(name));
-    if (tab) { tab.click(); tab.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
+    if (!tab) return; tab.click();
+    [80, 350, 900].forEach(ms => setTimeout(()=>P.dispatchEvent(new Event('resize')), ms));  /* tables and charts re-measure once visible */
+    const bar = D.querySelector('.si-pagebar'); if (!stay && bar) bar.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
   }
+  D.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target.closest && e.target.closest('.si-nav a,.si-cta,.si-btn,.si-news a'); if (t) { e.preventDefault(); t.click(); } });
   D.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('[data-si-tab],[data-tab],[data-act],[data-si-jump]'); if (!t) return;
     if (t.closest('#pip-root, .pip-overlay')) return;
-    const tab = t.dataset.siTab || t.dataset.tab; if (tab) { e.preventDefault(); goTab(tab); return; }
-    if (t.dataset.siJump) { e.preventDefault(); const el = D.querySelector('.st-key-' + t.dataset.siJump); if (el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); return; }
+    const jump = name => { const el = D.querySelector('.st-key-' + name); if (el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); };
+    const tab = t.dataset.siTab || t.dataset.tab;
+    if (tab) { e.preventDefault(); if (t.dataset.siJump) { goTab(tab, true); setTimeout(()=>jump(t.dataset.siJump), 300); } else goTab(tab); return; }
+    if (t.dataset.siJump) { e.preventDefault(); jump(t.dataset.siJump); return; }
     if (t.dataset.act === 'menu') openSidebar();
     if (t.dataset.act === 'pip') { const l = D.querySelector('.pip-launcher'); if (l) l.click(); }
   });
@@ -568,7 +624,6 @@ def html(markup):
 
 TURTLE_ART = {
     "leaf": "A Turtle leaf for a reuse, repair or reusable choice",
-    "footprint": "A light Turtle footprint: this month is within your CO₂e goal",
     "badge": "A Turtle rosette for every badge you earn",
 }
 
@@ -584,6 +639,13 @@ def turtle_art_markup(name, caption=""):
     title = escape(TURTLE_ART.get(name, "Turtle artwork"))
     note = f"<br>{escape(caption)}" if caption else ""
     return f'<figure class="si-turtle-art">{svg}<figcaption><b>{title}</b>Drawn by Python Turtle{note}</figcaption></figure>'
+
+
+def turtle_gallery(items):
+    """Show earned Turtle drawings side by side as compact tiles; each replays its Turtle pen path."""
+    tiles = "".join(turtle_art_markup(name, caption) for name, caption in items)
+    if tiles:
+        html(f'<div class="si-turtle-row">{tiles}</div>')
 
 
 def turtle_art(name, caption=""):
@@ -625,15 +687,12 @@ def hero(username, level, streak, skips, month_label, pet_markup, month, tip):
 
     month is a dict with spend, co2, budget, goal and count for the dashboard month.
     """
-    nav = "".join(f'<a data-si-tab="{key}" class="{"on" if key == "Dashboard" else ""}">{escape(key)}</a>' for key, _ in NAV)
     spend_share = month["spend"] / month["budget"] if month["budget"] else 0
     co2_share = month["co2"] / month["goal"] if month["goal"] else 0
     leaf = (ROOT / "assets/turtle/leaf.svg")
     tile = leaf.read_text(encoding="utf-8") if leaf.exists() else ""
     nxt = f"{level['to_next']} points to {escape(level['next_name'])}" if level["next_name"] else "Top level reached"
     html(f"""<section class="si-hero" aria-label="ShopImpact overview for {escape(month_label)}">
-<header class="si-top"><div class="si-word">{wordmark()}</div><nav class="si-nav" aria-label="Sections">{nav}</nav>
-<a class="si-cta" data-si-jump="card_add" role="button">Add a purchase</a></header>
 <div class="si-hero-body">
 <div class="si-left">
 <p class="si-idx">/{level['number']:02d}</p><div class="si-idx-bar" aria-hidden="true"><i style="width:{max(level['progress'], 0.04) * 100:.0f}%"></i></div>
@@ -661,6 +720,18 @@ def hero(username, level, streak, skips, month_label, pet_markup, month, tip):
 </section>""")
 
 
+def page_bar():
+    """The page switcher that replaces Streamlit's tab strip: wordmark, underline nav and a call to action.
+
+    Each link clicks the matching (visually hidden) Streamlit tab, so tab state and reruns work as before.
+    """
+    links = "".join(f'<a role="button" tabindex="0" data-si-tab="{escape(match)}" class="{"on" if short == "Dashboard" else ""}">{escape(short)}</a>'
+                    for short, match in NAV)
+    html(f"""<header class="si-top si-pagebar"><div class="si-word">{wordmark()}</div>
+<nav class="si-nav" aria-label="Pages">{links}</nav>
+<a class="si-cta" role="button" tabindex="0" data-si-tab="Dashboard" data-si-jump="card_add">Add a purchase</a></header>""")
+
+
 def section(icon, title, subtitle=""):
     """Render a consistent /01-style section heading, escaping user-visible text."""
     sub = f"<p>{escape(subtitle)}</p>" if subtitle else ""
@@ -683,8 +754,9 @@ def goal_rings(items):
         colors = ["#E8C872", "#E59A86"] if over else (["#9FD8B4", "#DCE6EA"] if index == 0 else ["#8FCFD6", "#B4A7E6"])
         ring = _arc(share, 92, 6, f"si-ring-{index}", colors)
         status = '<em class="si-over">Above goal</em>' if over else '<em class="si-ok">Within goal</em>'
+        amount = (f"{unit} {used:,.2f} of {unit} {goal:,.2f}" if unit == "INR" else f"{used:,.2f} {unit} of {goal:,.2f} {unit}")
         cards.append(f"""<div class="si-ring"><div class="si-ring-svg">{ring}<b>{share:.0%}</b></div>
-<div class="si-ring-txt"><strong>{icon} {escape(label)}</strong><span>{unit} {used:,.2f} of {unit} {goal:,.2f}</span><br>{status}</div></div>""")
+<div class="si-ring-txt"><strong>{icon} {escape(label)}</strong><span>{amount}</span><br>{status}</div></div>""")
     html(f'<div class="si-rings">{"".join(cards)}</div>')
 
 
@@ -715,15 +787,28 @@ def empty_state(icon, text):
     html(f'<div class="si-empty"><span aria-hidden="true">{icon}</span>{escape(text)}</div>')
 
 
-def level_card(level, levels):
-    """Show current level progress and the ordered path of available levels."""
+def level_card(level, levels, mood="happy"):
+    """Show the eco level as Pip's evolution: the current form large, and all five forms as an evolution path."""
+    import mascot
     width = max(level["progress"], 0.02) * 100
-    nxt = f"{level['to_next']} points to {escape(level['next_icon'])} {escape(level['next_name'])}" if level["next_name"] else "You've reached the top level — keep growing your forest!"
-    path = "".join(f'<span class="{"si-here" if n == level["name"] else ""}">{i} {escape(n)}</span>' for _, n, i in levels)
-    html(f"""<div class="si-level"><div class="si-big" aria-hidden="true">{level['icon']}</div>
-<div><p>LEVEL {level['number']} · {level['points']} ECO POINTS</p><h2>{escape(level['name'])}</h2><p>{nxt}</p>
-<div class="si-bar" role="img" aria-label="{level['progress']:.0%} of the way to the next level"><i style="width:{width:.1f}%"></i></div>
-<div class="si-path">{path}</div></div></div>""")
+    if level["next_name"]:
+        nxt = f"{level['to_next']} more eco points until Pip evolves into a {escape(level['next_name'])}"
+    else:
+        nxt = "Pip is fully evolved — keep growing your forest!"
+    current = mascot.growth_stage(mascot.STAGES[min(level["number"], len(mascot.STAGES)) - 1][0])
+    big = pet_ui.pet_svg("lv", mood, current, min_scale=1, label=f"Pip at eco level {level['number']}, {level['name']}")
+    steps = []
+    for index, (threshold, name, _) in enumerate(levels):
+        stage = mascot.growth_stage(mascot.STAGES[min(index, len(mascot.STAGES) - 1)][0])
+        state = "si-here" if index + 1 == level["number"] else ("si-done" if index + 1 < level["number"] else "si-next")
+        mini = pet_ui.pet_svg(f"ev{index}", "happy" if index + 1 <= level["number"] else "calm", stage, min_scale=1,
+                              label=f"Pip at level {index + 1}, {name}")
+        arrow = '<i class="si-evo-arrow" aria-hidden="true">→</i>' if index < len(levels) - 1 else ""
+        steps.append(f'<li class="{state}"><div class="si-evo-pip">{mini}</div><b>{escape(name)}</b><small>{threshold} pts</small></li>{arrow}')
+    html(f"""<div class="si-level"><div class="si-big pip-stagebox" title="Tap Pip for a tip">{big}<div class="pip-inline-bubble" role="status" aria-live="polite"></div></div>
+<div><p>LEVEL {level['number']} · {level['points']} ECO POINTS</p><h2>Pip is a {escape(level['name'])}</h2><p>{nxt}</p>
+<div class="si-bar" role="img" aria-label="{level['progress']:.0%} of the way to Pip's next evolution"><i style="width:{width:.1f}%"></i></div></div></div>
+<ol class="si-evo" aria-label="Pip's evolution path">{''.join(steps)}</ol>""")
 
 
 def points_grid(breakdown):

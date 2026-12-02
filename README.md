@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Python_Turtle-artwork-9FD8B4?style=flat-square&labelColor=3E4B53" alt="Python Turtle artwork"/>
   <img src="https://img.shields.io/badge/Mascot-Pip_the_plant_pal-F7D46B?style=flat-square&labelColor=3E4B53" alt="Mascot: Pip the plant pal"/>
   <img src="https://img.shields.io/badge/Neon-PostgreSQL-DCE6EA?style=flat-square&logo=postgresql&logoColor=white&labelColor=3E4B53" alt="Neon PostgreSQL"/>
-  <img src="https://img.shields.io/badge/Tests-114%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="114 tests passing"/>
+  <img src="https://img.shields.io/badge/Tests-116%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="116 tests passing"/>
 </p>
 
 ### 🌐 [Open the live Streamlit app →](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)
@@ -42,7 +42,7 @@ private shopping journal and never pretends that rough estimates are exact produ
 - Explain broad category estimates and everyday equivalents clearly.
 - Encourage reuse, repair and a mindful 7-day wishlist **without guilt**, using a friendly companion instead of warnings.
 - Provide private, persistent accounts and usable export, import and backup tools.
-- Verify the implementation with 114 automated tests and recorded browser checks.
+- Verify the implementation with 116 automated tests and recorded browser checks.
 
 ### Who I designed it for
 
@@ -55,7 +55,7 @@ for are **awareness, empowerment and fun**, not guilt.
 
 | Built with | Persistence | Checks | Release |
 | :---: | :---: | :---: | :---: |
-| Python 3.12 · Streamlit · Altair · Turtle | SQLite / Neon PostgreSQL | 114 tests passed locally · 2 Dec 2026 | Streamlit Community Cloud, deploys from `main` |
+| Python 3.12 · Streamlit · Altair · Turtle | SQLite / Neon PostgreSQL | 116 tests passed locally · 2 Dec 2026 | Streamlit Community Cloud, deploys from `main` |
 
 ---
 
@@ -67,10 +67,10 @@ for are **awareness, empowerment and fun**, not guilt.
 | --- | --- |
 | Input fields: product type, price, brand | **Dashboard → Add a purchase** (plus purchase date), with category icons and validation |
 | Real-time CO₂ impact calculation | A **live preview strip** recalculates `price × category multiplier` on every change |
-| Monthly dashboard of total spend and CO₂ | The hero's *This month* strip, KPI cards, category bars and donut, goal rings and a month-in-a-sentence summary |
+| Monthly dashboard of total spend and CO₂ | The hero's *This month* strip, KPI cards, glowing category bars and donut, goal rings and a month-in-a-sentence summary |
 | Fun badges ("Eco Saver", "Low Impact Shopper") | Fixed monthly rules in `logic.badges()` (plus *Repair Champion*), shown with a Turtle rosette |
 | Greener alternatives for each product type | Three ideas per category, named reuse and repair options with official links, and a *Compare a different choice* tool |
-| Turtle graphic for eco-friendly choices | `tools/draw_rewards.py` draws a **leaf**, a **footprint** and a **badge rosette** with Python `turtle`. The dashboard shows each one only when it is earned and replays the pen strokes in order |
+| Turtle graphic for eco-friendly choices | `tools/draw_rewards.py` draws a **leaf** and a **badge rosette** with Python `turtle`. The dashboard shows each one side by side only when it is earned and replays the pen strokes in order |
 
 ### 🪴 Pip, the interactive plant pal
 
@@ -79,16 +79,19 @@ for are **awareness, empowerment and fun**, not guilt.
 - **Touch effects:** stroke Pip to tickle its leaves (heart eyes), double-tap to make Pip **hide behind its gloves**, tap five times quickly to make Pip **dizzy**, or leave it alone and it **dozes off** (Zzz). Pip's **eyes follow your pointer**, it tilts in 3D, its gloves wave, and taps send out ripples and floating hearts.
 - **Expressions that follow your goals:** *Thriving* 🤩 → *Happy* 😊 → *Calm* 🙂 → *Worried* 😟 → *Sad* 😢 → *Wilting* 🥀. Pip's mood score falls when estimated CO₂e **or** spending goes past your goals. Its leaves droop and turn brown, tears and sweat appear, **smog clouds** gather, and Pip says which goal you went over. When a new purchase changes its mood, Pip pops out to react.
 - **Growth levels:** 🌰 Seed → 🌱 Seedling → 🪴 Sapling → 🌿 Leafy buddy → 🌸 Blooming champion. Each stage adds leaves, and the last one adds flowers. Each month within the CO₂e goal (+3) and within the spending goal (+1) helps Pip grow; a month over the CO₂e goal sets it back (−2). Reuse and repair choices (+1) and skipped wishlist items (+2) help too.
+- **Evolution on the Eco journey page:** the level card shows **Pip itself** instead of an emoji, and an evolution path (Seedling → Sprout → Sapling → Young tree → Forest keeper) shows Pip growing at each eco level, with future forms greyed out until you reach them.
 - **Insights pop-up:** opening **📈 Insights** brings Pip to the **centre of the screen** with its stage, a **pet mood bar**, a growth bar and a comment. The Insights page also has Pip's full **growth & mood** panel and a six-month **mood history** bar.
 
-<div align="center"><img src="docs/media/v4/08-pip-moods-stages.png" alt="Pip's six moods from thriving to wilting, and its five growth stages from seed to blooming champion" width="92%"/></div>
+<div align="center"><img src="docs/media/pages/15-pip-moods-stages.png" alt="Pip's six moods from thriving to wilting, and its five growth stages from seed to blooming champion" width="92%"/></div>
 
 ### 🎨 "Slate Studio" interface
 
-- **A gallery-style layout modelled on a modern 3D-studio landing page:** a thin **left rail** with a menu button (it opens the settings and goals drawer) and rotated quick links (*Pip*, *Insights*, *Goals*); a top bar with the **ShopImpact.** wordmark, an **underline nav** and a square **Add a purchase** button; a three-column hero with a **/03 index**, **Pip centre stage** on a soft spotlight, and a headline with a call to action; and a **This month | Turtle leaf | Tip of the day** strip along the bottom.
+- **A gallery-style layout modelled on a modern 3D-studio landing page:** a thin **left rail** with a menu button (it opens the settings and goals drawer) and rotated quick links (*Pip*, *Insights*, *Goals*); a three-column hero with a **/03 index**, **Pip centre stage** on a soft spotlight, and a headline with a call to action; and a **This month | Turtle leaf | Tip of the day** strip along the bottom.
+- **A page bar instead of tabs:** Streamlit's tab strip is replaced by a **sticky page bar** with the **ShopImpact.** wordmark, an **underline nav** (Dashboard · Wishlist · Insights · Journey · History · Guide) and an **Add a purchase** button. It stays at the top while you scroll and switches pages instantly.
+- **Cinematic charts:** category bars glow on faint tracks with labels that never clip, the donut has a soft outer halo and a large centre total, the six-month trend is a lit line over a gradient wash with value labels and a **dashed goal line**, and Pip's mood history is a timeline of glowing, mood-coloured orbs.
 - **An interactive background:** a matte slate canvas with a soft **spotlight that follows the pointer**, faint **concentric rings** with parallax, slow **drifting dust** that moves out of the pointer's way, and **ripples** where you tap.
 - **Type and surfaces:** DM Sans throughout, flat hairline panels, matte buttons, `/01`-style section indexes and gentle 3D tilt on tiles.
-- **Themes:** *Normal* (slate studio), *Day* (misty light) and *Night* (charcoal with teal light). **High contrast** and an **Animated scenery** switch are in the drawer, and the device's reduced-motion setting is respected everywhere.
+- **Themes:** *Normal* (slate studio), *Day* (misty light, with every label, input and paragraph in dark ink) and *Night* (charcoal with teal light). Add `?theme=Day` or `?theme=Night` to the app link to open it in that theme. **High contrast** and an **Animated scenery** switch are in the drawer, and the device's reduced-motion setting is respected everywhere.
 
 ### ⏸️ Habits, not guilt
 
@@ -103,19 +106,57 @@ for are **awareness, empowerment and fun**, not guilt.
 
 ---
 
-## 🖼️ Screens
+## 🖼️ Screens, page by page
 
+<sub>Screenshots use fictional purchases in an isolated local test account.</sub>
+
+### 🔐 Sign in
+<img src="docs/media/pages/01-sign-in.jpg" alt="Sign-in page: slate cover with Pip cheering beside the sign-in, create-account and recover tabs, with the left rail"/>
+
+### 🌿 Dashboard
 <table>
   <tr>
-    <td width="50%"><img src="docs/media/v4/01-sign-in.jpg" alt="Sign-in page: slate cover with Pip cheering, beside the sign-in form, with the left rail"/><br/><sub><b>Sign in</b> — slate cover with Pip; sign-in logic unchanged</sub></td>
-    <td width="50%"><img src="docs/media/v4/02-dashboard.jpg" alt="Home: wordmark, underline nav, month index, Pip centre stage, headline and call to action, and a this-month, Turtle leaf and tip strip"/><br/><sub><b>Home</b> — rail, nav, /03 index, Pip centre stage, this-month strip</sub></td>
+    <td width="50%"><img src="docs/media/pages/02-dashboard-hero.jpg" alt="Home hero with the month index, Pip thriving centre stage, headline and call to action, and the this-month, Turtle leaf and tip strip"/><br/><sub><b>Hero</b> — /03 index, Pip centre stage, this-month strip</sub></td>
+    <td width="50%"><img src="docs/media/pages/03-dashboard-overview.jpg" alt="Sticky page bar with wordmark, underline nav and Add a purchase button above the monthly overview, KPI cards and the add-a-purchase form"/><br/><sub><b>Page bar + monthly overview</b> — KPIs and the live estimate form</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/media/v4/05-insights-popup.jpg" alt="Insights opens with Pip centred on screen, showing its growth stage, mood bar, growth bar and a comment"/><br/><sub><b>Insights pop-up</b> — Pip jumps to the centre with growth and mood</sub></td>
-    <td><img src="docs/media/v4/06-growth-and-dock.jpg" alt="Pip's growth and mood panel with a pet mood bar and growth stages, and the corner dock open with Pip's greeting"/><br/><sub><b>Growth &amp; mood + corner dock</b> — pet mood bar, stages, greeting</sub></td>
+    <td><img src="docs/media/pages/04-dashboard-charts.jpg" alt="Glowing category bars and haloed donut, goal rings, badges and Turtle leaf and rosette tiles side by side"/><br/><sub><b>Your month at a glance</b> — cinematic charts, badges, Turtle art</sub></td>
+    <td><img src="docs/media/pages/13-pip-dock.jpg" alt="Pip popped out of the corner pot icon with a greeting, mood meter and Tip, Quote and Pet buttons"/><br/><sub><b>Pip's corner dock</b> — greeting, mood meter, tips and quotes</sub></td>
+  </tr>
+</table>
+
+### ⏸️ Mindful wishlist
+<img src="docs/media/pages/05-wishlist.jpg" alt="Wishlist with waiting, kept and CO2e-not-added totals, the add form and cooling-off cards with skip, buy and remove buttons"/>
+
+### 📈 Insights
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/pages/06-insights-popup.jpg" alt="Pip pops to the centre of the screen on Insights with its stage, comment, mood bar and growth bar"/><br/><sub><b>Pip pops to the centre</b> — stage, mood bar, growth bar</sub></td>
+    <td width="50%"><img src="docs/media/pages/07-insights-growth.jpg" alt="Pip's growth and mood panel with a pet mood bar, growth bar and five growth stages"/><br/><sub><b>Growth &amp; mood panel</b> — pet mood bar and stages</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="docs/media/v4/07-turtle-art.png" alt="Three Python Turtle drawings: a leaf, a footprint with a sprout and a scalloped badge rosette" width="80%"/><br/><sub><b>Python Turtle artwork</b> — leaf (reuse or repair choice) · footprint (month within the CO₂e goal) · rosette (badge earned). The app replays each pen stroke in order.</sub></td>
+    <td><img src="docs/media/pages/08-insights-mood-history.jpg" alt="Mood history timeline with glowing mood-coloured orbs and scores for six months"/><br/><sub><b>Mood history</b> — a timeline of glowing mood orbs</sub></td>
+    <td><img src="docs/media/pages/09-insights-trend.jpg" alt="Six-month spending trend with a lit line, value labels and a dashed goal line, beside a haloed category donut"/><br/><sub><b>Six-month trend</b> — lit line, value labels, dashed goal</sub></td>
+  </tr>
+</table>
+
+### 🏆 Eco journey
+<img src="docs/media/pages/10-journey.jpg" alt="Eco journey: Pip as a sapling with points to the next evolution, and an evolution path from seedling to forest keeper with future forms greyed out"/>
+
+### 🧾 History & backups
+<img src="docs/media/pages/11-history.jpg" alt="Purchase history with search, month, category and sort filters and a table with an estimated CO2e progress column"/>
+
+### 📚 How it works
+<img src="docs/media/pages/12-guide.jpg" alt="Guide page with the factor table, source links and privacy notes"/>
+
+### ☀️ Day theme
+<img src="docs/media/pages/14-day-theme.jpg" alt="Day theme: misty light canvas with dark text, the settings drawer with goals, and Pip thriving in the hero"/>
+
+### 🪴 Pip's moods and growth · 🐢 Python Turtle artwork
+<table>
+  <tr>
+    <td width="60%"><img src="docs/media/pages/15-pip-moods-stages.png" alt="Pip's six moods from thriving to wilting, and five growth stages from seed to blooming champion"/></td>
+    <td width="40%"><img src="docs/media/pages/16-turtle-art.png" alt="Two Python Turtle drawings: a leaf and a scalloped badge rosette"/><br/><sub>Leaf for a reuse or repair choice · rosette for an earned badge. The app replays each Turtle pen stroke in order.</sub></td>
   </tr>
 </table>
 
@@ -125,8 +166,6 @@ for are **awareness, empowerment and fun**, not guilt.
 <img src="docs/media/shopimpact-demo.gif" alt="Walkthrough of the earlier cinematic version with market footage" width="92%"/>
 <br/><sub>Kept for the design history in <a href="docs/design.md">docs/design.md</a>.</sub>
 </details>
-
-<sub>Screenshots use fictional purchases in an isolated local test account. The month shown is far over its spending goal, so Pip is wilting.</sub>
 
 ---
 
@@ -142,7 +181,7 @@ flowchart LR
     W -- skip --> J[Eco journey]
     B --> C[Python calculations]
     C --> D[Dashboard and Insights]
-    C --> T[Turtle leaf, footprint, badge]
+    C --> T[Turtle leaf and badge]
     C --> S[Pip: mood and growth]
     W --> S
     B --> J
@@ -168,11 +207,11 @@ flowchart LR
 | 🌿 **Dashboard** | Pick a month, add a purchase with a live estimate, and review charts, goal rings, badges, Turtle art, tips, equivalents and alternatives |
 | ⏸️ **Mindful wishlist** | Park a want for 7 days, then skip it or buy it |
 | 📈 **Insights** | Pip pops to the centre; growth & mood panel, mood history, six-month trend, category mix and goal balance |
-| 🏆 **Eco journey** | Level, eco points breakdown, lifetime milestones and monthly badges |
+| 🏆 **Eco journey** | Pip's evolution path by eco level, points breakdown, lifetime milestones and monthly badges |
 | 🧾 **History & backups** | Search, filter, sort, edit, delete, export CSV, and back up or restore JSON |
 | 📚 **How it works** | Assumptions, factor table, privacy notes and estimate recalculation |
 
-The hero's nav links and the rail's quick links jump straight to these tabs. Pip's pet icon sits in the bottom-right
+The sticky page bar and the rail's quick links switch between these pages. Pip's pet icon sits in the bottom-right
 corner on every signed-in page. The rail's menu button opens the drawer with your account, **Theme & animation**,
 account email, monthly spending and CO₂e goals, and high contrast.
 
@@ -185,10 +224,10 @@ account email, monthly spending and CO₂e goals, and high contrast.
 | `app.py` → `logic.py` | `make_purchase()` validates inputs and computes `price × multiplier` with `Decimal`; `summary()` and `badges()` drive the dashboard |
 | `app.py` → `mascot.py` | `pet_state()` turns the month's CO₂e and spending against your goals into a 0–100 mood score; `growth_points()` and `growth_stage()` compute Pip's growth from your whole history |
 | `pet_ui.py` → browser | Python builds Pip's SVG for the current mood and stage. A hidden helper component injects one script into the page **once**, then sends fresh data on every rerun, so the dock, tips and animations survive Streamlit reruns |
-| `ui.py` → browser | The same pattern injects the spotlight, rings, dust canvas, left rail and tile tilt once, so the background never restarts; the rail and hero links click the matching Streamlit tab |
+| `ui.py` → browser | The same pattern injects the spotlight, rings, dust canvas, left rail and tile tilt once, so the background never restarts. Streamlit's tab strip is visually hidden; the sticky page bar and rail links click the matching tab, so tab state works as before |
 | `tools/draw_rewards.py` → `assets/turtle/*.svg` | Python `turtle.TNavigator` geometry is recorded as SVG strokes; `ui.turtle_art()` embeds them and numbers each stroke for the replay animation |
 | `account_ui.py` / `accounts.py` → database | SQLite locally or Neon PostgreSQL in the cloud via SQLAlchemy; purchases, goals and the wishlist are saved per account |
-| `charts.py` | Altair bars, donuts, trend area and Pip's mood-history bar, in a soft studio palette |
+| `charts.py` | Layered Altair charts with glow halos: tracked category bars, a haloed donut, a lit trend line with a dashed goal and Pip's mood timeline |
 
 ---
 
@@ -213,7 +252,7 @@ purchases, and sessions expire after 12 hours. VS Code tasks and a *Run ShopImpa
 .\.venv\Scripts\python.exe tools/draw_rewards.py --preview
 ```
 
-The first command writes `assets/turtle/leaf.svg`, `footprint.svg` and `badge.svg` using `turtle.TNavigator` with an SVG pen
+The first command writes `assets/turtle/leaf.svg` and `badge.svg` using `turtle.TNavigator` with an SVG pen
 adapter, so the cloud server never needs Tk. `--preview` draws the same recipes in a desktop `turtle.Turtle` window.
 
 ---
@@ -244,7 +283,7 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-**114 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
+**116 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
 databases and never write to real accounts. Browser checks for this release are recorded in [test evidence](docs/testing.md).
 
 | Test file | What it checks |
@@ -254,7 +293,7 @@ databases and never write to real accounts. Browser checks for this release are 
 | [tests/test_insights.py](tests/test_insights.py) | Six-month trends, month shifting, goal balance and history filters |
 | [tests/test_journey.py](tests/test_journey.py) | Eco points, levels, streaks, milestones, EPA equivalents and the wishlist lifecycle |
 | [tests/test_accounts.py](tests/test_accounts.py), [tests/test_account_service.py](tests/test_account_service.py) | Registration, hashing, isolation, recovery, rate limiting and conflicting saves |
-| [tests/test_app.py](tests/test_app.py) | Real Streamlit flows: sign-in, themes, add/edit/delete, Turtle art after a reuse purchase, tip toasts, Pip's dock, the Insights stage and mood bar, over-goal expressions, wishlist and backups |
+| [tests/test_app.py](tests/test_app.py) | Real Streamlit flows: sign-in, themes, add/edit/delete, Turtle art after a reuse purchase, tip toasts, Pip's dock, the page bar and Pip's evolution path, the Insights stage and mood bar, over-goal expressions, chart goal lines and label room, wishlist and backups |
 | [tests/test_email_actions.py](tests/test_email_actions.py), [tests/test_email_delivery.py](tests/test_email_delivery.py) | Verification and reset links, and safe email delivery |
 | [tests/test_database_setup.py](tests/test_database_setup.py) | Hosted database configuration helpers |
 
@@ -267,8 +306,8 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ├── app.py              # Dashboard, wishlist, insights, journey, history and backups
 ├── mascot.py           # Pip's mood score, six moods, growth points, five stages, tips and quotes
 ├── pet_ui.py           # Pip's shaded SVG, expressions, corner dock and Insights pop-up
-├── ui.py               # Slate Studio design system: rail, hero, spotlight, rings, dust, themes, Turtle art
-├── charts.py           # Altair bars, donuts, trend areas and the mood-history bar
+├── ui.py               # Slate Studio design system: rail, page bar, hero, spotlight, rings, dust, themes, Turtle art
+├── charts.py           # Cinematic Altair bars, donut, trend line with goal, and Pip's mood timeline
 ├── logic.py            # Decimal calculations, purchases, monthly summaries, badge rules
 ├── insights.py         # Six-month trends, goal balance and filtered history views
 ├── journey.py          # Eco points, levels, streaks, milestones, equivalents, wishlist
@@ -276,10 +315,10 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ├── accounts.py         # Argon2id passwords, sessions, recovery and database storage
 ├── storage.py          # Validated JSON import/export and spreadsheet-safe CSV
 ├── email_delivery.py   # Optional verification and reset emails
-├── assets/turtle/      # Python-Turtle-generated leaf, footprint and badge SVGs
+├── assets/turtle/      # Python-Turtle-generated leaf and badge SVGs
 ├── data/               # Product catalog, source evidence, EPA equivalents, tips, links
 ├── tools/              # Turtle artwork generator, database and email setup helpers
-├── tests/              # 114 tests with disposable databases
+├── tests/              # 116 tests with disposable databases
 ├── docs/               # Design and wireframes, methodology, testing, deployment; docs/media holds README art
 └── output/             # 10-page guide (PDF) and PowerPoint presentation
 ```

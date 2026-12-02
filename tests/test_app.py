@@ -81,7 +81,7 @@ class AppTests(unittest.TestCase):
         """Verifies each Python Turtle drawing is embedded with ordered pen strokes and a caption."""
         import ui
 
-        for name in ("leaf", "footprint", "badge"):
+        for name in ("leaf", "badge"):
             markup = ui.turtle_art_markup(name, "caption text")
             self.assertIn('<figure class="si-turtle-art">', markup)
             self.assertIn('pathLength="1" style="--i:0"', markup)
@@ -91,7 +91,7 @@ class AppTests(unittest.TestCase):
         self.assertIn("@keyframes si-pen {from {stroke-dashoffset:1;}}", ui.BASE_CSS)
 
     def test_reuse_purchase_shows_turtle_leaf_and_tip_toast(self):
-        """Verifies an eco-friendly purchase draws the Turtle leaf and footprint and gives a tip."""
+        """Verifies an eco-friendly purchase draws the Turtle leaf (and no footprint) and gives a tip."""
         app = self.app()
         app.selectbox(key="new_category").select("Second-hand clothing").run()
         app.number_input(key="new_price").set_value(200.0).run()
@@ -100,7 +100,10 @@ class AppTests(unittest.TestCase):
         self.assertFalse(app.exception)
         markup = " ".join(item.value for item in app.markdown)
         self.assertIn("A Turtle leaf for a reuse, repair or reusable choice", markup)
-        self.assertIn("A light Turtle footprint", markup)
+        self.assertIn('<div class="si-turtle-row">', markup)
+        self.assertNotIn("Turtle footprint", markup)
+        import ui
+        self.assertEqual(ui.turtle_art_markup("footprint"), "")
         self.assertTrue(any("Eco tip:" in item.value for item in app.toast))
 
     def test_signed_in_app_renders_pip_dock_and_old_tree_is_gone(self):
@@ -147,17 +150,42 @@ class AppTests(unittest.TestCase):
         self.assertIn("Pip is wilting in the smog!", markup)
 
     def test_mood_history_chart_exposes_month_mood_score_and_reason(self):
-        """Verifies the mood bar includes month, mood, score and fixed-reason tooltips."""
+        """Verifies Pip's mood timeline plots each month's score with mood colours and fixed-reason tooltips."""
         import charts
 
         chart = charts.mood_history_bar([
             {"Month": "2026-01", "Mood": "Sad", "Score": 25.0, "Comment": "Above the goal."},
             {"Month": "2026-02", "Mood": "Happy", "Score": 75.0, "Comment": "Within the goal."},
-        ], "#EEF3EA")
+        ], "#EEF2F4")
         spec = chart.to_dict()
-        self.assertEqual(spec["encoding"]["x"]["field"], "Month")
-        self.assertEqual(spec["encoding"]["color"]["field"], "Mood")
-        self.assertEqual([field["field"] for field in spec["encoding"]["tooltip"]], ["Month", "Mood", "Score", "Comment"])
+        orbs = next(layer for layer in spec["layer"] if "tooltip" in layer.get("encoding", {}))
+        self.assertEqual(orbs["encoding"]["x"]["field"], "Month")
+        self.assertEqual(orbs["encoding"]["y"]["field"], "Score")
+        self.assertEqual(orbs["encoding"]["color"]["field"], "Mood")
+        self.assertEqual([field["field"] for field in orbs["encoding"]["tooltip"]], ["Month", "Mood", "Score", "Comment"])
+
+    def test_trend_chart_draws_dashed_goal_line_and_bars_leave_room_for_labels(self):
+        """Verifies the cinematic trend shows the goal and the bar scale leaves space for value labels."""
+        import charts
+
+        trend = charts.trend_area(["2026-01", "2026-02"], [10.0, 30.0], "Estimated CO₂e (kg)", "#EEF2F4", goal=25.0).to_dict()
+        rules = [layer for layer in trend["layer"] if layer["mark"]["type"] == "rule"]
+        self.assertEqual(rules[0]["mark"]["strokeDash"], [6, 6])
+        bars = charts.category_bars({"Repair services": 4.0, "New clothing": 1.0}, "Estimated kg CO₂e", "#EEF2F4").to_dict()
+        domains = [layer["encoding"]["x"]["scale"]["domain"] for layer in bars["layer"] if "scale" in layer["encoding"].get("x", {})]
+        self.assertTrue(all(domain[1] > 4.0 * 1.3 for domain in domains))
+
+    def test_page_bar_replaces_tab_strip_and_journey_shows_pip_evolving(self):
+        """Verifies the wordmark/nav page bar links every tab and Eco journey shows Pip's five forms."""
+        app = self.app()
+        markup = " ".join(item.value for item in app.markdown)
+        self.assertIn('class="si-top si-pagebar"', markup)
+        for label in ["Dashboard", "Mindful wishlist", "Insights", "Eco journey", "History &amp; backups", "How it works"]:
+            self.assertIn(f'data-si-tab="{label}"', markup)
+        self.assertIn('<ol class="si-evo"', markup)
+        self.assertEqual(markup.count('aria-label="Pip at level '), 5)
+        self.assertIn('aria-label="Pip at eco level 1, Seedling"', markup)
+        self.assertIn("Pip is a Seedling", markup)
 
     def test_deployment_refreshes_cached_rules_and_backup_version(self):
         """Verifies deployment refreshes cached rules and backup version."""

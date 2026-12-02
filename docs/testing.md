@@ -89,3 +89,16 @@ Browser check, using an isolated local SQLite account seeded with the 15 synthet
 Fixes made during this check: Streamlit's own sidebar arrow overlapped the rail's menu button, so it is now hidden behind the rail on desktop; Pip's leaves first looked small and spiky, so they were made broader and taller; leaf outlines, veins and the top-stage flowers did not show because CSS classes do not reach shapes reused with `<use>`, so their colours are now set on the shapes; growth stages looked too alike, so each stage now adds visibly more leaves; "become an in full bloom" grammar led to renaming the top stage *Blooming champion*; and the first footprint and rosette Turtle recipes were redrawn with corrected geometry. Screenshots are in `docs/media/v4/`.
 
 Not yet verified for v3: a full keyboard-only and screen-reader pass, real phones, and the redeployed Streamlit Cloud app after this push.
+
+### Follow-up: page bar, Pip's evolution, cinematic charts and fixes
+
+On 2 December 2026, after a full page-by-page review, **all 116 tests passed**. Changes and fixes:
+
+- **Removed the footprint drawing**; the dashboard now shows the Turtle leaf and badge rosette as compact tiles side by side. Before, the tiles were stacked full-size in the right column and left a large empty gap beside them.
+- **Page bar replaces the tab strip:** a sticky wordmark / underline nav / *Add a purchase* bar switches pages by clicking the visually hidden Streamlit tabs. The sign-in page's own tabs are unaffected. Leftover tab scroll arrows are hidden.
+- **Eco journey:** the level card and a five-step evolution path now show Pip growing instead of emoji icons.
+- **Day theme:** native Streamlit text (markdown, labels, inputs, expanders, metrics, slider) is now dark on the light canvas; before, it stayed light and was nearly invisible.
+- **Charts:** the mood-history chart rendered as an empty strip (zero-height bars) and is now a timeline of mood orbs; bar value labels were clipped at the right edge; the trend chart gained a dashed goal line.
+- **Other fixes:** goal rings now read "6.53 kg of 60.00 kg" instead of "kg 6.53 of kg 60.00"; the blue info boxes now match the theme; dropdown menus were see-through and are now solid; Pip's "wants to say hi" hint now fades after six seconds; tables are excluded from the entrance animation and use fixed column widths, so every column draws on first view.
+
+New tests: the page bar links all six pages and Eco journey shows five Pip forms; the trend chart draws a dashed goal line; the bar scale leaves room for value labels; the mood timeline's tooltips; and no footprint artwork is rendered. Page-by-page screenshots are in `docs/media/pages/`.

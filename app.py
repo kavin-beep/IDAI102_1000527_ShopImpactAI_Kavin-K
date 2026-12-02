@@ -161,6 +161,7 @@ if st.session_state.get("personal"):
                 st.rerun()
 
 # Organize the main dashboard, wishlist, insights, journey, history, and guide tabs.
+ui.page_bar()
 entry, wishes, insights, path, history, about = st.tabs(
     ["🌿 Dashboard", "⏸️ Mindful wishlist", "📈 Insights", "🏆 Eco journey", "🧾 History & backups", "📚 How it works"])
 months = sorted({this_month} | {p["purchase_date"][:7] for p in records}, reverse=True)
@@ -219,6 +220,7 @@ with entry:
     with main:
         ui.section("📊", "Your month at a glance", "Where your spending and estimated impact went.")
         chart_measure = st.radio("Chart measure", ["Estimated CO₂e", "Spending"], horizontal=True)
+        chart_card = st.container(key="card_glance")
         if monthly:
             field = "estimated_co2" if chart_measure == "Estimated CO₂e" else "price"
             grouped = {}
@@ -226,7 +228,7 @@ with entry:
                 product = purchase["product_type"]
                 grouped[product] = grouped.get(product, 0) + float(purchase[field])
             unit = "Estimated kg CO₂e" if field == "estimated_co2" else "INR"
-            bars, donut = st.columns([1.35, 1])
+            bars, donut = chart_card.columns([1.35, 1], vertical_alignment="center")
             bars.altair_chart(charts.category_bars(grouped, unit, ink), theme=None, width="stretch")
             donut.altair_chart(charts.category_donut(grouped, unit, ink), theme=None, width="stretch")
         else:
@@ -243,12 +245,12 @@ with entry:
             for badge in earned:
                 st.success(f"🏅 {badge}")
             # Turtle graphics appear only when the month includes an eco-friendly result.
+            art = []
             if totals["lower"]:
-                ui.turtle_art("leaf", f"{totals['lower']} reuse, repair or reusable choice{'s' if totals['lower'] != 1 else ''} this month.")
+                art.append(("leaf", f"{totals['lower']} reuse, repair or reusable choice{'s' if totals['lower'] != 1 else ''}"))
             if earned:
-                ui.turtle_art("badge", " · ".join(earned))
-            if monthly and float(totals["co2"]) <= carbon_goal:
-                ui.turtle_art("footprint", f"{totals['co2']:,.2f} kg of your {carbon_goal:,} kg goal.")
+                art.append(("badge", f"{len(earned)} badge{'s' if len(earned) != 1 else ''} this month"))
+            ui.turtle_gallery(art)
             if not earned and not totals["lower"]:
                 ui.empty_state("🌱", "Your next achievement starts with a thoughtful choice. Log a reuse, repair or reusable purchase to watch Turtle draw a leaf.")
             with st.expander("See badge rules"):
@@ -358,13 +360,15 @@ with insights:
                "+1 per reuse, repair or reusable choice and +2 per skipped wishlist item. Moods are encouragement, not measured emissions or verified savings.")
     ui.section("🎚️", "Mood history", "How Pip felt across the six months shown.")
     expression_history = mascot.mood_history(trend, carbon_goal, budget, wish_totals["co2_not_added"])
-    st.altair_chart(charts.mood_history_bar(expression_history, ink), theme=None, width="stretch")
+    with st.container(key="card_mood"):
+        st.altair_chart(charts.mood_history_bar(expression_history, ink), theme=None, width="stretch")
     selected_expression = next(item for item in expression_history if item["Month"] == insight_month)
     st.info(f"{selected_expression['Month']} · {selected_expression['Mood']}: {selected_expression['Comment']}")
     measure = st.radio("Trend measure", ["Spending (INR)", "Estimated CO₂e (kg)"], horizontal=True)
     field = "spend" if measure == "Spending (INR)" else "co2"
-    trend_col, mix_col = st.columns([1.6, 1], gap="large")
-    trend_col.altair_chart(charts.trend_area([row["month"] for row in trend], [float(row[field]) for row in trend], measure, ink),
+    trend_col, mix_col = st.container(key="card_trend").columns([1.6, 1], gap="large", vertical_alignment="center")
+    trend_col.altair_chart(charts.trend_area([row["month"] for row in trend], [float(row[field]) for row in trend], measure, ink,
+                                             goal=float(budget if field == "spend" else carbon_goal)),
                            theme=None, width="stretch")
     with mix_col:
         mix = {}
@@ -379,11 +383,13 @@ with insights:
     else:
         st.info("No purchases logged for this month. Add entries to reveal your patterns.")
     with st.expander("View the monthly numbers"):
-        st.dataframe([{"Month": row["month"], "Entries": row["count"], "Spending (INR)": float(row["spend"]), "Estimated CO₂e (kg)": float(row["co2"])} for row in trend], hide_index=True, width="stretch")
+        st.dataframe([{"Month": row["month"], "Entries": row["count"], "Spending (INR)": float(row["spend"]), "Estimated CO₂e (kg)": float(row["co2"])} for row in trend], hide_index=True, width="stretch",
+                     column_config={"Month": st.column_config.TextColumn(width="small"), "Entries": st.column_config.NumberColumn(width="small"),
+                                    "Spending (INR)": st.column_config.NumberColumn(width="medium"), "Estimated CO₂e (kg)": st.column_config.NumberColumn(width="medium")})
 
 # Eco journey: display points, levels, streaks, milestones, and equivalents.
 with path:
-    ui.level_card(level, journey.LEVELS)
+    ui.level_card(level, journey.LEVELS, dock_state["mood"])
     ui.section("✨", "How your points add up", "Points celebrate logging and thoughtful habits — I keep them separate from badge rules.")
     ui.points_grid(breakdown)
     ui.section("🗺️", "Milestones", "Lifetime moments on your journey.")
@@ -414,8 +420,10 @@ with history:
             st.caption(f"Showing {len(filtered)} of {len(records)} purchases · INR {filtered_totals['spend']:,.2f} · {filtered_totals['co2']:,.2f} estimated kg CO₂e")
             st.dataframe([{"Date": p["purchase_date"], "Product type": f"{ui.CATEGORY_ICONS.get(p['product_type'], '')} {p['product_type']}", "Brand / shop": p["brand"],
                            "Price (INR)": float(p["price"]), "Estimated CO₂e (kg)": float(p["estimated_co2"])} for p in filtered], hide_index=True, width="stretch",
-                         column_config={"Estimated CO₂e (kg)": st.column_config.ProgressColumn(
-                             "Estimated CO₂e (kg)", format="%.2f", min_value=0.0, max_value=max(float(p["estimated_co2"]) for p in filtered) or 1.0)})
+                         column_config={"Date": st.column_config.TextColumn(width="small"), "Product type": st.column_config.TextColumn(width="medium"),
+                                        "Brand / shop": st.column_config.TextColumn(width="medium"), "Price (INR)": st.column_config.NumberColumn(width="small"),
+                                        "Estimated CO₂e (kg)": st.column_config.ProgressColumn(
+                             "Estimated CO₂e (kg)", format="%.2f", min_value=0.0, max_value=max(float(p["estimated_co2"]) for p in filtered) or 1.0, width="medium")})
             st.download_button("Download filtered CSV", export_csv(filtered), "shopimpact-filtered.csv", "text/csv", icon="⬇️")
             lookup = {p["id"]: p for p in filtered}
             selected = st.selectbox("Choose a purchase to edit", list(lookup), format_func=lambda i: f"{lookup[i]['purchase_date']} · {lookup[i]['brand']} · INR {lookup[i]['price']} · {i[:8]}")
@@ -473,7 +481,9 @@ with about:
         st.write(f"Latest available World Bank annual rate at review: {latest_fx['year']} · {latest_fx['inr_per_usd']} INR/USD. This is shown for context; calculations use the matching 2024 rate. No full-year 2026 rate is available yet.")
         st.caption("Data is a checked snapshot, not a live feed. Previous source files are archived for reproducibility.")
     st.write("Badges reflect your logged choices, not a certification of sustainability. Reused and new versions use the same category factor; no unsupported reuse discount is applied. Brand links document reuse, repair or reusable-product options, not independent certification or endorsements.")
-    st.dataframe([{"Category": f"{ui.CATEGORY_ICONS.get(name, '')} {name}", "Reference kg CO₂e per INR": float(info["multiplier"]), "EPA NAICS": info["source_code"], "Mapping limitations": info["mapping_note"]} for name, info in CATALOG.items()], hide_index=True)
+    st.dataframe([{"Category": f"{ui.CATEGORY_ICONS.get(name, '')} {name}", "Reference kg CO₂e per INR": float(info["multiplier"]), "EPA NAICS": info["source_code"], "Mapping limitations": info["mapping_note"]} for name, info in CATALOG.items()], hide_index=True, width="stretch",
+                 column_config={"Category": st.column_config.TextColumn(width="medium"), "Reference kg CO₂e per INR": st.column_config.NumberColumn(width="small"),
+                                "EPA NAICS": st.column_config.TextColumn(width="small"), "Mapping limitations": st.column_config.TextColumn(width="large")})
     st.markdown("[Published USEEIO dataset](https://zenodo.org/records/17202747) · [World Bank reference exchange rate](https://api.worldbank.org/v2/country/IND/indicator/PA.NUS.FCRF?date=2024&format=json) · "
                 f"[EPA equivalencies]({journey.EQUIVALENTS['url']})")
     if older_estimates:

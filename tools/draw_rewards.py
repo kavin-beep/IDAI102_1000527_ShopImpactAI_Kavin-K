@@ -1,4 +1,4 @@
-"""Generate ShopImpact's reward art with Python turtle: a leaf, a footprint and a badge.
+"""Generate ShopImpact's reward art with Python turtle: a leaf and a badge rosette.
 
 Default SVG export uses turtle.TNavigator for genuine forward/turn/circle geometry
 without creating a Tk window. --preview runs the same commands on turtle.Turtle.
@@ -100,45 +100,6 @@ def draw_leaf(pen):
             pen.forward(22)
 
 
-def draw_footprint(pen):
-    """A light footprint: an egg-shaped sole traced point by point, five toes and a sprout."""
-    import math
-    pen.pencolor("#6FA8FF")
-    pen.pensize(5)
-    pen.penup()
-    for step in range(0, 361, 6):        # sole: an ellipse that is wider at the ball of the foot
-        t = math.radians(step)
-        x = 40 * math.cos(t) * (0.82 + 0.18 * math.sin(t))
-        y = 66 * math.sin(t)
-        pen.goto(x, y)
-        pen.pendown()
-    pen.pencolor("#5EF2B0")
-    pen.pensize(4)
-    for angle, radius in [(124, 14), (100, 11), (80, 9.5), (62, 8.5), (45, 7.5)]:
-        t = math.radians(angle)
-        x, y = 54 * math.cos(t), 90 * math.sin(t)
-        pen.penup()
-        pen.goto(x, y - radius)
-        pen.setheading(0)
-        pen.pendown()
-        pen.circle(radius)
-    pen.pencolor("#9BE38B")              # a small sprout growing inside the footprint
-    pen.pensize(3)
-    pen.penup()
-    pen.goto(0, -42)
-    pen.setheading(90)
-    pen.pendown()
-    pen.forward(58)
-    for heading, bend in ((150, -1), (30, 1)):
-        pen.penup()
-        pen.goto(0, -2)
-        pen.setheading(heading)
-        pen.pendown()
-        pen.circle(bend * 16, 120)
-        pen.left(bend * 60)
-        pen.circle(bend * 16, 120)
-
-
 def draw_badge(pen):
     """An eco rosette: a scalloped ring, a five-point star and two ribbon tails."""
     import math
@@ -185,7 +146,6 @@ def draw_badge(pen):
 
 DRAWINGS = {
     "leaf": (draw_leaf, "Turtle leaf reward for a reuse, repair or reusable shopping choice"),
-    "footprint": (draw_footprint, "Turtle footprint for a month within the estimated CO2e goal"),
     "badge": (draw_badge, "Turtle rosette for an earned ShopImpact badge"),
 }
 
