@@ -273,9 +273,9 @@ html,body {background:#0E0C09;}
 .st-key-badges [data-testid="stAlert"] p {color:#DCEFC9;font-weight:600;}
 .si-empty {text-align:center;padding:30px 18px;border-radius:20px;border:1px dashed var(--si-line-2);color:var(--si-muted);background:rgba(14,12,9,.4);}
 .si-empty span {display:block;font-size:2.2rem;margin-bottom:8px;}
-.st-key-eco-tree-dock {position:fixed!important;right:18px;bottom:14px;z-index:9999;width:210px;padding:8px;
-  border:1px solid rgba(163,197,133,.4);border-radius:20px;background:rgba(14,12,9,.94);
-  box-shadow:0 12px 36px rgba(0,0,0,.45);backdrop-filter:blur(16px);}
+.st-key-eco-tree-dock {position:fixed!important;right:18px;bottom:14px;z-index:9999;width:176px;padding:5px;
+  border:1px solid rgba(163,197,133,.22);border-radius:18px;background:rgba(14,12,9,.22);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);}
 .st-key-eco-tree-dock [data-testid="stVerticalBlock"] {gap:4px;}
 .st-key-eco-tree-dock .stButton {margin:0;}
 .st-key-eco-tree-dock .stButton button {width:100%;min-height:36px;border-radius:12px;background:#A3C585;color:#17140F;font-weight:700;}
@@ -437,7 +437,7 @@ body:has(.si-paused) {background:radial-gradient(80% 80% at 80% 0%,#2A2416,#0E0C
   .si-alts,.si-equiv,.si-rings {grid-template-columns:1fr;} .si-level {grid-template-columns:1fr;text-align:center;}
   .si-level .si-big {margin:0 auto;}
   .stApp [data-testid="stMetric"] {min-height:104px;padding:16px 18px;}
-  .st-key-eco-tree-dock {right:7px;bottom:7px;width:158px;padding:5px;border-radius:16px;}
+  .st-key-eco-tree-dock {right:7px;bottom:7px;width:138px;padding:4px;border-radius:14px;}
   .st-key-eco-tree-dock .stButton button {min-height:32px;font-size:.74rem;}
 }
 </style>"""
@@ -735,9 +735,8 @@ def tree_mascot(mood, estimated_co2, carbon_goal, co2_not_added=0, animate=True,
 <style>
 * {{box-sizing:border-box}}
 body {{margin:0;background:transparent;color:#F4EDE1;font:14px Inter,Arial,sans-serif}}
-.scene {{display:flex;align-items:center;justify-content:center;min-height:{scene_height};padding:4px;
-  border:1px solid rgba(163,197,133,.28);border-radius:22px;
-  background:radial-gradient(circle at 50% 43%,rgba(163,197,133,.2),rgba(14,12,9,.48) 72%)}}
+.scene {{display:flex;align-items:center;justify-content:center;min-height:{scene_height};padding:2px;
+  border:0;border-radius:14px;background:transparent}}
 svg {{display:block;width:min(100%,{svg_width});height:auto;overflow:visible}}
 .tree-sway {{transform-box:view-box;transform-origin:150px 220px;animation:sway 4.6s ease-in-out infinite}}
 .crown {{fill:#72B866;stroke:#284C3C;stroke-width:4;stroke-linejoin:round}}

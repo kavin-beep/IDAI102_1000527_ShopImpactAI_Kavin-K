@@ -84,7 +84,7 @@ I made it for people with no specialist carbon-accounting knowledge, with suppor
 - **Eco journey:** eco points, five levels from *Seedling* to *Forest keeper*, a reuse and repair streak and seven lifetime milestones. Points never change the fixed badge rules.
 - **Everyday equivalents:** each month's estimate pictured as car kilometres, smartphone charges and tree-months using US EPA factors.
 - **Ideas before buying:** category alternatives, named reuse and repair options with official links, rotating tips and a Turtle-drawn leaf reward.
-- **Bottom-corner Eco Tree Companion:** one original animated tree stays docked in the app's bottom corner, greets the signed-in user and shows a happy, proud or concerned expression based on the selected month's estimated CO₂e and wishlist estimate. Click its button to reveal and cycle through encouraging quotes.
+- **Bottom-corner Eco Tree Companion:** one original animated tree stays docked in a compact, translucent panel so the animated background remains visible. It greets the signed-in user and shows a happy, proud or concerned expression based on the selected month's estimated CO₂e and wishlist estimate. Click its button to reveal and cycle through encouraging quotes.
 - **A live Turtle, in the same dock:** the browser-rendered turtle walks around a leaf beside the tree. Turning off *Animated scenery* or enabling device reduced motion shows a completed leaf and stationary turtle instead. The mascot and Turtle are not repeated elsewhere in the app.
 
 ### 🔐 Private accounts

@@ -111,7 +111,9 @@ class AppTests(unittest.TestCase):
         self.assertIn("mini-leaf", markup)
         self.assertIn("mini-turtle-trace", markup)
         self.assertIn("mini-turtle-static", markup)
+        self.assertIn("border:0;border-radius:14px;background:transparent", markup)
         self.assertIn("not verified emissions savings", markup)
+        self.assertIn("background:rgba(14,12,9,.22)", ui.BASE_CSS)
 
     def test_bottom_tree_greets_user_and_cycles_quotes_on_click(self):
         """Verifies the signed-in tree dock greets the user and reveals quotes."""
