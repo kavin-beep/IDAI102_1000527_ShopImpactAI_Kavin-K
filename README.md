@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Python_Turtle-artwork-9FD8B4?style=flat-square&labelColor=3E4B53" alt="Python Turtle artwork"/>
   <img src="https://img.shields.io/badge/Mascot-Pip_the_plant_pal-F7D46B?style=flat-square&labelColor=3E4B53" alt="Mascot: Pip the plant pal"/>
   <img src="https://img.shields.io/badge/Neon-PostgreSQL-DCE6EA?style=flat-square&logo=postgresql&logoColor=white&labelColor=3E4B53" alt="Neon PostgreSQL"/>
-  <img src="https://img.shields.io/badge/Tests-118%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="118 tests passing"/>
+  <img src="https://img.shields.io/badge/Tests-119%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="119 tests passing"/>
 </p>
 
 ### 🌐 [Open the live Streamlit app →](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)
@@ -42,7 +42,7 @@ private shopping journal and never pretends that rough estimates are exact produ
 - Explain broad category estimates and everyday equivalents clearly.
 - Encourage reuse, repair and a mindful 7-day wishlist **without guilt**, using a friendly companion instead of warnings.
 - Provide private, persistent accounts and usable export, import and backup tools.
-- Verify the implementation with 118 automated tests and recorded browser checks.
+- Verify the implementation with 119 automated tests and recorded browser checks.
 
 ### Who I designed it for
 
@@ -55,7 +55,7 @@ for are **awareness, empowerment and fun**, not guilt.
 
 | Built with | Persistence | Checks | Release |
 | :---: | :---: | :---: | :---: |
-| Python 3.12 · Streamlit · Altair · Turtle | SQLite / Neon PostgreSQL | 118 tests passed locally · 2 Dec 2026 | Streamlit Community Cloud, deploys from `main` |
+| Python 3.12 · Streamlit · Altair · Turtle | SQLite / Neon PostgreSQL | 119 tests passed locally · 3 Dec 2026 | Streamlit Community Cloud, deploys from `main` |
 
 ---
 
@@ -160,12 +160,6 @@ for are **awareness, empowerment and fun**, not guilt.
   </tr>
 </table>
 
-<details>
-<summary><strong>🗂️ Previous design (v2, "Conscious Market Journal")</strong></summary>
-<br/>
-<img src="docs/media/shopimpact-demo.gif" alt="Walkthrough of the earlier cinematic version with market footage" width="92%"/>
-<br/><sub>Kept for the design history in <a href="docs/design.md">docs/design.md</a>.</sub>
-</details>
 
 ---
 
@@ -283,8 +277,8 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-**118 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
-databases and never write to real accounts. Browser checks for this release are recorded in [test evidence](docs/testing.md).
+**119 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
+databases and never write to real accounts. Browser checks, a 12-purchase new-user walkthrough and the bugs they found are recorded in [test evidence](docs/testing.md); feedback from five testers and the changes it led to are in [usability feedback](docs/usability-feedback.md).
 
 | Test file | What it checks |
 | --- | --- |
@@ -318,9 +312,8 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ├── assets/turtle/      # Python-Turtle-generated leaf and badge SVGs
 ├── data/               # Product catalog, source evidence, EPA equivalents, tips, links
 ├── tools/              # Turtle artwork generator, database and email setup helpers
-├── tests/              # 118 tests with disposable databases
-├── docs/               # Design and wireframes, methodology, testing, deployment; docs/media holds README art
-└── output/             # 10-page guide (PDF) and PowerPoint presentation
+├── tests/              # 119 tests with disposable databases
+└── docs/               # Planning and wireframes, methodology, test evidence, deployment, rubric coverage; docs/media holds screenshots
 ```
 
 ---

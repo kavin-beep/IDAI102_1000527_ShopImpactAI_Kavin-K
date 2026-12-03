@@ -333,6 +333,48 @@ class AppTests(unittest.TestCase):
         self.assertTrue(any("Email, username or password is incorrect" in item.value for item in app.error))
         self.assertEqual(len(app.metric), 0)
 
+    def test_new_user_logs_twelve_varied_purchases_and_everything_updates_live(self):
+        """Brief Stage 4: act as a new user, enter 12 expensive, cheap, eco and non-eco purchases through the
+        real form, and check after every single entry that totals, badges and Turtle drawings are correct."""
+        import re
+        from decimal import Decimal
+        import logic
+
+        purchases = [  # (product type, price in INR, brand): a deliberate mix of cheap/expensive and eco/non-eco
+            ("Second-hand clothing", 400, "Local thrift"), ("Repair services", 300, "Corner cobbler"),
+            ("Reusable household goods", 650, "Zero-waste store"), ("Refurbished electronics", 1500, "Refurb hub"),
+            ("New clothing", 2500, "Mall brand"), ("Single-use household goods", 120, "Supermarket"),
+            ("Leather footwear", 7500, "Shoe store"), ("Second-hand clothing", 250, "Charity shop"),
+            ("New electronics", 36000, "Electronics store"), ("Repair services", 800, "Phone repair"),
+            ("Reusable household goods", 90, "Market stall"), ("New clothing", 12000, "Designer store")]
+        app = self.app()
+        logged = []
+        for step, (category, price, brand) in enumerate(purchases, start=1):
+            app.selectbox(key="new_category").select(category).run()
+            app.number_input(key="new_price").set_value(float(price)).run()
+            app.text_input(key="new_brand").set_value(brand).run()
+            app.button(key="add").click().run()
+            self.assertFalse(app.exception, f"step {step}")
+            self.assertTrue(any("Eco tip:" in item.value for item in app.toast), f"step {step}")
+            logged.append(logic.make_purchase(category, price, brand, app.session_state["account_data"]["purchases"][-1]["purchase_date"]))
+            totals = logic.summary(logged)
+            metrics = {m.label: m.value for m in app.metric}
+            # Totals update immediately after each purchase.
+            self.assertEqual(metrics["Monthly spend"], f"INR {totals['spend']:,.2f}", f"step {step}")
+            self.assertEqual(metrics["Estimated CO₂e"], f"{totals['co2']:,.2f} kg", f"step {step}")
+            self.assertEqual(metrics["Reuse & repair choices"], f"{totals['lower']} / {step}", f"step {step}")
+            # Badges follow the fixed rules exactly, including losing Eco Saver once the month passes 50 kg.
+            shown = sorted(s.value.replace("🏅 ", "") for s in app.success if s.value.startswith("🏅"))
+            self.assertEqual(shown, sorted(logic.badges(logged)), f"step {step}")
+            # Turtle drawings appear only when earned: a leaf for eco choices, a rosette for badges.
+            markup = " ".join(item.value for item in app.markdown)
+            self.assertEqual("reuse, repair or reusable choice" in markup, totals["lower"] > 0, f"step {step}")
+            self.assertEqual(bool(re.search(r"\d+ badges? this month", markup)), bool(logic.badges(logged)), f"step {step}")
+        self.assertEqual(len(app.session_state["account_data"]["purchases"]), 12)
+        self.assertEqual(sum(Decimal(p["price"]) for p in logged), Decimal("62110"))
+        # The month ends over 50 kg with 7 of 12 eco choices (58%), so only Repair Champion is still earned.
+        self.assertEqual(logic.badges(logged), ["Repair Champion"])
+
     def test_blank_brand_rejected(self):
         """Verifies blank brand rejected."""
         app = self.app()

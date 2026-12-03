@@ -26,6 +26,7 @@ def impact(price, product_type):
     """Estimate CO2e as the validated price multiplied by the category's reference factor."""
     if product_type not in CATALOG:
         raise ValueError("Choose a recognised product type.")
+    # Each product type stores its kg-CO2e-per-INR multiplier as a string, so Decimal keeps it exact.
     return (money(price) * Decimal(CATALOG[product_type]["multiplier"])).quantize(
         Decimal("0.01"), rounding=ROUND_HALF_UP)
 
@@ -66,10 +67,13 @@ def badges(records):
     """Fixed monthly rules; empty histories cannot earn rewards."""
     totals = summary(records)
     earned = []
+    # Eco Saver: a real month of shopping (3+ purchases) that stays at or under 50 kg of estimated CO2e.
     if totals["count"] >= 3 and totals["co2"] <= Decimal("50"):
         earned.append("Eco Saver")
+    # Low Impact Shopper: at least 3 reuse, repair or reusable choices, and they make up 60%+ of the month.
     if totals["lower"] >= 3 and totals["lower"] / totals["count"] >= 0.6:
         earned.append("Low Impact Shopper")
+    # Repair Champion: fixing something instead of replacing it, even once, is worth celebrating.
     if any(p["product_type"] == "Repair services" for p in records):
         earned.append("Repair Champion")
     return earned

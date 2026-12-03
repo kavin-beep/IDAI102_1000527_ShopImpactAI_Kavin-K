@@ -1,27 +1,58 @@
-# Assessment requirements status
+# Rubric coverage (Appendix A, 60 marks)
 
-Current on 2 December 2026. The rubric totals 60 marks: planning 10, Python logic 15, interface 15, testing/creativity 10, GitHub/documentation 10. Distinguished is the highest named tier; no grade is guaranteed.
+Current on 3 December 2026. Each row points to the evidence a marker can open. Marks are awarded by the assessor;
+this page only shows where each Distinguished descriptor is met.
 
-| Requirement | Evidence and current status |
+## 1 · Understand the problem & plan your design (10)
+
+| Distinguished descriptor | Evidence |
 | --- | --- |
-| User needs, sketches, palette and feature planning | docs/design.md: user needs, v1 and v3 wireframes, palette table, fonts and Pip's design plan |
-| Product type, price, brand and date | Implemented and exercised in interface/browser checks |
-| Price times multiplier calculation | Implemented; published EPA source rows and historical currency conversion recorded |
-| Monthly spending and estimated CO2 dashboard | Implemented; month/year logic tested; desktop dashboard inspected |
-| Badges and rules | Implemented and boundary-tested |
-| Alternatives for each product type | Three shopping approaches per category plus named options with official source links; no unsupported ethical certification |
-| Turtle footprint, leaf or badge | `tools/draw_rewards.py` draws a leaf and a badge rosette with Python turtle geometry; the dashboard shows each only when earned and replays the strokes |
-| Lists, dictionaries, control structures, datetime and modular code | Implemented in logic, storage, accounts and interface modules |
-| Interactive UI and live updates | Working local app; add/edit/delete and saved preferences tested |
-| 10–15 varied purchases for testing | 15 labelled synthetic records in tests; none preloaded for real users |
-| Creative additions | Pip the interactive plant pal (6 moods, 5 growth stages, tips, quotes, touch effects, Insights pop-up and mood bar), the Slate Studio layout with an interactive spotlight, rings and dust background, a tip after every purchase, motivational quotes, themes, high contrast, private accounts, wishlist and backups |
-| Email account features | Email/password login, verification, reset and account-change workflows are implemented, covered by automated tests and checked end-to-end with email delivery |
-| Thorough testing | 116 automated tests pass; browser review of the v3 interface and Pip recorded in docs/testing.md with screenshots |
-| Genuine usability feedback and refinement | Feedback collected from five participants; see docs/usability-feedback.md |
-| app.py and requirements.txt | Present; dependencies installed and checked |
-| Detailed README | Project overview, compulsory-feature table, integration details, deployment instructions, live link and v3 screenshots |
-| GitHub repository, naming and assessor access | Pending my actual repository and student details |
-| Streamlit Cloud deployment | Public app deployed; external end-to-end checks, redeployment and provider backup restoration completed; live URL in README |
-| Submission PDF | Pending my real name, registration number, school, repository and live links |
+| Deep, creative exploration of user needs | [design.md §1–3](design.md): users, pain points, emotions (awareness, empowerment, fun, not guilt) |
+| Clear sketches / wireframes | [Dashboard wireframe](media/wireframe-dashboard.svg), Insights pop-up and page-map wireframes in [design.md §6](design.md); Canva deck slides 3–5 |
+| Thoughtfully chosen colour palette and layout | [design.md §5](design.md): earth-tone palette table, font and layout rationale |
+| Compulsory + creative optional features planned | [design.md §4](design.md): must-have and nice-to-have table, each mapped to where it is built |
 
-The real app has no demo workspace. Synthetic data belongs only in tests and in the separate browser QA database. Local accounts use SQLite; public mode requires PostgreSQL. Do not mark public deployment complete based on a local server or an example secrets file.
+## 2 · Build your Python logic (15)
+
+| Distinguished descriptor | Evidence |
+| --- | --- |
+| Clear, modular logic | One job per module: `logic.py` (calculations), `insights.py`, `journey.py`, `mascot.py`, `storage.py`, `accounts.py`; small functions such as `impact()`, `summary()`, `badges()` |
+| Well-structured data (lists, dicts) | Purchases are a **list of dicts** (product type, price, brand, date, estimate); the catalog is a **dict** of product types with multiplier, `lower_impact` flag and an `alternatives` list (`data/product_catalog.json`) |
+| Correct, thoughtful calculations | `price × multiplier` with `Decimal` and half-up rounding; sourced USEEIO factors converted to INR; month/year boundaries; 22 logic tests |
+| Rules for badges & suggestions | `logic.badges()`: Eco Saver, Low Impact Shopper, Repair Champion; three alternatives per product type plus named options in `data/alternative_links.json` |
+| Creative touches | Pip's mood score and growth stages (`mascot.py`), eco points and levels (`journey.py`), everyday equivalents, wishlist |
+| Well-commented | A docstring on every function and module, plus inline comments where the rules need explaining |
+
+## 3 · Build an interactive Streamlit interface (15)
+
+| Distinguished descriptor | Evidence |
+| --- | --- |
+| Highly interactive, colourful UI | Buttons, select boxes, number inputs, goal **sliders**, **checkboxes** (high contrast, motion, delete confirmation), date input, page bar, Pip's touch reactions |
+| Well-organised layout | Inputs at the top of the dashboard, monthly dashboard in the centre, badges, Turtle drawings and tips in the side column ([wireframe](media/wireframe-dashboard.svg)) |
+| Live updates | Live estimate while typing; totals, badges, Turtle art and Pip's mood update on every purchase ([testing.md §2](testing.md)) |
+| Turtle graphics | `tools/draw_rewards.py` draws a leaf and a badge rosette with Python `turtle`; the app replays each pen stroke |
+| Friendly language, clear visual hierarchy | Large KPI numbers, `/01` section indexes, plain-language captions; Pip's encouraging comments instead of warnings |
+| All compulsory features | See the compulsory-feature table in the [README](../README.md#-compulsory-features-from-the-brief) |
+
+## 4 · Test & add creative features (10)
+
+| Distinguished descriptor | Evidence |
+| --- | --- |
+| Thorough testing | 119 automated tests, including a 12-purchase new-user walkthrough through the real form; a page-by-page and Pip browser checklist ([testing.md](testing.md)) |
+| Usability feedback acted on | Five participants ([usability-feedback.md](usability-feedback.md)); each comment's resulting change is listed |
+| Creative features (eco tips, quotes, Turtle animations) | Random eco tip after every purchase, Pip's quotes, replayed Turtle strokes, Pip the plant pal, wishlist, Eco journey, Day/Night themes |
+| Polished user experience | Bugs found in testing and their fixes ([testing.md §4](testing.md)) |
+
+## 5 · GitHub repository & documentation (10)
+
+| Distinguished descriptor | Evidence |
+| --- | --- |
+| Fully functional deployment | [Live Streamlit app](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/), redeployed from `main` |
+| Clear README | [README](../README.md): project overview, features, screenshots of every page, integration details, deployment instructions, live link |
+| Neat GitHub repo | `app.py`, `requirements.txt` and modules at the root; `data/`, `assets/`, `tools/`, `tests/`, `docs/`; GitHub Actions runs the tests |
+| Repository name | `IDAI102_1000527_ShopImpactAI_Kavin-K` (IDAI102 + student ID + name) |
+
+## Still to do by the student
+
+- Give `ai.assignments@wacpinternational.org` access to the repository, as the brief requires.
+- Create the submission PDF with the GitHub link, full name, registration number, CRS name, course name and school.

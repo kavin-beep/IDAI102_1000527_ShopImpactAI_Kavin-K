@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="DM Sans, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">ShopImpact dashboard wireframe</title>
+  <desc id="d">Low-fidelity wireframe: page bar on top, hero with Pip, inputs at the top of the dashboard, monthly dashboard in the centre, badges, Turtle drawings and tips in the side column, and Pip's dock in the bottom-right corner.</desc>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#56666E" stroke-width="1"/>
+    </pattern>
+    <style>
+      .box{fill:#46545C;stroke:#8FA0A8;stroke-width:1.5;stroke-dasharray:6 4}
+      .solid{fill:#3E4B53;stroke:#DCE6EA;stroke-width:2}
+      .lbl{fill:#EEF2F4;font-size:15px;font-weight:600}
+      .sm{fill:#B3C0C6;font-size:12.5px}
+      .tag{font-size:12px;font-weight:700}
+      .note{fill:#F7D46B;font-size:13px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1200" height="820" fill="#2F3A40"/>
+  <text x="40" y="44" fill="#FFFFFF" font-size="24" font-weight="700">Wireframe · signed-in dashboard</text>
+  <text x="40" y="68" class="sm">Planned in Stage 1, matching the brief: inputs on top, dashboard in the centre, badges and Turtle drawings on the side</text>
+
+  <!-- left rail -->
+  <rect x="40" y="90" width="44" height="690" class="box"/>
+  <text x="62" y="118" class="sm" text-anchor="middle">≡</text>
+  <text x="62" y="700" class="sm" text-anchor="middle" transform="rotate(-90 62 700)">rail · Pip · Insights · Goals</text>
+
+  <!-- page bar -->
+  <rect x="100" y="90" width="1060" height="44" class="solid"/>
+  <text x="118" y="118" class="lbl">ShopImpact.</text>
+  <text x="420" y="118" class="sm">Dashboard  ·  Wishlist  ·  Insights  ·  Journey  ·  History  ·  Guide</text>
+  <text x="1040" y="118" class="note">① page bar</text>
+
+  <!-- hero -->
+  <rect x="100" y="146" width="1060" height="150" class="box"/>
+  <text x="118" y="176" class="lbl">/01  Month overview</text>
+  <text x="118" y="198" class="sm">level · eco points · streak</text>
+  <circle cx="630" cy="220" r="52" fill="url(#hatch)" stroke="#F7D46B" stroke-width="2"/>
+  <text x="630" y="225" fill="#F7D46B" font-size="14" font-weight="700" text-anchor="middle">Pip</text>
+  <text x="840" y="186" class="lbl">Headline + Start this month</text>
+  <text x="840" y="208" class="sm">friendly welcome, no guilt</text>
+  <text x="1040" y="284" class="note">② hero</text>
+
+  <!-- inputs -->
+  <rect x="100" y="310" width="1060" height="96" class="solid"/>
+  <text x="118" y="338" class="lbl">Add a purchase  — INPUTS AT THE TOP</text>
+  <rect x="118" y="352" width="190" height="34" class="box"/><text x="130" y="374" class="sm">Product type ▾</text>
+  <rect x="320" y="352" width="140" height="34" class="box"/><text x="332" y="374" class="sm">Price (INR)</text>
+  <rect x="472" y="352" width="190" height="34" class="box"/><text x="484" y="374" class="sm">Brand / shop</text>
+  <rect x="674" y="352" width="130" height="34" class="box"/><text x="686" y="374" class="sm">Date</text>
+  <rect x="816" y="352" width="210" height="34" fill="#9FD8B4"/><text x="828" y="374" fill="#1E3A2B" font-size="12.5" font-weight="700">LIVE CO₂e = price × factor</text>
+  <rect x="1038" y="352" width="104" height="34" fill="#DCE6EA"/><text x="1090" y="374" fill="#26323A" font-size="13" font-weight="700" text-anchor="middle">Add</text>
+
+  <!-- dashboard centre -->
+  <rect x="100" y="420" width="720" height="360" class="box"/>
+  <text x="118" y="448" class="lbl">Monthly dashboard — CENTRE</text>
+  <rect x="118" y="462" width="220" height="70" class="solid"/><text x="130" y="488" class="sm">Monthly spend</text><text x="130" y="516" class="lbl">INR ——</text>
+  <rect x="350" y="462" width="220" height="70" class="solid"/><text x="362" y="488" class="sm">Estimated CO₂e</text><text x="362" y="516" class="lbl">—— kg</text>
+  <rect x="582" y="462" width="220" height="70" class="solid"/><text x="594" y="488" class="sm">Reuse &amp; repair</text><text x="594" y="516" class="lbl">— / —</text>
+  <rect x="118" y="546" width="420" height="150" fill="url(#hatch)" stroke="#8FA0A8"/><text x="130" y="570" class="lbl">Category bars + donut</text>
+  <rect x="552" y="546" width="250" height="150" fill="url(#hatch)" stroke="#8FA0A8"/><text x="564" y="570" class="lbl">Goal rings</text>
+  <rect x="118" y="710" width="684" height="56" class="solid"/><text x="130" y="743" class="sm">Greener alternatives for this product type · compare a different choice · everyday equivalents</text>
+
+  <!-- side column -->
+  <rect x="836" y="420" width="324" height="360" class="box"/>
+  <text x="852" y="448" class="lbl">Side column</text>
+  <rect x="852" y="462" width="292" height="80" class="solid"/>
+  <text x="866" y="488" class="lbl">🏅 Badges</text><text x="866" y="510" class="sm">Eco Saver · Low Impact Shopper</text><text x="866" y="528" class="sm">Repair Champion</text>
+  <rect x="852" y="554" width="140" height="120" fill="url(#hatch)" stroke="#9FD8B4"/><text x="922" y="620" fill="#9FD8B4" font-size="13" font-weight="700" text-anchor="middle">Turtle leaf</text>
+  <rect x="1004" y="554" width="140" height="120" fill="url(#hatch)" stroke="#F7D46B"/><text x="1074" y="620" fill="#F7D46B" font-size="13" font-weight="700" text-anchor="middle">Turtle badge</text>
+  <rect x="852" y="686" width="232" height="80" class="solid"/><text x="866" y="712" class="lbl">💡 Eco tip / quote</text><text x="866" y="734" class="sm">rotates after each purchase</text>
+
+  <!-- pip dock -->
+  <rect x="1100" y="730" width="56" height="44" rx="10" fill="#5E6E77" stroke="#F7D46B" stroke-width="2"/>
+  <text x="1128" y="757" fill="#F7D46B" font-size="12" font-weight="700" text-anchor="middle">pot</text>
+  <text x="1090" y="805" class="note" text-anchor="end">③ Pip's corner dock: greeting, tips, moods</text>
+  <text x="100" y="805" class="sm">Palette: slate-blue #3E4B53 · stone mist #DCE6EA · sage green #9FD8B4 · sun yellow #F7D46B · clay #E59A86</text>
+</svg>
