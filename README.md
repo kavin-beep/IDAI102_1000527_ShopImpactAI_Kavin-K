@@ -260,7 +260,7 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 3. In **Advanced settings → Secrets**, add `SHOPIMPACT_PUBLIC = true` and `SHOPIMPACT_DATABASE_URL` for a persistent PostgreSQL database (see [`.streamlit/secrets.example.toml`](.streamlit/secrets.example.toml) and the [Neon walkthrough](docs/neon-setup.md)). Optional email delivery is described in the [Gmail setup guide](docs/email-setup.md).
 4. Click **Deploy**. Every push to `main` redeploys the app. Full steps are in the [deployment instructions](docs/deployment.md).
 
-**Live app:** https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/
+**Live app:** https://idai1021000527shopimpactaikavin-k-dm9anascfhnvcnwqpfxnda.streamlit.app/
 
 ---
 

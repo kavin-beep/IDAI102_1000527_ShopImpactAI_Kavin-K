@@ -47,7 +47,7 @@ this page only shows where each Distinguished descriptor is met.
 
 | Distinguished descriptor | Evidence |
 | --- | --- |
-| Fully functional deployment | [Live Streamlit app](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/), redeployed from `main` |
+| Fully functional deployment | [Live Streamlit app](https://idai1021000527shopimpactaikavin-k-dm9anascfhnvcnwqpfxnda.streamlit.app/), redeployed from `main` |
 | Clear README | [README](../README.md): project overview, features, screenshots of every page, integration details, deployment instructions, live link |
 | Neat GitHub repo | `app.py`, `requirements.txt` and modules at the root; `data/`, `assets/`, `tools/`, `tests/`, `docs/`; GitHub Actions runs the tests |
 | Repository name | `IDAI102_1000527_ShopImpactAI_Kavin-K` (IDAI102 + student ID + name) |
