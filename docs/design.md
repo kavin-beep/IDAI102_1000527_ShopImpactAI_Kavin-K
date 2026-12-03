@@ -22,6 +22,8 @@ wireframes I drew before building the current version.
 
 ## 3. Emotions to create: awareness, empowerment and fun (not guilt)
 
+I wanted people to feel these three things, and designed for each:
+
 | Emotion | How the design creates it |
 | --- | --- |
 | **Awareness** | Live estimate, monthly totals, everyday equivalents, mood history |
@@ -57,7 +59,7 @@ mind-map and then as the table below.
 The brief asks for earth tones (green, beige, blue, brown) and friendly icons. The default **Normal** theme is a calm
 "stone and garden" palette: a slate-blue base (river stone and dusk sky), sage green for positive results, sun yellow
 for Pip and clay for over-goal states. The **Earth** theme is the brief's palette in full: a forest-green canvas,
-wheat-beige text, soil-brown buttons and leaf-green accents. Users can switch between them in the drawer, or open
+wheat-beige text, soil-brown buttons and leaf-green accents. I let users switch between them in the drawer, or open
 `?theme=Earth`.
 
 | Token | Colour | Earth tone it stands for | Use |
@@ -75,7 +77,7 @@ to every category, and colour is never the only signal; there is always a text l
 
 ## 6. Wireframes
 
-**Signed-in dashboard.** Inputs are at the top, the monthly dashboard is in the centre, and badges, Turtle drawings
+**Signed-in dashboard.** I put the inputs at the top, the monthly dashboard is in the centre, and badges, Turtle drawings
 and tips are in the side column, as the brief suggests. Pip's pot icon waits in the bottom-right corner.
 
 <img src="media/wireframe-dashboard.svg" alt="Wireframe: page bar, hero with Pip, inputs at the top, monthly dashboard in the centre, badges and Turtle drawings on the side, Pip's corner dock" width="100%"/>
@@ -108,6 +110,8 @@ Sign in ─► Dashboard ─┬─ Mindful wishlist ─(buy)─► purchase
 
 ## 7. Pip's design plan
 
+I planned each of Pip's behaviours against a need:
+
 | Need | Design decision |
 | --- | --- |
 | Opened from a pet icon in the corner | A pot icon sits bottom-right; Pip pops out with a greeting that uses the user's name |
@@ -120,6 +124,6 @@ Sign in ─► Dashboard ─┬─ Mindful wishlist ─(buy)─► purchase
 
 ## 8. How the plan changed (design history)
 
-- **v1** used an earthy green-and-cream palette with the monthly goals in a sidebar.
-- **v2** ("Conscious Market Journal") added market and forest video. Usability feedback ([usability-feedback.md](usability-feedback.md)) said the moving video distracted people while typing and slowed phones, so a motion switch was added, and the video was later removed.
-- **v3** ("Slate Studio", current) uses a calmer, faster canvas and replaced the decorative tree mascot with Pip, so the companion actually reacts to the user's goals.
+- In **v1** I used an earthy green-and-cream palette with the monthly goals in a sidebar.
+- In **v2** ("Conscious Market Journal") I added market and forest video. Usability feedback ([usability-feedback.md](usability-feedback.md)) said the moving video distracted people while typing and slowed phones, so I added a motion switch and later removed the video.
+- In **v3** ("Slate Studio", current) I moved to a calmer, faster canvas and replaced the decorative tree mascot with Pip, so the companion actually reacts to the user's goals.

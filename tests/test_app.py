@@ -81,6 +81,9 @@ class AppTests(unittest.TestCase):
         app.selectbox(key="visual_theme").select("Night").run()
         app.checkbox(key="contrast").check().run()
         self.assertTrue(any(".si-scenery {display:none;}" in item.value for item in app.markdown))
+        # The hidden sidebar arrow stays click-through on desktop, so the rail settings button is reachable.
+        import ui
+        self.assertIn('[data-testid="stExpandSidebarButton"] * {pointer-events:none;}', ui.BASE_CSS)
 
     def test_turtle_art_replays_genuine_turtle_strokes(self):
         """Verifies each Python Turtle drawing is embedded with ordered pen strokes and a caption."""

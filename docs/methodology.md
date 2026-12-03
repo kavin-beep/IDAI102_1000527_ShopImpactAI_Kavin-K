@@ -1,12 +1,12 @@
 # Earlier emissions methodology (archived v2)
 
-The current methodology is in [2026 update](2026-update.md). These notes document the previous release. Its source snapshots are retained under data/archive/; the current source and catalog files describe v3.
+My current methodology is in [2026 update](2026-update.md). I keep these notes to document my previous release. I retained its source snapshots under data/archive/; the current source and catalog files describe v3.
 
 Version: `epa-2022-inr-reference-v2`. Source retrieval: 1 October 2026.
 
 ## Formula
 
-The brief requires price times category multiplier. This implementation uses:
+The brief requires price times category multiplier, so I used:
 
 `reference kg CO2e per INR = EPA kg CO2e per 2022 USD / 78.6044905829916`
 

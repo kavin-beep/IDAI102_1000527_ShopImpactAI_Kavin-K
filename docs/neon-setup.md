@@ -1,4 +1,6 @@
-# Set up the hosted database with Neon
+# How I set up the hosted database with Neon
+
+These are the steps I follow to connect my app to Neon.
 
 Neon provides managed PostgreSQL and offers a Free plan. Review the plan displayed during signup; do not choose a paid plan or add billing unless you intend to do so. See https://neon.com/pricing for current limits.
 

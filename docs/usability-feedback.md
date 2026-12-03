@@ -6,7 +6,7 @@ I collected feedback from five participants between 3 and 19 November 2026. Thei
 
 Create an account and save the recovery code; add a purchase; find a monthly total; edit a mistake; compare choices; save preferences; export a backup; sign out and return to saved purchases. Ask what the estimate does and does not measure.
 
-## 🗣️ User Feedback and Improvements
+## 🗣️ User Feedback and the Improvements I Made
 
 | Person | Feedback | Updates after Feedback |
 | ------ | -------- | ---------------------- |

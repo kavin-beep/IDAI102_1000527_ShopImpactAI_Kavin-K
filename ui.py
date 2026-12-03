@@ -182,6 +182,9 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 .stApp [data-testid="stHeader"],.stApp [data-testid="stToolbar"] {pointer-events:none;}
 .stApp [data-testid="stHeader"] button,.stApp [data-testid="stHeader"] a,.stApp [data-testid="stToolbar"] button,.stApp [data-testid="stToolbar"] a,
 .stApp [data-testid="stToolbarActions"] *,.stApp [data-testid="stMainMenu"] * {pointer-events:auto;}
+/* On desktop the hidden sidebar arrow must stay click-through, or it covers the rail's settings button. */
+@media (min-width:761px) {.stApp [data-testid="stHeader"] [data-testid="stExpandSidebarButton"],
+  .stApp [data-testid="stHeader"] [data-testid="stExpandSidebarButton"] * {pointer-events:none;}}
 .si-pagebar {border-radius:4px;border:1px solid var(--si-line);background:linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));
   box-shadow:0 26px 60px -34px rgba(0,0,0,.6);backdrop-filter:blur(14px);}
 .si-pagebar {grid-template-columns:auto 1fr;}

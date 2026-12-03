@@ -22,21 +22,23 @@
 
 ## 🛍️ Project overview
 
-**ShopImpact** turns everyday shopping into a calm, gallery-like habit journal. You log what you buy (product type, brand,
-price, date), watch a **live CO₂e estimate** as you type, review a **monthly dashboard** of spending and impact, earn
-**badges** and **Python Turtle artwork** for eco-friendly choices, explore **greener alternatives**, and look after
-**Pip**, a cheerful potted-plant pal with white gloves and red sneakers. Pip stands centre stage on the home page,
-lives in the corner of every page, gives tips when you tap it, and **grows new leaves and flowers** when you stay inside
-your goals. ShopImpact implements **Scenario 1 (ShopImpact Conscious Shopping Dashboard)** of the Year 1 Python
+I built **ShopImpact** to turn everyday shopping into a calm, gallery-like habit journal. In my app you log what you buy
+(product type, brand, price, date), watch a **live CO₂e estimate** as you type, review a **monthly dashboard** of
+spending and impact, earn **badges** and **Python Turtle artwork** for eco-friendly choices and explore **greener
+alternatives**. I also created **Pip**, a cheerful potted-plant pal with white gloves and red sneakers. I put Pip centre
+stage on the home page and in the corner of every page, where it gives tips when tapped and **grows new leaves and
+flowers** when you stay inside your goals. With ShopImpact I implemented **Scenario 1 (ShopImpact Conscious Shopping Dashboard)** of the Year 1 Python
 Programming assessment.
 
 ### Problem statement
 
 I built ShopImpact for people who find it hard to see the possible environmental impact of everyday purchases, how much
 they spend over time, and which lower-impact alternatives are practical. ShopImpact presents these ideas in a simple,
-private shopping journal and never pretends that rough estimates are exact product measurements.
+private shopping journal, and I made sure it never pretends that rough estimates are exact product measurements.
 
 ### Objectives
+
+My objectives were to:
 
 - Record purchases, edit or delete them, and review monthly spending and estimated impact.
 - Explain broad category estimates and everyday equivalents clearly.
@@ -63,6 +65,8 @@ for are **awareness, empowerment and fun**, not guilt.
 
 ### 🧾 Compulsory features from the brief
 
+I built every compulsory feature from the brief:
+
 | Brief requirement | Where it lives in ShopImpact |
 | --- | --- |
 | Input fields: product type, price, brand | **Dashboard → Add a purchase** (plus purchase date), with category icons and validation |
@@ -73,6 +77,8 @@ for are **awareness, empowerment and fun**, not guilt.
 | Turtle graphic for eco-friendly choices | `tools/draw_rewards.py` draws a **leaf** and a **badge rosette** with Python `turtle`. The dashboard shows each one side by side only when it is earned and replays the pen strokes in order |
 
 ### 🪴 Pip, the interactive plant pal
+
+This is how I designed Pip to behave:
 
 - **A pet icon in the bottom-right corner.** Tap it and Pip **pops out** with a greeting that uses your name. Pip also stands **centre stage on the home page**; tap Pip there for a tip.
 - **Tap Pip** for a fresh eco tip (mood-aware tips come first), press **✨ Quote** for a motivational quote, and **🤗 Pet** or **press and hold** for a hug.
@@ -86,6 +92,8 @@ for are **awareness, empowerment and fun**, not guilt.
 
 ### 🎨 "Slate Studio" interface
 
+I designed the interface around these ideas:
+
 - **A gallery-style layout modelled on a modern 3D-studio landing page:** a thin **left rail** with a menu button (it opens the settings and goals drawer) and rotated quick links (*Pip*, *Insights*, *Goals*); a three-column hero with a **/03 index**, **Pip centre stage** on a soft spotlight, and a headline with a call to action; and a **This month | Turtle leaf | Tip of the day** strip along the bottom.
 - **A page bar instead of tabs:** Streamlit's tab strip is replaced by a **sticky page bar** with the **ShopImpact.** wordmark and an **underline nav** (Dashboard · Wishlist · Insights · Journey · History · Guide). It stays at the top while you scroll and switches pages instantly.
 - **A cinematic month line on the dashboard:** a glowing line draws itself in with a bright comet, the area fills with a gradient, colour-coded purchase markers pop in and today's point pulses. A **control bar** switches between CO₂e and spending and between a running total and per-day values (with an animated total and goal readout), a dashed **goal line** appears as you near it, hovering (or the arrow keys) shows a tooltip with that day's purchases, and a **scrubber bar** underneath lets you drag to zoom into part of the month.
@@ -96,11 +104,15 @@ for are **awareness, empowerment and fun**, not guilt.
 
 ### ⏸️ Habits, not guilt
 
+I added these to encourage good habits without making anyone feel bad:
+
 - **Mindful wishlist:** park a want for 7 days, then skip it (+25 eco points, money kept in your pocket) or buy it (it becomes a purchase with a fresh estimate).
 - **Eco journey:** eco points, five levels, a reuse streak and lifetime milestones. **A random eco tip** appears after every purchase.
 - **Everyday equivalents:** each month's estimate pictured as car kilometres, phone charges and tree-months, using US EPA factors.
 
 ### 🔐 Private accounts (sign-in logic unchanged)
+
+I gave every shopper a private account and kept my sign-in logic unchanged through the redesign:
 
 - Email-or-username sign-in, recovery codes, optional email verification and reset links.
 - Salted **Argon2id** password hashes, hashed sessions, rate limiting and protection against conflicting edits in two tabs.
@@ -109,7 +121,7 @@ for are **awareness, empowerment and fun**, not guilt.
 
 ## 🖼️ Screens, page by page
 
-<sub>Screenshots use fictional purchases in an isolated local test account.</sub>
+<sub>I took these screenshots with fictional purchases in an isolated local test account.</sub>
 
 ### 🔐 Sign in
 <img src="docs/media/pages/01-sign-in.jpg" alt="Sign-in page: slate cover with Pip cheering beside the sign-in, create-account and recover tabs, with the left rail"/>
@@ -166,6 +178,8 @@ for are **awareness, empowerment and fun**, not guilt.
 
 ## ⚙️ How it works
 
+This is how I connected the parts of my app:
+
 <div align="center"><img src="docs/media/architecture.svg" alt="Architecture: browser, motion layer, Streamlit app, Python logic, reference data, accounts and database" width="100%"/></div>
 
 ```mermaid
@@ -188,10 +202,10 @@ flowchart LR
 
 ### 📐 Data and calculations
 
-- **Emission factors:** final **USEEIO Supply Chain GHG Emission Factors v1.4.0** (Cornerstone Sustainability Data Initiative, October 2025), IPCC AR6 warming potentials and 2024 USD prices. INR factors use the World Bank 2024 annual-average exchange rate. Values, source rows, mappings and URLs live in `data/emission_sources.json` and `data/product_catalog.json`.
+- **Emission factors:** I used the final **USEEIO Supply Chain GHG Emission Factors v1.4.0** (Cornerstone Sustainability Data Initiative, October 2025), IPCC AR6 warming potentials and 2024 USD prices. INR factors use the World Bank 2024 annual-average exchange rate. Values, source rows, mappings and URLs live in `data/emission_sources.json` and `data/product_catalog.json`.
 - **Pip's mood score:** `100 × (1 − pressure ÷ 2)`, where *pressure* is the larger of *CO₂e ÷ CO₂e goal* and *spend ÷ spending goal*. Exactly on the goal scores 50 (*Calm*). Skipped wishlist items add up to 10 points. Six score bands map to six expressions (`mascot.py`).
 - **Everyday equivalents:** US EPA Greenhouse Gas Equivalencies Calculator factors (page updated 4 August 2026): 3.93 × 10⁻⁴ t CO₂e per average petrol-car mile, 1.24 × 10⁻⁵ t CO₂ per smartphone charge and 0.060 t CO₂ per urban tree seedling per year (`data/equivalents.json`). They picture the estimate; they are not measurements, offsets or savings.
-- **Honest limits:** these are **rough reference estimates**. US sector averages, broad category mappings, a fixed historical exchange rate and unadjusted prices are not a validated India-specific footprint. New and reused versions use the same factor; no unsupported reuse discount is invented. See the [methodology and migration policy](docs/2026-update.md).
+- **Honest limits:** I treat these as **rough reference estimates**. US sector averages, broad category mappings, a fixed historical exchange rate and unadjusted prices are not a validated India-specific footprint. New and reused versions use the same factor; no unsupported reuse discount is invented. See the [methodology and migration policy](docs/2026-update.md).
 
 ---
 
@@ -214,6 +228,8 @@ account email, monthly spending and CO₂e goals, and high contrast.
 
 ## 🔌 Integration details
 
+I split the work into small modules and integrated them like this:
+
 | Piece | How it connects |
 | --- | --- |
 | `app.py` → `logic.py` | `make_purchase()` validates inputs and computes `price × multiplier` with `Decimal`; `summary()` and `badges()` drive the dashboard |
@@ -228,6 +244,8 @@ account email, monthly spending and CO₂e goals, and high contrast.
 ---
 
 ## 🚀 Run it locally
+
+These are the steps I use to run my app:
 
 ```powershell
 git clone https://github.com/kavin-beep/IDAI102_1000527_ShopImpactAI_Kavin-K.git
@@ -255,6 +273,8 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 
 ## ☁️ Deployment instructions (Streamlit Community Cloud)
 
+This is how I deployed my app:
+
 1. Push this repository to GitHub. It already contains `app.py` and `requirements.txt`.
 2. On [share.streamlit.io](https://share.streamlit.io), choose **Create app → Deploy a public app from GitHub**, then pick this repository, branch `main` and entry point `app.py`.
 3. In **Advanced settings → Secrets**, add `SHOPIMPACT_PUBLIC = true` and `SHOPIMPACT_DATABASE_URL` for a persistent PostgreSQL database (see [`.streamlit/secrets.example.toml`](.streamlit/secrets.example.toml) and the [Neon walkthrough](docs/neon-setup.md)). Optional email delivery is described in the [Gmail setup guide](docs/email-setup.md).
@@ -265,6 +285,8 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 ---
 
 ## 🔒 Storage and privacy
+
+This is how I handle your data:
 
 - Without hosted settings, accounts are stored in `personal_data/shopimpact.db`, which is excluded from Git. Local SQLite accounts are not migrated automatically; export purchases before switching and restore them into a hosted account.
 - Each account has isolated purchases and settings. Passwords use salted Argon2id hashes; session and recovery tokens are stored as hashes. Five failed login or recovery attempts block that identifier for 15 minutes. Recovery rotates the code and revokes previous sessions. The database administrator can access purchase data; it is not end-to-end encrypted.
@@ -279,8 +301,8 @@ adapter, so the cloud server never needs Tk. `--preview` draws the same recipes 
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-**121 automated tests pass**, and every push and pull request runs the suite on GitHub Actions. Tests use disposable
-databases and never write to real accounts. Browser checks, a 12-purchase new-user walkthrough and the bugs they found are recorded in [test evidence](docs/testing.md); feedback from five testers and the changes it led to are in [usability feedback](docs/usability-feedback.md).
+I wrote tests for my app and **all 121 pass**; I set GitHub Actions to run them on every push and pull request. My tests
+use disposable databases and never write to real accounts. My browser checks, a 12-purchase new-user walkthrough and the bugs they found are recorded in [test evidence](docs/testing.md); feedback from five testers and the changes it led to are in [usability feedback](docs/usability-feedback.md).
 
 | Test file | What it checks |
 | --- | --- |
@@ -296,6 +318,8 @@ databases and never write to real accounts. Browser checks, a 12-purchase new-us
 ---
 
 ## 🗂️ Project structure
+
+I organised my repository like this:
 
 ```text
 IDAI102_1000527_ShopImpactAI_Kavin-K/
@@ -323,6 +347,8 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 
 ## 🧰 Tech stack
 
+The tools I used:
+
 | Layer | Tools |
 | --- | --- |
 | App | Python 3.12, Streamlit, Vega-Altair, pandas, `datetime`, `decimal` |
@@ -335,6 +361,8 @@ IDAI102_1000527_ShopImpactAI_Kavin-K/
 ---
 
 ## 📚 References
+
+The sources I relied on:
 
 - [USEEIO v1.4 published dataset](https://zenodo.org/records/17202747)
 - [World Bank 2024 INR exchange rate](https://api.worldbank.org/v2/country/IND/indicator/PA.NUS.FCRF?date=2024&format=json)

@@ -6,24 +6,26 @@ I use Neon PostgreSQL through ignored private settings in this workspace. On 2 O
 
 ## Prerequisites
 
-Choose a GitHub repository, a hosted PostgreSQL provider and Streamlit Community Cloud account. Confirm database pricing and backup retention with the provider before provisioning. Use the assessment repository naming convention with my actual student ID and name. Never commit connection strings, private databases, session tokens or recovery codes.
+I chose a GitHub repository, a hosted PostgreSQL provider and a Streamlit Community Cloud account. Before provisioning I confirm database pricing and backup retention with the provider. I use the assessment repository naming convention with my actual student ID and name. I never commit connection strings, private databases, session tokens or recovery codes.
 
 ## Configure
 
-For first-time hosted setup, follow the [Neon walkthrough](neon-setup.md). The terminal helper validates the connection and saves credentials in ignored private settings.
+For my first-time hosted setup I followed the [Neon walkthrough](neon-setup.md). The terminal helper validates the connection and saves credentials in ignored private settings.
 
-Put these values in Streamlit Cloud's private Secrets settings, using real values from the database provider:
+I put these values in Streamlit Cloud's private Secrets settings, using the real values from my database provider:
 
 ```toml
 SHOPIMPACT_PUBLIC = true
 SHOPIMPACT_DATABASE_URL = "postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
 ```
 
-Use the provider's recommended TLS connection string, preferably certificate-verified when supported. URL-encode special characters in credentials. Use a dedicated database user with access only to this app's database. The app creates users, sessions, attempts, email_actions and email_requests tables on first startup; the account needs those initial permissions. Consider reducing privileges after provisioning.
+Use the provider's recommended TLS connection string, preferably certificate-verified when supported. URL-encode special characters in credentials. Use a dedicated database user with access only to this app's database. My app creates users, sessions, attempts, email_actions and email_requests tables on first startup; the account needs those initial permissions. Consider reducing privileges after provisioning.
 
 For local configuration, copy `.streamlit/secrets.example.toml` to ignored `.streamlit/secrets.toml` and replace the placeholders. Environment variables with the same names are also supported. Do not enable public mode with SQLite: startup will reject it. Streamlit's authentication and data connections must be served over HTTPS when public.
 
 ## Publish and verify
+
+This is my checklist for publishing:
 
 1. Upload source, data, assets, tests and documentation. Exclude `.venv`, `personal_data`, real secrets and scratch files.
 2. Set app entrypoint `app.py`, Python 3.12 and install the pinned requirements.
@@ -37,6 +39,6 @@ For local configuration, copy `.streamlit/secrets.example.toml` to ignored `.str
 
 Local and hosted modes share the SQLAlchemy storage layer. PostgreSQL-specific execution still needs the above deployment smoke tests. SQLite file backup is sufficient for local development only; back up safely while the local app is stopped. Account deletion removes live account data and sessions; provider backups may retain deleted records until their retention period ends.
 
-This release supports email-or-username/password login and uses recovery codes for password recovery. Email verification and password-reset links have been checked end-to-end with Gmail delivery; see email-setup.md. Signup opens the home page immediately. Verification is optional for dashboard access; email reset links require a verified address. Existing databases receive a nullable email column and unique index automatically; existing accounts keep working with their usernames and can link an email after confirming the password. New UI registrations require email. I require account holders to store recovery codes; I cannot retrieve the originals. Session expiry is 12 hours. Email and username aliases share a failed-attempt counter for an existing account; public growth would also require infrastructure-level abuse controls, monitoring, dependency updates and an independent security review. I will not describe the application as independently audited.
+In this release I support email-or-username/password login and uses recovery codes for password recovery. Email verification and password-reset links have been checked end-to-end with Gmail delivery; see email-setup.md. Signup opens the home page immediately. Verification is optional for dashboard access; email reset links require a verified address. Existing databases receive a nullable email column and unique index automatically; existing accounts keep working with their usernames and can link an email after confirming the password. New UI registrations require email. I require account holders to store recovery codes; I cannot retrieve the originals. Session expiry is 12 hours. Email and username aliases share a failed-attempt counter for an existing account; public growth would also require infrastructure-level abuse controls, monitoring, dependency updates and an independent security review. I will not describe the application as independently audited.
 
 Official persistence guidance: https://docs.streamlit.io/develop/concepts/connections/connecting-to-data

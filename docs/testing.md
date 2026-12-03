@@ -67,7 +67,7 @@ exactly at their thresholds (Eco Saver at ≤ 50 kg with 3+ purchases; Low Impac
 | Eco journey | Level card and five-step evolution path show Pip growing, future forms greyed out | ✅ |
 | History & Guide | Search, filters, sort, edit/delete with confirmation, CSV and JSON backup; Guide shows factors and sources | ✅ |
 | Themes | Normal, Day, Night and Earth; every label, input and paragraph readable in Day; Earth recolours the canvas, buttons and Pip's dock; high contrast; motion switch | ✅ |
-| Month line | Line draws itself in; purchase markers pop in; hover shows the day and its purchases; CO₂e / Spending and Running total / Per day switches redraw it; dragging the scrubber zooms (14–26 Nov) and Reset returns to the whole month; readable in Normal, Day and Earth | ✅ |
+| Month line | Line draws itself in; purchase markers pop in; hover shows the day and its purchases; CO₂e / Spending and Running total / Per day switches redraw it; dragging the scrubber zooms (14–26 Nov) and Reset returns to the whole month; readable in Normal, Day, Night, Earth and high contrast | ✅ |
 | Undo last entry | Removes only the newest entry (totals and the line update), shows a toast, and *Put it back* restores it | ✅ |
 | Page bar while scrolled | Every page link (Dashboard → Guide) is clickable after scrolling, and each one opens its page | ✅ |
 | Live deployment | The Streamlit Cloud app loads the sign-in page after the latest push (3 December 2026) | ✅ |
@@ -86,6 +86,7 @@ exactly at their thresholds (Eco Saver at ≤ 50 kg with 3+ purchases; Low Impac
 | Low-contrast primary-button text in high-contrast mode | White text on a dark primary button |
 | After scrolling, Streamlit's invisible toolbar sat over the sticky page bar and swallowed clicks, so page links stopped working | The bar now sticks just below the header, and the header's empty area lets clicks through |
 | The month line's first version placed every purchase marker in the top-left corner (the pop-in animation replaced its position), *Spending* showed "INR NaN", the zoom scrubber could only be moved, not drawn, at full view, and the footer was cut off | Markers sit in a positioning group with the animation inside; spending reads each purchase's price; at full view a drag draws a new range; the component is taller |
+| After the page-bar fix, Streamlit's hidden sidebar arrow became clickable again and sat over the rail's settings button | The hidden arrow is click-through on desktop (tested) |
 | (Earlier bar chart) In a narrow column the longest bar's value label was cut off ("4." instead of "4.09"), and the donut legend was truncated | Labels sit at the end of each track inside the chart, the bars get a wider column, and the duplicate donut legend is hidden beside the bars (tested) |
 
 ## 5. Usability feedback and what I changed

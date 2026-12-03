@@ -1,7 +1,7 @@
 # Rubric coverage (Appendix A, 60 marks)
 
-Current on 3 December 2026. Each row points to the evidence a marker can open. Marks are awarded by the assessor;
-this page only shows where each Distinguished descriptor is met.
+Current on 3 December 2026. I mapped each rubric descriptor to the evidence a marker can open. Marks are awarded by the
+assessor; this page only shows where I aimed to meet each Distinguished descriptor.
 
 ## 1 · Understand the problem & plan your design (10)
 
@@ -52,7 +52,7 @@ this page only shows where each Distinguished descriptor is met.
 | Neat GitHub repo | `app.py`, `requirements.txt` and modules at the root; `data/`, `assets/`, `tools/`, `tests/`, `docs/`; GitHub Actions runs the tests |
 | Repository name | `IDAI102_1000527_ShopImpactAI_Kavin-K` (IDAI102 + student ID + name) |
 
-## Still to do by the student
+## Still to do before I submit
 
-- Give `ai.assignments@wacpinternational.org` access to the repository, as the brief requires.
-- Create the submission PDF with the GitHub link, full name, registration number, CRS name, course name and school.
+- I need to give `ai.assignments@wacpinternational.org` access to the repository, as the brief requires.
+- I need to create the submission PDF with the GitHub link, my full name, registration number, CRS name, course name and school.

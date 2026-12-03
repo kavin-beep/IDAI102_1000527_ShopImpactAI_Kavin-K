@@ -4,7 +4,7 @@ I reviewed this update on 5 October 2026. Methodology: `useeio-2024-inr-referenc
 
 ## Updated data
 
-The app uses the final USEEIO Supply Chain GHG Emission Factors v1.4.0 by Wesley Ingwersen and Ben Young, published by the Cornerstone Sustainability Data Initiative on 14 October 2025. It succeeds EPA v1.3. The CO2e workbook sheet uses IPCC AR6 GWP-100 and kg CO2e per 2024 USD, purchaser price. The published total includes margins; rounded components need not sum exactly to that total.
+I updated my app to use the final USEEIO Supply Chain GHG Emission Factors v1.4.0 by Wesley Ingwersen and Ben Young, published by the Cornerstone Sustainability Data Initiative on 14 October 2025. It succeeds EPA v1.3. The CO2e workbook sheet uses IPCC AR6 GWP-100 and kg CO2e per 2024 USD, purchaser price. The published total includes margins; rounded components need not sum exactly to that total.
 
 `reference kg CO2e per INR = published factor / 83.669281580941`
 
@@ -32,7 +32,7 @@ Earlier source/catalog snapshots are archived in data/archive/. Earlier EPA v2 a
 
 I refreshed the header, source-review label, rounded navigation, metric cards and data-freshness panel to improve clarity. I made decorative leaf motion respect reduced-motion settings, and I kept all compulsory features available.
 
-On 25 November 2026, I ran 94 automated tests successfully, including explicit backup migration, preserving original records, and confirmed UI recalculation. I use disposable databases, so I do not modify real accounts. I regenerated the explanation PDFs and presentation deck for the current design and test count. I later collected human feedback from five participants and completed external end-to-end checks; full keyboard and screen-reader accessibility checks remain outstanding.
+On 25 November 2026, I ran 94 automated tests successfully, including explicit backup migration, preserving original records, and confirmed UI recalculation. I use disposable databases, so I do not modify real accounts. I later collected human feedback from five participants and completed external end-to-end checks; full keyboard and screen-reader accessibility checks remain outstanding.
 
 ## Primary references
 
