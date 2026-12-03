@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Tests-119%20passing-9FD8B4?style=flat-square&labelColor=3E4B53" alt="119 tests passing"/>
 </p>
 
-### 🌐 [Open the live Streamlit app →](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)
+### 🌐 [Open the live Streamlit app →](https://idai1021000527shopimpactaikavin-k-dm9anascfhnvcnwqpfxnda.streamlit.app/)
 
 <sub><a href="https://www.canva.com/design/DAHXULbUgX8/NSEVRZJq2wOXBqV0Tf16qA/view">Canva deck (24 slides, rubric-mapped)</a> · <a href="docs/design.md">Design &amp; wireframes</a> · <a href="docs/testing.md">Test evidence</a> · <a href="docs/deployment.md">Deployment guide</a> · <a href="docs/requirements.md">Rubric coverage</a></sub>
 
