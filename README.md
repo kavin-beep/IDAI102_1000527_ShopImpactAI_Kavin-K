@@ -14,7 +14,7 @@
 
 ### 🌐 [Open the live Streamlit app →](https://idai1021000527shopimpactaikavin-k-cefqvmssqhbckbs4renald.streamlit.app/)
 
-<sub><a href="https://canva.link/v8iiqeb2k0bxb1g">Canva deck (21 slides)</a> · <a href="docs/design.md">Design &amp; wireframes</a> · <a href="docs/testing.md">Test evidence</a> · <a href="docs/deployment.md">Deployment guide</a> · <a href="docs/requirements.md">Rubric coverage</a></sub>
+<sub><a href="https://www.canva.com/d/XNcZUXmAMpl9_0w">Canva deck (24 slides, rubric-mapped)</a> · <a href="docs/design.md">Design &amp; wireframes</a> · <a href="docs/testing.md">Test evidence</a> · <a href="docs/deployment.md">Deployment guide</a> · <a href="docs/requirements.md">Rubric coverage</a></sub>
 
 </div>
 
