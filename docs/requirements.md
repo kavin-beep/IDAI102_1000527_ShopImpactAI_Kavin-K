@@ -29,7 +29,7 @@ this page only shows where each Distinguished descriptor is met.
 | --- | --- |
 | Highly interactive, colourful UI | Four themes (Normal, Day, Night, **Earth**) plus high contrast; buttons, select boxes, number inputs, goal **sliders**, **checkboxes** (high contrast, motion, delete confirmation), date input, page bar, Pip's touch reactions |
 | Well-organised layout | Inputs at the top of the dashboard, monthly dashboard in the centre, badges, Turtle drawings and tips in the side column ([wireframe](media/wireframe-dashboard.svg)) |
-| Live updates | Live estimate while typing; totals, badges, Turtle art and Pip's mood update on every purchase ([testing.md §2](testing.md)) |
+| Live updates | Animated month line with a control bar, hover tooltip and zoom scrubber; *Undo last entry* with *Put it back*; live estimate while typing; totals, badges, Turtle art and Pip's mood update on every purchase ([testing.md §2](testing.md)) |
 | Turtle graphics | `tools/draw_rewards.py` draws a leaf and a badge rosette with Python `turtle`; the app replays each pen stroke |
 | Friendly language, clear visual hierarchy | Large KPI numbers, `/01` section indexes, plain-language captions; Pip's encouraging comments instead of warnings |
 | All compulsory features | See the compulsory-feature table in the [README](../README.md#-compulsory-features-from-the-brief) |
@@ -38,7 +38,7 @@ this page only shows where each Distinguished descriptor is met.
 
 | Distinguished descriptor | Evidence |
 | --- | --- |
-| Thorough testing | 119 automated tests, including a 12-purchase new-user walkthrough through the real form; a page-by-page and Pip browser checklist ([testing.md](testing.md)) |
+| Thorough testing | 121 automated tests, including a 12-purchase new-user walkthrough through the real form; a page-by-page and Pip browser checklist ([testing.md](testing.md)) |
 | Usability feedback acted on | Five participants ([usability-feedback.md](usability-feedback.md)); each comment's resulting change is listed |
 | Creative features (eco tips, quotes, Turtle animations) | Random eco tip after every purchase, Pip's quotes, replayed Turtle strokes, Pip the plant pal, wishlist, Eco journey, Day/Night themes |
 | Polished user experience | Bugs found in testing and their fixes ([testing.md §4](testing.md)) |

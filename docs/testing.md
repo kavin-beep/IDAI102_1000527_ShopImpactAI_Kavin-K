@@ -4,7 +4,7 @@ Current as of 3 December 2026 (Python 3.12, Streamlit 1.55). This page records h
 tests, a new-user walkthrough with 12 varied purchases, browser checks of every page and of Pip, the bugs those checks
 found, and the changes I made after usability feedback.
 
-## 1. Automated tests: 119 passing
+## 1. Automated tests: 121 passing
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -14,7 +14,7 @@ GitHub Actions runs the same suite on every push. Tests use disposable databases
 
 | Test file | Tests | What it checks |
 | --- | ---: | --- |
-| `tests/test_app.py` | 28 | The real Streamlit app (AppTest): sign-in, themes, add/edit/delete, the 12-purchase walkthrough below, Turtle art, tip toasts, Pip's dock, page bar, Pip's evolution, Insights pop-up and mood bar, charts, wishlist, backups, history filters |
+| `tests/test_app.py` | 30 | The real Streamlit app (AppTest): sign-in, themes, add/edit/delete, **undo last entry and put it back**, the animated month line's data and controls, the 12-purchase walkthrough below, Turtle art, tip toasts, Pip's dock, page bar, Pip's evolution, Insights pop-up and mood bar, charts, wishlist, backups, history filters |
 | `tests/test_logic.py` | 22 | `Decimal` price × multiplier, rounding, price/brand/date validation, month boundaries, summaries, badge thresholds, alternatives for every category, source factors |
 | `tests/test_accounts.py` | 16 | Registration, Argon2id hashes, account isolation, lockout, recovery codes, sessions, conflicting saves |
 | `tests/test_mascot.py` | 14 | Pip's six moods, the 50-point goal boundary, over-budget expressions, growth points and stages, tips, SVG states |
@@ -24,7 +24,7 @@ GitHub Actions runs the same suite on every push. Tests use disposable databases
 | `tests/test_database_setup.py` | 7 | Hosted-database helpers: TLS, hidden credentials in errors |
 | `tests/test_email_delivery.py` | 6 | Safe email delivery settings |
 | `tests/test_account_service.py` | 1 | Fresh cached account service after a reload |
-| **Total** | **119** | **All pass** |
+| **Total** | **121** | **All pass** |
 
 ## 2. Acting as a new user: 12 varied purchases
 
@@ -67,6 +67,8 @@ exactly at their thresholds (Eco Saver at ≤ 50 kg with 3+ purchases; Low Impac
 | Eco journey | Level card and five-step evolution path show Pip growing, future forms greyed out | ✅ |
 | History & Guide | Search, filters, sort, edit/delete with confirmation, CSV and JSON backup; Guide shows factors and sources | ✅ |
 | Themes | Normal, Day, Night and Earth; every label, input and paragraph readable in Day; Earth recolours the canvas, buttons and Pip's dock; high contrast; motion switch | ✅ |
+| Month line | Line draws itself in; purchase markers pop in; hover shows the day and its purchases; CO₂e / Spending and Running total / Per day switches redraw it; dragging the scrubber zooms (14–26 Nov) and Reset returns to the whole month; readable in Normal, Day and Earth | ✅ |
+| Undo last entry | Removes only the newest entry (totals and the line update), shows a toast, and *Put it back* restores it | ✅ |
 | Page bar while scrolled | Every page link (Dashboard → Guide) is clickable after scrolling, and each one opens its page | ✅ |
 | Live deployment | The Streamlit Cloud app loads the sign-in page after the latest push (3 December 2026) | ✅ |
 
@@ -83,7 +85,8 @@ exactly at their thresholds (Eco Saver at ≤ 50 kg with 3+ purchases; Low Impac
 | Streamlit's sidebar arrow overlapped the rail's menu button | Arrow hidden behind the rail on desktop |
 | Low-contrast primary-button text in high-contrast mode | White text on a dark primary button |
 | After scrolling, Streamlit's invisible toolbar sat over the sticky page bar and swallowed clicks, so page links stopped working | The bar now sticks just below the header, and the header's empty area lets clicks through |
-| In a narrow column the longest bar's value label was cut off ("4." instead of "4.09"), and the donut legend was truncated | Labels sit at the end of each track inside the chart, the bars get a wider column, and the duplicate donut legend is hidden beside the bars (tested) |
+| The month line's first version placed every purchase marker in the top-left corner (the pop-in animation replaced its position), *Spending* showed "INR NaN", the zoom scrubber could only be moved, not drawn, at full view, and the footer was cut off | Markers sit in a positioning group with the animation inside; spending reads each purchase's price; at full view a drag draws a new range; the component is taller |
+| (Earlier bar chart) In a narrow column the longest bar's value label was cut off ("4." instead of "4.09"), and the donut legend was truncated | Labels sit at the end of each track inside the chart, the bars get a wider column, and the duplicate donut legend is hidden beside the bars (tested) |
 
 ## 5. Usability feedback and what I changed
 

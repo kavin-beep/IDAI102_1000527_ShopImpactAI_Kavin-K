@@ -169,25 +169,65 @@ class AppTests(unittest.TestCase):
         self.assertEqual(orbs["encoding"]["color"]["field"], "Mood")
         self.assertEqual([field["field"] for field in orbs["encoding"]["tooltip"]], ["Month", "Mood", "Score", "Comment"])
 
-    def test_trend_chart_draws_dashed_goal_line_and_bars_leave_room_for_labels(self):
-        """Verifies the cinematic trend shows the goal and the bar scale leaves space for value labels."""
+    def test_trend_chart_draws_dashed_goal_line_and_donut_legend_is_optional(self):
+        """Verifies the cinematic trend shows the goal, and the donut legend can be hidden."""
         import charts
 
         trend = charts.trend_area(["2026-01", "2026-02"], [10.0, 30.0], "Estimated CO₂e (kg)", "#EEF2F4", goal=25.0).to_dict()
         rules = [layer for layer in trend["layer"] if layer["mark"]["type"] == "rule"]
         self.assertEqual(rules[0]["mark"]["strokeDash"], [6, 6])
-        bars = charts.category_bars({"Repair services": 4.0, "New clothing": 1.0}, "Estimated kg CO₂e", "#EEF2F4").to_dict()
-        domains = [layer["encoding"]["x"]["scale"]["domain"] for layer in bars["layer"] if "scale" in layer["encoding"].get("x", {})]
-        self.assertTrue(all(domain[1] > 4.0 * 1.55 for domain in domains))
-        # Value labels are pinned to the end of each track, so they can never be clipped by a narrow column.
-        texts = [layer for layer in bars["layer"] if layer["mark"]["type"] == "text"]
-        self.assertEqual(texts[0]["encoding"]["x"]["field"], "Track")
-        self.assertEqual(texts[0]["mark"]["align"], "right")
-        # Beside the bars the donut drops its duplicate legend; on its own (Insights) it keeps one.
         def legends(chart):
             return [layer["encoding"]["color"].get("legend", "default") for layer in chart.to_dict()["layer"] if "color" in layer.get("encoding", {})]
         self.assertTrue(all(item is None for item in legends(charts.category_donut({"Repair services": 4.0}, "kg", "#EEF2F4", legend=False))))
         self.assertTrue(all(item is not None for item in legends(charts.category_donut({"Repair services": 4.0}, "kg", "#EEF2F4"))))
+
+    def test_month_line_series_and_cinematic_controls(self):
+        """Verifies the dashboard line: day data stops at today, every purchase is plotted, and the page has the
+        control bar, scrubber, animations, keyboard reading, goal line and a reduced-motion fallback."""
+        from datetime import date
+        import json
+        import line_chart
+        import logic
+
+        buys = [logic.make_purchase("Second-hand clothing", 400, "Thrift", "2026-12-02"),
+                logic.make_purchase("New electronics", 36000, "Store <b>", "2026-12-05")]
+        data = line_chart.month_series(buys, "2026-12", today=date(2026, 12, 9))
+        self.assertEqual((data["days"], data["last"]), (31, 9))  # current month: the line stops at today
+        self.assertEqual([p["day"] for p in data["purchases"]], [2, 5])
+        self.assertEqual(line_chart.month_series(buys, "2026-12", today=date(2027, 1, 3))["last"], 31)  # past month: full month
+        html = line_chart.month_line_html(buys, "2026-12", "Earth", co2_goal=50, spend_goal=10000, today=date(2026, 12, 9))
+        for piece in ['data-v="co2"', 'data-v="spend"', 'data-v="total"', 'data-v="day"', 'id="scrub"', 'id="reset"',
+                      "getPointAtLength", "@keyframes pop", "@keyframes pulse", "ArrowRight", "prefers-reduced-motion", "class:'goal'"]:
+            self.assertIn(piece, html)
+        self.assertIn('"line": "#F3EEDF"', html)  # Earth colours
+        self.assertIn("replace(/[&<>]/g, '')", html)  # shop names are stripped of HTML before the tooltip shows them
+        payload = json.loads(html.split("const D = ")[1].split(", C = ")[0].replace(r"<\/", "</"))
+        self.assertEqual(payload["goals"], {"co2": 50.0, "spend": 10000.0})
+        self.assertTrue(payload["motion"])
+        self.assertFalse(json.loads(line_chart.month_line_html(buys, "2026-12", high_contrast=True).split("const D = ")[1].split(", C = ")[0])["motion"])
+
+    def test_undo_last_entry_then_put_it_back(self):
+        """Verifies Undo last entry removes only the most recent purchase, and Put it back restores it."""
+        app = self.app()
+        for brand, price in [("First shop", 300.0), ("Second shop", 900.0)]:
+            app.text_input(key="new_brand").set_value(brand).run()
+            app.number_input(key="new_price").set_value(price).run()
+            app.button(key="add").click().run()
+        self.assertEqual([p["brand"] for p in app.session_state["account_data"]["purchases"]], ["First shop", "Second shop"])
+        app.button(key="undo_last").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual([p["brand"] for p in app.session_state["account_data"]["purchases"]], ["First shop"])
+        self.assertEqual(app.metric[0].value, "INR 300.00")
+        self.assertTrue(any("Removed Second shop" in item.value for item in app.toast))
+        app.button(key="redo_last").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual([p["brand"] for p in app.session_state["account_data"]["purchases"]], ["First shop", "Second shop"])
+        self.assertEqual(app.metric[0].value, "INR 1,200.00")
+        self.assertEqual(len(self.db.load(self.db.login("alice", "Testing only password 123"))["purchases"]), 2)
+        # An entry removed by someone else in the same browser tab is never offered to this account.
+        app.session_state["undone_purchase"] = ("bob", {**app.session_state["account_data"]["purchases"][0], "id": "bob-entry"})
+        app.run()
+        self.assertFalse(any(button.key == "redo_last" for button in app.button))
 
     def test_page_bar_replaces_tab_strip_and_journey_shows_pip_evolving(self):
         """Verifies the wordmark/nav page bar links every tab and Eco journey shows Pip's five forms."""

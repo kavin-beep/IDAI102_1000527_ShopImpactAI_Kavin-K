@@ -40,7 +40,7 @@ mind-map and then as the table below.
 | --- | --- | --- |
 | Must-have | Inputs: product type, price, brand (+ date) | Dashboard → *Add a purchase* (`app.py`) |
 | Must-have | Real-time CO₂ calculation (price × multiplier) | Live preview strip; `logic.impact()` |
-| Must-have | Monthly dashboard of total spend and CO₂ | KPI cards, category charts, goal rings (`app.py`, `charts.py`) |
+| Must-have | Monthly dashboard of total spend and CO₂ | KPI cards, an animated month line with a control bar and zoom scrubber, goal rings (`app.py`, `line_chart.py`) |
 | Must-have | Badges: Eco Saver, Low Impact Shopper (+ Repair Champion) | `logic.badges()` with fixed rules |
 | Must-have | Greener alternatives for each product type | `data/product_catalog.json` → `alternatives`, plus named options in `data/alternative_links.json` |
 | Must-have | Turtle graphic for eco-friendly choices | `tools/draw_rewards.py` draws a leaf and a badge rosette with `turtle` |

@@ -33,8 +33,11 @@ importlib.reload(journey)
 from ui import apply_styles, theme_controls
 from insights import monthly_trend, month_insights, filter_purchases
 import charts
+import line_chart
+import streamlit.components.v1 as components
 # charts depends on ui, so refresh it after ui; a stale copy lacks newer chart options (e.g. the trend goal line).
 importlib.reload(charts)
+importlib.reload(line_chart)
 
 COOL_OFF_DAYS = 7
 
@@ -207,7 +210,8 @@ with entry:
         preview = impact(price, category)
         ui.estimate_pill(preview, float(CATALOG[category]["multiplier"]), category, CATALOG[category]["lower_impact"],
                          journey.equivalents(preview)[2])
-        if st.button("Add purchase", type="primary", key="add", icon="➕"):
+        add_col, undo_col, _ = st.columns([1.45, 1.6, 1.9], vertical_alignment="center")
+        if add_col.button("Add purchase", type="primary", key="add", icon="➕"):
             try:
                 if len(records) >= 1000:
                     raise ValueError("This workspace supports 1,000 purchases. Export a backup before starting a new one.")
@@ -224,22 +228,37 @@ with entry:
                     st.rerun()
             except ValueError as error:
                 st.error(str(error))
+        # Undo: take back the most recently added entry, and offer to put it back straight away.
+        # The removed entry is remembered with its owner, so another account in this tab is never offered it.
+        owner, undone = st.session_state.get("undone_purchase", (None, None))
+        if owner != account["username"]:
+            undone = None
+        if undone and undone["id"] not in {p["id"] for p in records}:
+            if undo_col.button("Put it back", key="redo_last", icon="↪️", help=f"Restore {undone['brand']} ({undone['product_type']})"):
+                if save_account(service, account, purchases=records + [undone]):
+                    records = account["purchases"]
+                    st.session_state.pop("undone_purchase", None)
+                    st.session_state.toasts = [(f"Restored {undone['brand']}.", "↪️")]
+                    st.rerun()
+        elif records:
+            last = records[-1]
+            if undo_col.button("Undo last entry", key="undo_last", icon="↩️",
+                               help=f"Remove your most recent entry: {last['brand']}, {last['product_type']}, INR {float(last['price']):,.2f}"):
+                if save_account(service, account, purchases=records[:-1]):
+                    records = account["purchases"]
+                    st.session_state.undone_purchase = (account["username"], last)
+                    st.session_state.toasts = [(f"Removed {last['brand']} ({last['product_type']}). Press Put it back to restore it.", "↩️")]
+                    st.rerun()
 
     main, rewards = st.columns([2, 1], gap="large")
     with main:
-        ui.section("📊", "Your month at a glance", "Where your spending and estimated impact went.")
-        chart_measure = st.radio("Chart measure", ["Estimated CO₂e", "Spending"], horizontal=True)
+        ui.section("📊", "Your month at a glance", "How your estimate and spending grew, day by day. Hover or use the arrow keys to read a day.")
         chart_card = st.container(key="card_glance")
         if monthly:
-            field = "estimated_co2" if chart_measure == "Estimated CO₂e" else "price"
-            grouped = {}
-            for purchase in monthly:
-                product = purchase["product_type"]
-                grouped[product] = grouped.get(product, 0) + float(purchase[field])
-            unit = "Estimated kg CO₂e" if field == "estimated_co2" else "INR"
-            bars, donut = chart_card.columns([1.8, 1], vertical_alignment="center")
-            bars.altair_chart(charts.category_bars(grouped, unit, ink), theme=None, width="stretch")
-            donut.altair_chart(charts.category_donut(grouped, unit, ink, legend=False), theme=None, width="stretch")
+            # A cinematic, animated line with its own control bar (CO₂e / spending, running total / per day) and a zoom scrubber.
+            with chart_card:
+                components.html(line_chart.month_line_html(monthly, month, ui.theme_name(), high_contrast, ui.motion_on(),
+                                                           carbon_goal, budget), height=490)
         else:
             ui.empty_state("🧺", "Add your first purchase to start your monthly dashboard.")
         ui.goal_rings([("💸", "Spending", float(totals["spend"]), budget, "INR"),

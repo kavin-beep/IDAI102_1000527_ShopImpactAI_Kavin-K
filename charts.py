@@ -10,7 +10,6 @@ from ui import CATEGORY_COLORS
 
 FONT = "DM Sans"
 SCALE = alt.Scale(domain=list(CATEGORY_COLORS), range=list(CATEGORY_COLORS.values()))
-HEADROOM = 2.0  # tracks run twice as far as the longest bar, leaving room for the value label at the track's end
 ACCENT, MIST, GOLD = "#9FD8B4", "#DCE6EA", "#E8C872"
 
 
@@ -31,31 +30,10 @@ def _frame(grouped):
     return pd.DataFrame({"Category": list(grouped), "Value": [round(float(v), 2) for v in grouped.values()]})
 
 
-def category_bars(grouped, unit, ink):
-    """Sorted category bars on faint tracks, with a soft glow and value labels that never clip."""
-    data = _frame(grouped)
-    top = float(data["Value"].max()) or 1.0
-    data["Track"] = top * HEADROOM
-    x_scale = alt.Scale(domain=[0, top * HEADROOM], nice=False)
-    base = alt.Chart(data).encode(
-        y=alt.Y("Category:N", sort="-x", title=None, axis=alt.Axis(labelLimit=190)),
-        tooltip=[alt.Tooltip("Category:N"), alt.Tooltip("Value:Q", title=unit, format=",.2f")])
-    track = base.mark_bar(cornerRadius=12, size=24, color="rgba(255,255,255,.06)").encode(x=alt.X("Track:Q", scale=x_scale, title=unit))
-    glow = base.mark_bar(cornerRadiusEnd=14, size=34, opacity=.16).encode(
-        x=alt.X("Value:Q", scale=x_scale), color=alt.Color("Category:N", scale=SCALE, legend=None))
-    bars = base.mark_bar(cornerRadiusEnd=12, size=24, opacity=.95).encode(
-        x=alt.X("Value:Q", scale=x_scale), color=alt.Color("Category:N", scale=SCALE, legend=None))
-    fmt = ",.0f" if unit == "INR" or top >= 100 else ",.2f"
-    # Each value sits at the right end of its own track, so it stays inside the chart however narrow the column is.
-    labels = base.mark_text(align="right", dx=-8, fontSize=13, fontWeight=600, color=ink).encode(
-        x=alt.X("Track:Q", scale=x_scale), text=alt.Text("Value:Q", format=fmt))
-    return _style((track + glow + bars + labels).properties(height=max(170, 58 * len(data))), ink)
-
-
 def category_donut(grouped, unit, ink, legend=True):
     """A thick rounded donut with a glowing outer halo, a large centre total and a unit caption.
 
-    Set legend=False when the donut sits beside the category bars, which already name each colour.
+    Set legend=False to hide the colour key when the categories are already named next to it.
     """
     data = _frame(grouped)
     total = data["Value"].sum()
