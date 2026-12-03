@@ -237,9 +237,9 @@ with entry:
                 product = purchase["product_type"]
                 grouped[product] = grouped.get(product, 0) + float(purchase[field])
             unit = "Estimated kg CO₂e" if field == "estimated_co2" else "INR"
-            bars, donut = chart_card.columns([1.35, 1], vertical_alignment="center")
+            bars, donut = chart_card.columns([1.8, 1], vertical_alignment="center")
             bars.altair_chart(charts.category_bars(grouped, unit, ink), theme=None, width="stretch")
-            donut.altair_chart(charts.category_donut(grouped, unit, ink), theme=None, width="stretch")
+            donut.altair_chart(charts.category_donut(grouped, unit, ink, legend=False), theme=None, width="stretch")
         else:
             ui.empty_state("🧺", "Add your first purchase to start your monthly dashboard.")
         ui.goal_rings([("💸", "Spending", float(totals["spend"]), budget, "INR"),

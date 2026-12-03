@@ -59,17 +59,17 @@ def chart_ink(high_contrast=False):
 def theme_controls():
     """Theme and animation choices remain in this browser session."""
     requested = st.query_params.get("theme")
-    if "visual_theme" not in st.session_state and requested in ("Normal", "Day", "Night"):
+    if "visual_theme" not in st.session_state and requested in ("Normal", "Day", "Night", "Earth"):
         st.session_state.visual_theme = requested  # e.g. ?theme=Day opens the app in the Day theme
     with st.sidebar:
         with st.expander("🎨 Theme & animation", expanded=False):
-            theme = st.selectbox("Theme", ["Normal", "Day", "Night"], key="visual_theme",
-                                 help="Normal: slate studio · Day: misty light · Night: charcoal with teal light")
+            theme = st.selectbox("Theme", ["Normal", "Day", "Night", "Earth"], key="visual_theme",
+                                 help="Normal: slate studio · Day: misty light · Night: charcoal with teal light · Earth: forest green, wheat and soil brown")
             motion = st.checkbox("Animated scenery", value=True, key="scenery_motion",
                                  help="Turns off the drifting dust, rings and interface animations. Your device's reduced-motion setting is respected too.")
             st.caption("Applies to this session, including sign-in. Tap anywhere on the background for a ripple.")
     paused = "" if motion else " si-paused"
-    scene = {"Night": "night", "Day": "day"}.get(theme, "slate")
+    scene = {"Night": "night", "Day": "day", "Earth": "earth"}.get(theme, "slate")
     st.markdown(f'<div class="si-scenery si-{scene}{paused}" aria-hidden="true"></div>', unsafe_allow_html=True)
     if not motion:
         st.markdown("<style>.stApp *,.stApp *::before,.stApp *::after{animation:none!important;transition:none!important;}</style>",
@@ -176,7 +176,12 @@ body:has([data-testid="stSidebar"][aria-expanded="true"]) .stApp [data-testid="s
 .si-hero {position:relative;overflow:hidden;border-radius:4px;margin-bottom:34px;color:var(--si-ink);isolation:isolate;border:1px solid var(--si-line);
   background:radial-gradient(48% 58% at 50% 52%,rgba(255,255,255,.12),transparent 70%),linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));box-shadow:0 60px 120px -60px rgba(0,0,0,.6);}
 .si-top {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:20px 30px;}
-.stApp [data-testid="stElementContainer"]:has(.si-pagebar) {position:sticky;top:.4rem;z-index:60;}
+/* The sticky page bar stops just below Streamlit's header, and the header's empty area lets clicks through,
+   so the toolbar can never cover the page links. */
+.stApp [data-testid="stElementContainer"]:has(.si-pagebar) {position:sticky;top:3.9rem;z-index:60;}
+.stApp [data-testid="stHeader"],.stApp [data-testid="stToolbar"] {pointer-events:none;}
+.stApp [data-testid="stHeader"] button,.stApp [data-testid="stHeader"] a,.stApp [data-testid="stToolbar"] button,.stApp [data-testid="stToolbar"] a,
+.stApp [data-testid="stToolbarActions"] *,.stApp [data-testid="stMainMenu"] * {pointer-events:auto;}
 .si-pagebar {border-radius:4px;border:1px solid var(--si-line);background:linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));
   box-shadow:0 26px 60px -34px rgba(0,0,0,.6);backdrop-filter:blur(14px);}
 .si-pagebar {grid-template-columns:auto 1fr;}
@@ -439,6 +444,24 @@ html,body {background:#141619;}
 .stApp [data-testid="stBaseButton-primary"] p,.stApp [data-testid="stBaseButton-primaryFormSubmit"] p {color:#0E1A19;}
 </style>"""
 
+# Earth: the brief's earthy palette - forest green canvas, wheat-beige text, soil-brown buttons and leaf-green accents.
+EARTH_CSS = """<style>
+html,body {background:#36412F;}
+.stApp {--si-ink:#F3EEDF;--si-muted:#D2C8B0;--si-dim:#ABA38B;--si-line:rgba(243,238,223,.09);--si-line-2:rgba(243,238,223,.18);--si-surface:rgba(243,238,223,.05);--si-solid:#36412F;
+  --si-raise:#5B6B4C;--si-raise-2:#6A7A59;--si-chip:rgba(243,238,223,.07);--si-accent:#A8D5A2;--si-leaf-soft:rgba(168,213,162,.16);--si-moss:#A8D5A2;--si-amber:#E2C275;--si-clay:#D9946F;
+  --si-bg-1:#4E5D40;--si-bg-2:#36412F;--si-bg-3:#2A3325;}
+.stApp [data-testid="stSidebar"] {background:rgba(42,51,37,.97);}
+.si-hero,.si-brand {background:radial-gradient(48% 58% at 50% 52%,rgba(247,212,107,.13),transparent 70%),linear-gradient(180deg,var(--si-bg-1),var(--si-bg-2));}
+.stApp [data-testid="stBaseButton-primary"],.stApp [data-testid="stBaseButton-primaryFormSubmit"] {background:#C8A96B;}
+.stApp [data-testid="stBaseButton-primary"] p,.stApp [data-testid="stBaseButton-primaryFormSubmit"] p {color:#2B2418;}
+.stApp [data-testid="stBaseButton-primary"]:hover,.stApp [data-testid="stBaseButton-primaryFormSubmit"]:hover {background:#D6BA80;}
+::selection {background:#C8A96B;color:#2B2418;}
+.pip-launcher {background:#5B6B4C;} .pip-launcher:hover {background:#6A7A59;} .pip-launcher .pip-dot {border-color:#36412F;}
+.pip-pop {background:rgba(54,65,47,.97);} .pip-actions button {background:#5B6B4C;color:#F3EEDF;} .pip-actions button:hover {background:#6A7A59;}
+.pip-center {background:linear-gradient(180deg,#5B6B4C,#45533A);}
+.pip-overlay {background:radial-gradient(60% 60% at 50% 45%,rgba(91,107,76,.55),rgba(30,36,26,.86));}
+</style>"""
+
 CONTRAST_CSS = """<style>
 html,body {background:#000!important;}
 .stApp {--si-ink:#FFFFFF;--si-muted:#FFFFFF;--si-dim:#FFFFFF;--si-line:#FFFFFF;--si-line-2:#FFFFFF;--si-surface:#000000;--si-solid:#000000;--si-raise:#000;--si-raise-2:#222;
@@ -463,6 +486,8 @@ def apply_styles(high_contrast=False):
         st.markdown(NIGHT_CSS, unsafe_allow_html=True)
     elif theme == "Day":
         st.markdown(DAY_CSS, unsafe_allow_html=True)
+    elif theme == "Earth":
+        st.markdown(EARTH_CSS, unsafe_allow_html=True)
     if high_contrast:
         st.markdown('<style>.si-scenery {display:none;}</style>', unsafe_allow_html=True)
 
@@ -479,6 +504,7 @@ FX_CORE = r"""
     slate: {a:'#56666E', b:'#3E4B53', c:'#33404A', dust:'226,234,238', ring:'255,255,255', spot:'255,255,255'},
     day:   {a:'#E6EFF2', b:'#CFE0E6', c:'#BED3DB', dust:'38,50,58',   ring:'255,255,255', spot:'255,255,255'},
     night: {a:'#23262A', b:'#17191C', c:'#101113', dust:'63,224,208', ring:'63,224,208', spot:'63,224,208'},
+    earth: {a:'#4E5D40', b:'#36412F', c:'#2A3325', dust:'236,224,196', ring:'214,190,140', spot:'247,212,107'},
   };
   const css = D.createElement('style');
   css.textContent = `
@@ -545,7 +571,7 @@ FX_CORE = r"""
 
   let scene = SCENES.slate, paused = false;
   function applyScene(){
-    const m = D.querySelector('.si-scenery'); const name = m ? (m.classList.contains('si-night') ? 'night' : m.classList.contains('si-day') ? 'day' : 'slate') : 'slate';
+    const m = D.querySelector('.si-scenery'); const name = m ? (m.classList.contains('si-night') ? 'night' : m.classList.contains('si-day') ? 'day' : m.classList.contains('si-earth') ? 'earth' : 'slate') : 'slate';
     paused = !!(m && m.classList.contains('si-paused')); htmlEl.dataset.siPaused = paused ? '1' : '0';
     scene = SCENES[name];
     [bg, rings, spot, rail].forEach(el => { el.style.setProperty('--a', scene.a); el.style.setProperty('--b', scene.b); el.style.setProperty('--c', scene.c);

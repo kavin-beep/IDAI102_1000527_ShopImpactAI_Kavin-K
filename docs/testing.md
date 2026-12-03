@@ -66,7 +66,8 @@ exactly at their thresholds (Eco Saver at ≤ 50 kg with 3+ purchases; Low Impac
 | Insights | Pip pops to the centre with stage, mood bar and growth bar; closing returns it; trend chart with dashed goal line; mood-history timeline | ✅ |
 | Eco journey | Level card and five-step evolution path show Pip growing, future forms greyed out | ✅ |
 | History & Guide | Search, filters, sort, edit/delete with confirmation, CSV and JSON backup; Guide shows factors and sources | ✅ |
-| Themes | Normal, Day and Night; every label, input and paragraph readable in Day; high contrast; motion switch | ✅ |
+| Themes | Normal, Day, Night and Earth; every label, input and paragraph readable in Day; Earth recolours the canvas, buttons and Pip's dock; high contrast; motion switch | ✅ |
+| Page bar while scrolled | Every page link (Dashboard → Guide) is clickable after scrolling, and each one opens its page | ✅ |
 | Live deployment | The Streamlit Cloud app loads the sign-in page after the latest push (3 December 2026) | ✅ |
 
 ## 4. Bugs found while testing, and how I fixed them
@@ -81,6 +82,8 @@ exactly at their thresholds (Eco Saver at ≤ 50 kg with 3+ purchases; Low Impac
 | Pip's leaves looked small and spiky, and growth stages looked too alike | Broader leaves; each stage adds visibly more leaves, with flowers at the top |
 | Streamlit's sidebar arrow overlapped the rail's menu button | Arrow hidden behind the rail on desktop |
 | Low-contrast primary-button text in high-contrast mode | White text on a dark primary button |
+| After scrolling, Streamlit's invisible toolbar sat over the sticky page bar and swallowed clicks, so page links stopped working | The bar now sticks just below the header, and the header's empty area lets clicks through |
+| In a narrow column the longest bar's value label was cut off ("4." instead of "4.09"), and the donut legend was truncated | Labels sit at the end of each track inside the chart, the bars get a wider column, and the duplicate donut legend is hidden beside the bars (tested) |
 
 ## 5. Usability feedback and what I changed
 
@@ -97,6 +100,5 @@ backup restoration, using temporary QA accounts that I then deleted.
 
 ## 7. Known limits
 
-- The v3 layout has not yet been re-checked on real phones (the v2 layout was checked at 390 px).
 - A full keyboard-only and screen-reader audit has not been done; the app has keyboard focus, ARIA labels and text for every colour state, but that is not a certification.
 - CO₂e figures are rough reference estimates (US sector averages × price), not measured product footprints.

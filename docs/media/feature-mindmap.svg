@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="DM Sans, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">ShopImpact feature mind-map</title>
+  <desc id="d">Mind-map with ShopImpact in the centre. Green branch: six must-have features from the brief. Yellow branch: three nice-to-have features from the brief. Mist branch: five nice-to-have features of my own.</desc>
+  <style>
+    .t{font-size:15px;font-weight:600}
+    .s{font-size:12.5px;fill:#B3C0C6}
+    .h{font-size:13px;font-weight:700;letter-spacing:.08em}
+  </style>
+  <rect width="1200" height="700" fill="#2F3A40"/>
+  <text x="40" y="44" fill="#FFFFFF" font-size="24" font-weight="700">Feature mind-map · must-have vs nice-to-have</text>
+  <text x="40" y="68" class="s">Every branch below is built and listed in design.md §4</text>
+
+  <!-- connectors -->
+  <g stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M600 380 C500 380 470 250 380 250" stroke="#9FD8B4"/>
+    <path d="M600 380 C700 380 730 230 820 230" stroke="#F7D46B"/>
+    <path d="M600 380 C700 380 730 520 820 520" stroke="#DCE6EA"/>
+  </g>
+
+  <!-- centre -->
+  <ellipse cx="600" cy="380" rx="120" ry="56" fill="#3E4B53" stroke="#DCE6EA" stroke-width="2"/>
+  <text x="600" y="376" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">ShopImpact</text>
+  <text x="600" y="400" text-anchor="middle" class="s">mindful shopping journal</text>
+
+  <!-- must-have -->
+  <rect x="40" y="110" width="340" height="300" rx="14" fill="#2E4237" stroke="#9FD8B4" stroke-width="2"/>
+  <text x="62" y="140" class="h" fill="#9FD8B4">● MUST-HAVE (BRIEF)</text>
+  <g class="t" fill="#EEF2F4">
+    <text x="62" y="175">Inputs: product type, price, brand</text>
+    <text x="62" y="212">Real-time CO₂ = price × multiplier</text>
+    <text x="62" y="249">Monthly dashboard: spend + CO₂</text>
+    <text x="62" y="286">Badges: Eco Saver, Low Impact Shopper</text>
+    <text x="62" y="323">Greener alternatives per product type</text>
+    <text x="62" y="360">Turtle drawing for eco choices</text>
+  </g>
+  <text x="62" y="392" class="s">→ logic.py · app.py · tools/draw_rewards.py</text>
+
+  <!-- nice-to-have brief -->
+  <rect x="820" y="110" width="340" height="190" rx="14" fill="#45402C" stroke="#F7D46B" stroke-width="2"/>
+  <text x="842" y="140" class="h" fill="#F7D46B">✦ NICE-TO-HAVE (BRIEF)</text>
+  <g class="t" fill="#EEF2F4">
+    <text x="842" y="178">Random eco tip after each purchase</text>
+    <text x="842" y="215">Dark / high-contrast modes</text>
+    <text x="842" y="252">Motivational quotes</text>
+  </g>
+  <text x="842" y="284" class="s">→ tip toast · themes · Pip's Quote button</text>
+
+  <!-- nice-to-have mine -->
+  <rect x="820" y="400" width="340" height="250" rx="14" fill="#3A464D" stroke="#DCE6EA" stroke-width="2"/>
+  <text x="842" y="430" class="h" fill="#DCE6EA">✦ NICE-TO-HAVE (MY IDEAS)</text>
+  <g class="t" fill="#EEF2F4">
+    <text x="842" y="468">Pip the plant pal: moods + growth</text>
+    <text x="842" y="505">Personal goals with sliders</text>
+    <text x="842" y="542">Mindful wishlist (7-day cool-off)</text>
+    <text x="842" y="579">Eco journey + Insights trends</text>
+    <text x="842" y="616">Private accounts + backups</text>
+  </g>
+
+  <!-- users / feelings -->
+  <rect x="40" y="450" width="520" height="200" rx="14" fill="#33404A" stroke="#56666E" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="62" y="480" class="h" fill="#B3C0C6">WHO + HOW IT SHOULD FEEL</text>
+  <g class="t" fill="#EEF2F4">
+    <text x="62" y="516">Students, young adults, eco-curious families</text>
+    <text x="62" y="553">Pain: hidden impact, no overview, impulse buys</text>
+    <text x="62" y="590">Feel: awareness · empowerment · fun, not guilt</text>
+  </g>
+  <text x="62" y="626" class="s">Earthy palette: forest green · wheat · soil brown · river-stone slate · sage</text>
+</svg>

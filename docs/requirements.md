@@ -8,8 +8,8 @@ this page only shows where each Distinguished descriptor is met.
 | Distinguished descriptor | Evidence |
 | --- | --- |
 | Deep, creative exploration of user needs | [design.md §1–3](design.md): users, pain points, emotions (awareness, empowerment, fun, not guilt) |
-| Clear sketches / wireframes | [Dashboard wireframe](media/wireframe-dashboard.svg), Insights pop-up and page-map wireframes in [design.md §6](design.md); Canva deck slides 3–5 |
-| Thoughtfully chosen colour palette and layout | [design.md §5](design.md): earth-tone palette table, font and layout rationale |
+| Clear sketches / wireframes | [Feature mind-map](media/feature-mindmap.svg), [dashboard wireframe](media/wireframe-dashboard.svg), Insights pop-up and page-map wireframes in [design.md](design.md); Canva deck slides 3–5 |
+| Thoughtfully chosen colour palette and layout | [design.md §5](design.md): palette table with an **Earth** theme in the brief's forest green, wheat and soil brown; font and layout rationale |
 | Compulsory + creative optional features planned | [design.md §4](design.md): must-have and nice-to-have table, each mapped to where it is built |
 
 ## 2 · Build your Python logic (15)
@@ -27,7 +27,7 @@ this page only shows where each Distinguished descriptor is met.
 
 | Distinguished descriptor | Evidence |
 | --- | --- |
-| Highly interactive, colourful UI | Buttons, select boxes, number inputs, goal **sliders**, **checkboxes** (high contrast, motion, delete confirmation), date input, page bar, Pip's touch reactions |
+| Highly interactive, colourful UI | Four themes (Normal, Day, Night, **Earth**) plus high contrast; buttons, select boxes, number inputs, goal **sliders**, **checkboxes** (high contrast, motion, delete confirmation), date input, page bar, Pip's touch reactions |
 | Well-organised layout | Inputs at the top of the dashboard, monthly dashboard in the centre, badges, Turtle drawings and tips in the side column ([wireframe](media/wireframe-dashboard.svg)) |
 | Live updates | Live estimate while typing; totals, badges, Turtle art and Pip's mood update on every purchase ([testing.md §2](testing.md)) |
 | Turtle graphics | `tools/draw_rewards.py` draws a leaf and a badge rosette with Python `turtle`; the app replays each pen stroke |

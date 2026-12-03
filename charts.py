@@ -10,6 +10,7 @@ from ui import CATEGORY_COLORS
 
 FONT = "DM Sans"
 SCALE = alt.Scale(domain=list(CATEGORY_COLORS), range=list(CATEGORY_COLORS.values()))
+HEADROOM = 2.0  # tracks run twice as far as the longest bar, leaving room for the value label at the track's end
 ACCENT, MIST, GOLD = "#9FD8B4", "#DCE6EA", "#E8C872"
 
 
@@ -34,8 +35,8 @@ def category_bars(grouped, unit, ink):
     """Sorted category bars on faint tracks, with a soft glow and value labels that never clip."""
     data = _frame(grouped)
     top = float(data["Value"].max()) or 1.0
-    data["Track"] = top * 1.32
-    x_scale = alt.Scale(domain=[0, top * 1.32], nice=False)
+    data["Track"] = top * HEADROOM
+    x_scale = alt.Scale(domain=[0, top * HEADROOM], nice=False)
     base = alt.Chart(data).encode(
         y=alt.Y("Category:N", sort="-x", title=None, axis=alt.Axis(labelLimit=190)),
         tooltip=[alt.Tooltip("Category:N"), alt.Tooltip("Value:Q", title=unit, format=",.2f")])
@@ -45,18 +46,23 @@ def category_bars(grouped, unit, ink):
     bars = base.mark_bar(cornerRadiusEnd=12, size=24, opacity=.95).encode(
         x=alt.X("Value:Q", scale=x_scale), color=alt.Color("Category:N", scale=SCALE, legend=None))
     fmt = ",.0f" if unit == "INR" or top >= 100 else ",.2f"
-    labels = base.mark_text(align="left", dx=10, fontSize=13, fontWeight=600, color=ink).encode(
-        x=alt.X("Value:Q", scale=x_scale), text=alt.Text("Value:Q", format=fmt))
+    # Each value sits at the right end of its own track, so it stays inside the chart however narrow the column is.
+    labels = base.mark_text(align="right", dx=-8, fontSize=13, fontWeight=600, color=ink).encode(
+        x=alt.X("Track:Q", scale=x_scale), text=alt.Text("Value:Q", format=fmt))
     return _style((track + glow + bars + labels).properties(height=max(170, 58 * len(data))), ink)
 
 
-def category_donut(grouped, unit, ink):
-    """A thick rounded donut with a glowing outer halo, a large centre total and a unit caption."""
+def category_donut(grouped, unit, ink, legend=True):
+    """A thick rounded donut with a glowing outer halo, a large centre total and a unit caption.
+
+    Set legend=False when the donut sits beside the category bars, which already name each colour.
+    """
     data = _frame(grouped)
     total = data["Value"].sum()
     data["Share"] = data["Value"] / total if total else 0
     theta = alt.Theta("Value:Q", stack=True)
-    color = alt.Color("Category:N", scale=SCALE, legend=alt.Legend(orient="bottom", title=None, columns=2, values=list(data["Category"])))
+    key = alt.Legend(orient="bottom", title=None, columns=2, values=list(data["Category"])) if legend else None
+    color = alt.Color("Category:N", scale=SCALE, legend=key)
     halo = alt.Chart(data).mark_arc(innerRadius=112, outerRadius=124, cornerRadius=10, padAngle=0.03, opacity=.22).encode(theta=theta, color=color)
     arc = alt.Chart(data).mark_arc(innerRadius=72, outerRadius=106, cornerRadius=12, padAngle=0.03).encode(
         theta=theta, color=color,

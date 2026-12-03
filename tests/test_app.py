@@ -70,10 +70,15 @@ class AppTests(unittest.TestCase):
         by_label(app.button, "Sign in").click().run()
         self.assertEqual(app.selectbox(key="visual_theme").value, "Night")
         original = app.session_state["account_data"].copy()
-        for theme in ["Day", "Normal", "Night"]:
+        for theme in ["Day", "Normal", "Night", "Earth"]:
             app.selectbox(key="visual_theme").select(theme).run()
             self.assertFalse(app.exception)
             self.assertEqual(app.session_state["account_data"], original)
+        # Earth applies the brief's earthy palette: forest green canvas, wheat text and soil-brown buttons.
+        markup = " ".join(item.value for item in app.markdown)
+        self.assertIn("si-scenery si-earth", markup)
+        self.assertIn("--si-bg-2:#36412F", markup)
+        app.selectbox(key="visual_theme").select("Night").run()
         app.checkbox(key="contrast").check().run()
         self.assertTrue(any(".si-scenery {display:none;}" in item.value for item in app.markdown))
 
@@ -173,7 +178,16 @@ class AppTests(unittest.TestCase):
         self.assertEqual(rules[0]["mark"]["strokeDash"], [6, 6])
         bars = charts.category_bars({"Repair services": 4.0, "New clothing": 1.0}, "Estimated kg CO₂e", "#EEF2F4").to_dict()
         domains = [layer["encoding"]["x"]["scale"]["domain"] for layer in bars["layer"] if "scale" in layer["encoding"].get("x", {})]
-        self.assertTrue(all(domain[1] > 4.0 * 1.3 for domain in domains))
+        self.assertTrue(all(domain[1] > 4.0 * 1.55 for domain in domains))
+        # Value labels are pinned to the end of each track, so they can never be clipped by a narrow column.
+        texts = [layer for layer in bars["layer"] if layer["mark"]["type"] == "text"]
+        self.assertEqual(texts[0]["encoding"]["x"]["field"], "Track")
+        self.assertEqual(texts[0]["mark"]["align"], "right")
+        # Beside the bars the donut drops its duplicate legend; on its own (Insights) it keeps one.
+        def legends(chart):
+            return [layer["encoding"]["color"].get("legend", "default") for layer in chart.to_dict()["layer"] if "color" in layer.get("encoding", {})]
+        self.assertTrue(all(item is None for item in legends(charts.category_donut({"Repair services": 4.0}, "kg", "#EEF2F4", legend=False))))
+        self.assertTrue(all(item is not None for item in legends(charts.category_donut({"Repair services": 4.0}, "kg", "#EEF2F4"))))
 
     def test_page_bar_replaces_tab_strip_and_journey_shows_pip_evolving(self):
         """Verifies the wordmark/nav page bar links every tab and Eco journey shows Pip's five forms."""

@@ -30,7 +30,11 @@ wireframes I drew before building the current version.
 
 ## 4. Feature plan: must-have and nice-to-have
 
-I sorted the features into the brief's compulsory features (must-have) and optional extras (nice-to-have). Every row is built; the last column shows where.
+I sorted the features into the brief's compulsory features (must-have) and optional extras (nice-to-have), first as a
+mind-map and then as the table below.
+
+<img src="media/feature-mindmap.svg" alt="Feature mind-map: ShopImpact in the centre, six must-have features, three nice-to-have features from the brief and five of my own" width="100%"/>
+ Every row is built; the last column shows where.
 
 | Priority | Feature | Where it is built |
 | --- | --- | --- |
@@ -41,7 +45,7 @@ I sorted the features into the brief's compulsory features (must-have) and optio
 | Must-have | Greener alternatives for each product type | `data/product_catalog.json` → `alternatives`, plus named options in `data/alternative_links.json` |
 | Must-have | Turtle graphic for eco-friendly choices | `tools/draw_rewards.py` draws a leaf and a badge rosette with `turtle` |
 | Nice-to-have (brief) | Random eco tip after each purchase | Toast after every purchase (`data/eco_tips.json`) |
-| Nice-to-have (brief) | Dark / high-contrast mode | Normal, Day and Night themes plus high contrast |
+| Nice-to-have (brief) | Dark / high-contrast mode | Normal, Day, Night and Earth themes plus high contrast |
 | Nice-to-have (brief) | Motivational quotes | Pip's *Quote* button (`mascot.QUOTES`) |
 | Nice-to-have (mine) | A friendly companion | Pip the plant pal: 6 moods, 5 growth stages, tips, touch reactions, Insights pop-up |
 | Nice-to-have (mine) | Personal goals | Spending and CO₂e goal sliders that drive goal rings and Pip's mood |
@@ -50,9 +54,11 @@ I sorted the features into the brief's compulsory features (must-have) and optio
 
 ## 5. Visual style and palette
 
-The brief asks for earth tones and friendly icons. I chose a calm **"stone and garden"** palette: a slate-blue base
-(like river stone and sky at dusk), sage green for positive results, sun yellow for Pip, and clay for over-goal
-states. It keeps the earthy feel while giving strong text contrast.
+The brief asks for earth tones (green, beige, blue, brown) and friendly icons. The default **Normal** theme is a calm
+"stone and garden" palette: a slate-blue base (river stone and dusk sky), sage green for positive results, sun yellow
+for Pip and clay for over-goal states. The **Earth** theme is the brief's palette in full: a forest-green canvas,
+wheat-beige text, soil-brown buttons and leaf-green accents. Users can switch between them in the drawer, or open
+`?theme=Earth`.
 
 | Token | Colour | Earth tone it stands for | Use |
 | --- | --- | --- | --- |
@@ -62,6 +68,7 @@ states. It keeps the earthy feel while giving strong text contrast.
 | Sun yellow | `#F7D46B` | sunlight | Pip's pot, highlights |
 | Clay | `#E59A86` | terracotta (brown) | Over-goal states, always paired with text |
 | Day theme | `#D3E2E8` → `#EEF4F6` with ink `#26323A` | light sky | Bright-room reading |
+| Earth theme | forest `#4E5D40` → `#36412F`, wheat `#F3EEDF`, soil `#C8A96B`, leaf `#A8D5A2` | forest, wheat, soil, leaves | The brief's earthy palette, one switch away |
 
 Font: **DM Sans** (17 px base for readability) with large numbers on cards and small uppercase labels. Icons sit next
 to every category, and colour is never the only signal; there is always a text label as well.

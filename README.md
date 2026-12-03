@@ -91,7 +91,7 @@ for are **awareness, empowerment and fun**, not guilt.
 - **Cinematic charts:** category bars glow on faint tracks with labels that never clip, the donut has a soft outer halo and a large centre total, the six-month trend is a lit line over a gradient wash with value labels and a **dashed goal line**, and Pip's mood history is a timeline of glowing, mood-coloured orbs.
 - **An interactive background:** a matte slate canvas with a soft **spotlight that follows the pointer**, faint **concentric rings** with parallax, slow **drifting dust** that moves out of the pointer's way, and **ripples** where you tap.
 - **Type and surfaces:** DM Sans throughout, flat hairline panels, matte buttons, `/01`-style section indexes and gentle 3D tilt on tiles.
-- **Themes:** *Normal* (slate studio), *Day* (misty light, with every label, input and paragraph in dark ink) and *Night* (charcoal with teal light). Add `?theme=Day` or `?theme=Night` to the app link to open it in that theme. **High contrast** and an **Animated scenery** switch are in the drawer, and the device's reduced-motion setting is respected everywhere.
+- **Themes:** *Normal* (slate studio), *Day* (misty light, with every label, input and paragraph in dark ink), *Night* (charcoal with teal light) and *Earth* (the brief's earthy palette: forest green, wheat beige and soil brown). Add `?theme=Day`, `?theme=Night` or `?theme=Earth` to the app link to open it in that theme. **High contrast** and an **Animated scenery** switch are in the drawer, and the device's reduced-motion setting is respected everywhere.
 
 ### ⏸️ Habits, not guilt
 
